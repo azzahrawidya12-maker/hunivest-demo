@@ -24,3 +24,17 @@ Buka `index.html` langsung di browser, atau gunakan ekstensi Live Server di VS C
 
 ## Catatan penting
 Ini adalah prototipe front-end. Form autentikasi belum terhubung ke backend/database. Data properti, harga, progres, dan persentase adalah data simulasi untuk demonstrasi, bukan penawaran atau rekomendasi investasi. Tidak ada transaksi atau penyimpanan data sungguhan.
+
+
+## Supabase Auth
+Website ini menggunakan Supabase Auth untuk registrasi, login, dan logout.
+Project URL dan publishable key berada di `script.js`. Publishable key aman
+digunakan di browser; jangan pernah memasukkan `service_role` atau secret key.
+
+Di Supabase Dashboard, buka Authentication → URL Configuration:
+- Site URL: `https://azzahrawidya12-maker.github.io`
+- Redirect URLs: `https://azzahrawidya12-maker.github.io/hunivest-demo/`
+
+Jika Email Confirmations aktif, pengguna harus mengklik tautan verifikasi yang
+dikirim Supabase sebelum dapat login. Data properti dan portofolio pada halaman
+masih berupa data simulasi; autentikasi saja yang sudah terhubung.
