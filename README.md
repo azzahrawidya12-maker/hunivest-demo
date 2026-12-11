@@ -1,20 +1,14 @@
-# HUNIVEST — Demo Kos Sindangsari UNTIRTA
+# HUNIVEST — Revisi Logo, Foto, Akad & Struk Demo
 
-## Revisi pembelian token
-- Nilai setiap token diseragamkan menjadi Rp10.000 untuk seluruh properti.
-- Alur Beli membuka halaman/modal review terlebih dahulu; belum ada pemotongan saldo pada tahap ini.
-- Detail review menampilkan foto ilustrasi, nama/lokasi aset, jumlah token, total nominal, contoh akad, aset dasar, estimasi hasil bulanan, dan saldo virtual sebelum/sesudah.
-- Pengguna harus menekan **Konfirmasi pembelian simulasi** untuk menyelesaikan transaksi.
-- Setelah dikonfirmasi, saldo virtual berkurang, jumlah token demo bertambah, dan riwayat transaksi diperbarui.
-- Ilustrasi hasil adalah Rp500 per token per bulan (asumsi demo 5% dari nilai token per bulan), bukan janji atau jaminan keuntungan.
+Unggah seluruh isi folder ini ke root repository GitHub Pages `hunivest-demo` dan timpa file lama.
 
-## File
-- `index.html` — halaman publik, dashboard, marketplace, detail, dan modal konfirmasi.
-- `style.css` — tampilan responsif.
-- `script.js` — alur pembelian simulasi dan penyimpanan data demo pada browser.
-- `assets/` — 8 gambar AI ilustratif untuk katalog properti.
+File utama: `index.html`, `style.css`, `script.js`.
+Aset: `hunivest-logo.svg` dan delapan foto `.jpg` harus berada sejajar dengan `index.html` (bukan di dalam folder `assets`).
 
-## Catatan penting
-Nama kos dan petunjuk lokasi berasal dari daftar pengguna. Foto dibuat sebagai ilustrasi dan **bukan foto asli** properti. Harga, progres, contoh akad, aset dasar, serta estimasi hasil adalah data simulasi. Akad dan uraian aset tidak mewakili kontrak, kepemilikan legal, atau penawaran investasi yang sah. Tidak ada uang sungguhan yang diproses.
+Perubahan:
+- Semua foto marketplace memakai nama file relatif di root agar sesuai dengan susunan unggahan GitHub.
+- Logo HUNIVEST diperbarui menggunakan logo vektor yang direkonstruksi mengikuti gambar referensi.
+- Detail akad demo menampilkan Mudharabah untuk hubungan Platform–Investor dan Ijarah untuk Platform–Mitra.
+- Setelah konfirmasi pembelian virtual, muncul struk dengan nomor transaksi, properti, jumlah token, total, estimasi, akad, dan aset dasar; struk dapat dicetak/disimpan sebagai PDF.
 
-Unggah seluruh isi ZIP (termasuk folder `assets`) ke root repository GitHub Pages, lalu commit.
+Catatan: ini prototipe demonstrasi. Struk bukan bukti pembayaran atau kepemilikan nyata. Akad, foto, data properti, dan hasil adalah ilustrasi; implementasi akad sebenarnya memerlukan telaah hukum/syariah dan dokumen perjanjian yang sesuai.

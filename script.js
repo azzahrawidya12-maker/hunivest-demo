@@ -4,14 +4,14 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_In6-rXgacTZDLXNHmFdvtg_iFhVa-4T
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const projects = [
-  {id:1,name:"Teh Via Kost",location:"Sindangsari, depan gerbang utama Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:72,yield:5,units:"Kamar kos",image:"assets/teh-via-kost.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan rumah kos dan unit kamar sewa di depan gerbang utama Kampus Baru UNTIRTA.",description:"Nama dan petunjuk lokasi mengikuti daftar yang diberikan pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi HUNIVEST."},
-  {id:2,name:"RedLiving Syariah MKostel - Tower A1 Kencana Loka",location:"Sindangsari, kawasan Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:84,yield:5,units:"Unit kamar",image:"assets/redliving-mkostel.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan kos bergaya apartemen mini, Tower A1 Kencana Loka.",description:"Konsep apartemen mini sesuai keterangan pengguna. Angka token, progres, okupansi, dan proyeksi hasil hanya untuk demonstrasi."},
-  {id:3,name:"Nayya Home",location:"Sindangsari, dekat Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:45,yield:5,units:"Kamar kos putri",image:"assets/nayya-home.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan dan unit kamar kos khusus putri di kawasan Sindangsari.",description:"Khusus putri, sesuai daftar pengguna. Harga, progres, okupansi, dan proyeksi hasil merupakan data simulasi."},
-  {id:4,name:"Citra Sindangsari Kost",location:"Pinggir jalan utama Palima-Ciomas, Sindangsari",category:"Kos-kosan",token:10000,min:10000,funding:91,yield:5,units:"Kamar kos",image:"assets/citra-sindangsari.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan rumah kos di pinggir jalan utama Palima–Ciomas.",description:"Nama dan petunjuk lokasi mengikuti daftar pengguna. Seluruh angka finansial dan detail operasional adalah data contoh."},
-  {id:5,name:"Humaira Kost",location:"Perumahan Pesona Sindangheula, Sindangsari",category:"Kos-kosan",token:10000,min:10000,funding:33,yield:5,units:"Kamar kos",image:"assets/humaira-kost.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan rumah kos di kawasan Perumahan Pesona Sindangheula.",description:"Nama dan kawasan mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah simulasi."},
-  {id:6,name:"Perumahan Pesona Sindangheula",location:"Sindangheula, kawasan Sindangsari",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:64,yield:5,units:"Unit kontrakan",image:"assets/pesona-sindangheula.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Unit rumah tinggal/kontrakan di kompleks Perumahan Pesona Sindangheula.",description:"Kompleks utama berburu kontrakan, sesuai keterangan pengguna. Data harga, progres, okupansi, dan hasil adalah simulasi."},
-  {id:7,name:"KIKA Kost & Studio",location:"Kompleks Pesona, Blok E",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:58,yield:5,units:"Unit kost & studio",image:"assets/kika-kost-studio.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Unit kost dan studio di Kompleks Pesona Blok E.",description:"Nama dan lokasi mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi."},
-  {id:8,name:"Perumahan Palima Grand City",location:"Arah lampu merah Palima",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:49,yield:5,units:"Unit sewa",image:"assets/palima-grand-city.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Unit rumah tinggal/sewa di kawasan Palima Grand City.",description:"Alternatif arah lampu merah Palima, sesuai keterangan pengguna. Seluruh angka finansial dan detail unit merupakan simulasi."}
+  {id:1,name:"Teh Via Kost",location:"Sindangsari, depan gerbang utama Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:72,yield:5,units:"Kamar kos",image:"teh-via-kost.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Bangunan rumah kos dan unit kamar sewa di depan gerbang utama Kampus Baru UNTIRTA.",description:"Nama dan petunjuk lokasi mengikuti daftar yang diberikan pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi HUNIVEST."},
+  {id:2,name:"RedLiving Syariah MKostel - Tower A1 Kencana Loka",location:"Sindangsari, kawasan Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:84,yield:5,units:"Unit kamar",image:"redliving-mkostel.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Bangunan kos bergaya apartemen mini, Tower A1 Kencana Loka.",description:"Konsep apartemen mini sesuai keterangan pengguna. Angka token, progres, okupansi, dan proyeksi hasil hanya untuk demonstrasi."},
+  {id:3,name:"Nayya Home",location:"Sindangsari, dekat Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:45,yield:5,units:"Kamar kos putri",image:"nayya-home.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Bangunan dan unit kamar kos khusus putri di kawasan Sindangsari.",description:"Khusus putri, sesuai daftar pengguna. Harga, progres, okupansi, dan proyeksi hasil merupakan data simulasi."},
+  {id:4,name:"Citra Sindangsari Kost",location:"Pinggir jalan utama Palima-Ciomas, Sindangsari",category:"Kos-kosan",token:10000,min:10000,funding:91,yield:5,units:"Kamar kos",image:"citra-sindangsari.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Bangunan rumah kos di pinggir jalan utama Palima–Ciomas.",description:"Nama dan petunjuk lokasi mengikuti daftar pengguna. Seluruh angka finansial dan detail operasional adalah data contoh."},
+  {id:5,name:"Humaira Kost",location:"Perumahan Pesona Sindangheula, Sindangsari",category:"Kos-kosan",token:10000,min:10000,funding:33,yield:5,units:"Kamar kos",image:"humaira-kost.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Bangunan rumah kos di kawasan Perumahan Pesona Sindangheula.",description:"Nama dan kawasan mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah simulasi."},
+  {id:6,name:"Perumahan Pesona Sindangheula",location:"Sindangheula, kawasan Sindangsari",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:64,yield:5,units:"Unit kontrakan",image:"pesona-sindangheula.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Unit rumah tinggal/kontrakan di kompleks Perumahan Pesona Sindangheula.",description:"Kompleks utama berburu kontrakan, sesuai keterangan pengguna. Data harga, progres, okupansi, dan hasil adalah simulasi."},
+  {id:7,name:"KIKA Kost & Studio",location:"Kompleks Pesona, Blok E",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:58,yield:5,units:"Unit kost & studio",image:"kika-kost-studio.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Unit kost dan studio di Kompleks Pesona Blok E.",description:"Nama dan lokasi mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi."},
+  {id:8,name:"Perumahan Palima Grand City",location:"Arah lampu merah Palima",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:49,yield:5,units:"Unit sewa",image:"palima-grand-city.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Unit rumah tinggal/sewa di kawasan Palima Grand City.",description:"Alternatif arah lampu merah Palima, sesuai keterangan pengguna. Seluruh angka finansial dan detail unit merupakan simulasi."}
 ];
 
 const transactions = [
@@ -247,7 +247,6 @@ function openPurchaseReview(){
   $("#reviewTokenCount").textContent=count.toLocaleString("id-ID")+" token";
   $("#reviewTotal").textContent=rupiah(total);
   $("#reviewProfit").textContent=rupiah(count*MONTHLY_PROFIT_PER_TOKEN)+" / bulan";
-  $("#reviewAkad").textContent=activeProject.akad;
   $("#reviewAsset").textContent=activeProject.assetBasis;
   $("#reviewBalance").textContent=rupiah(demoBalance);
   $("#reviewAfter").textContent=rupiah(demoBalance-total);
@@ -270,13 +269,33 @@ $("#reviewConfirm").addEventListener("click",()=>{
   if(count<1||total>demoBalance){toast("Jumlah token tidak valid atau saldo demo tidak cukup.");return;}
   demoBalance-=total;
   const date=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
-  demoTransactions.unshift({title:`Pembelian ${count} token — ${activeProject.name}`,date,type:"Pembelian token · Demo",amount:rupiah(total),status:"Berhasil · Simulasi"});
+  const receiptId="HNV-DEMO-"+Date.now().toString().slice(-8);
+  const receipt={id:receiptId,property:activeProject.name,location:activeProject.location,count,total,date,profit:count*MONTHLY_PROFIT_PER_TOKEN,akadInvestor:"Mudharabah",akadPartner:"Ijarah",asset:activeProject.assetBasis,image:activeProject.image};
+  demoTransactions.unshift({title:`Pembelian ${count} token — ${activeProject.name}`,date,type:"Pembelian token · Demo",amount:rupiah(total),status:"Berhasil · Simulasi",receiptId,akad:"Mudharabah / Ijarah"});
   localStorage.setItem("hunivest_demo_balance",String(demoBalance));
   localStorage.setItem("hunivest_demo_transactions",JSON.stringify(demoTransactions));
   localStorage.setItem("hunivest_demo_tokens",String(Number(localStorage.getItem("hunivest_demo_tokens")||0)+count));
-  closePurchaseReview();renderDashboard();toast(`Simulasi pembelian ${count} token berhasil. Saldo virtual diperbarui.`);showPage("wallet");
+  localStorage.setItem("hunivest_last_receipt",JSON.stringify(receipt));
+  closePurchaseReview();renderDashboard();showReceipt(receipt);toast(`Simulasi pembelian ${count} token berhasil. Saldo virtual diperbarui.`);
 });
 $("#buyTokenCount").addEventListener("input",updateBuyEstimate);
+
+function showReceipt(r){
+  const modal=$("#receiptModal"); if(!modal)return;
+  $("#receiptId").textContent=r.id; $("#receiptDate").textContent=r.date;
+  $("#receiptProperty").textContent=r.property; $("#receiptLocation").textContent=r.location;
+  $("#receiptTokens").textContent=r.count.toLocaleString("id-ID")+" token";
+  $("#receiptUnitPrice").textContent=rupiah(TOKEN_PRICE); $("#receiptTotal").textContent=rupiah(r.total);
+  $("#receiptProfit").textContent=rupiah(r.profit)+" / bulan (estimasi)";
+  $("#receiptAkadInvestor").textContent="Mudharabah — hubungan Platform dengan Investor";
+  $("#receiptAkadPartner").textContent="Ijarah — hubungan Platform dengan Mitra";
+  $("#receiptAsset").textContent=r.asset;
+  modal.classList.remove("hidden"); document.body.classList.add("modal-open");
+}
+function closeReceipt(){ $("#receiptModal")?.classList.add("hidden"); document.body.classList.remove("modal-open"); }
+$("#receiptClose")?.addEventListener("click",closeReceipt);
+$("#receiptDone")?.addEventListener("click",()=>{closeReceipt();showPage("wallet");});
+$("#receiptPrint")?.addEventListener("click",()=>window.print());
 
 function calculateZakat(){
   const assets=Math.max(0,Number($("#zakatAssets").value)||0);

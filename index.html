@@ -15,7 +15,7 @@
   <!-- PUBLIC WEBSITE: hanya tampil saat pengguna belum login -->
   <div id="publicSite">
     <header class="site-header">
-      <a class="brand" href="#home"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a>
+      <a class="brand" href="#home"><img class="brand-logo" src="hunivest-logo.svg" alt="Logo HUNIVEST"><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a>
       <button class="menu-toggle" aria-label="Buka menu">☰</button>
       <nav class="main-nav">
         <a href="#home">Beranda</a><a href="#features">Fitur</a><a href="#properties">Properti</a><a href="#calculator">Kalkulator</a><a href="#how">Cara Kerja</a>
@@ -65,12 +65,12 @@
         <div class="steps"><article><b>01</b><h3>Jelajahi</h3><p>Pelajari informasi dan detail aset rumah kos.</p></article><article><b>02</b><h3>Analisis</h3><p>Periksa informasi proyek dan gunakan kalkulator.</p></article><article><b>03</b><h3>Pahami Token</h3><p>Pelajari konsep pembagian kepemilikan melalui token.</p></article><article><b>04</b><h3>Pantau</h3><p>Masuk ke area investor untuk melihat ringkasan simulasi.</p></article></div>
       </section>
     </main>
-    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><p>Platform demonstrasi edukasi tokenisasi properti.</p><span>© 2026 HUNIVEST · Demo UI</span></footer>
+    <footer class="footer"><a class="brand" href="#home"><img class="brand-logo" src="hunivest-logo.svg" alt="Logo HUNIVEST"><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><p>Platform demonstrasi edukasi tokenisasi properti.</p><span>© 2026 HUNIVEST · Demo UI</span></footer>
   </div>
 
   <!-- AUTH: formulir terpisah dari menu publik -->
   <section id="authScreen" class="auth-screen hidden">
-    <div class="auth-brand"><a class="brand brand-light" href="#" id="backToPublic"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><div><span class="kicker kicker-light">HUNIVEST INVESTOR</span><h1 id="authHeroTitle">Satu Token,<br><em>Satu Kepemilikan.</em></h1><p>Platform edukasi dan simulasi investasi rumah kos berbasis token.</p></div><small>Simulasi edukatif · Bukan penawaran investasi</small></div>
+    <div class="auth-brand"><a class="brand brand-light" href="#" id="backToPublic"><img class="brand-logo" src="hunivest-logo.svg" alt="Logo HUNIVEST"><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><div><span class="kicker kicker-light">HUNIVEST INVESTOR</span><h1 id="authHeroTitle">Satu Token,<br><em>Satu Kepemilikan.</em></h1><p>Platform edukasi dan simulasi investasi rumah kos berbasis token.</p></div><small>Simulasi edukatif · Bukan penawaran investasi</small></div>
     <div class="auth-panel">
       <button class="back-link" id="authBack">← Kembali ke halaman utama</button>
       <form id="loginForm" class="auth-form">
@@ -96,7 +96,7 @@
   <!-- INVESTOR APP: hanya tampil sesudah sesi Supabase valid -->
   <div id="investorApp" class="investor-app hidden">
     <aside class="sidebar" id="investorSidebar">
-      <a class="brand sidebar-brand" href="#" data-page="dashboard"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Investor Space</small></span></a>
+      <a class="brand sidebar-brand" href="#" data-page="dashboard"><img class="brand-logo" src="hunivest-logo.svg" alt="Logo HUNIVEST"><span><b>HUNIVEST</b><small>Investor Space</small></span></a>
       <div class="sidebar-profile"><div class="avatar" id="sidebarAvatar">I</div><div><b id="sidebarName">Investor</b><small id="sidebarEmail">investor@email.com</small></div></div>
       <div class="nav-label">MENU INVESTOR</div>
       <nav class="investor-nav">
@@ -138,7 +138,7 @@
 
         <section class="app-page" id="page-property">
           <button class="back-link" data-page="marketplace">← Kembali ke marketplace</button>
-          <div class="property-detail-layout"><div class="detail-visual-large detail-photo-wrap"><span class="property-chip">Foto ilustrasi · KOS DEMO</span><img id="appDetailImage" class="detail-photo" src="assets/teh-via-kost.jpg" alt="Ilustrasi bangunan kos"></div><div class="panel detail-info"><span class="kicker">DETAIL PROPERTI</span><h1 id="appDetailName">Teh Via Kost</h1><p id="appDetailLocation">Sindangsari, dekat Kampus Baru UNTIRTA</p><p class="detail-description">Nilai token dibuat seragam untuk seluruh proyek demo. Informasi aset dan akad di bawah merupakan ilustrasi edukatif, bukan dokumen kepemilikan atau kontrak investasi yang berlaku.</p><div class="detail-stat-grid"><div><small>Kategori</small><b id="appDetailCategory">Kos-kosan</b></div><div><small>Nilai setiap token</small><b id="appDetailToken">Rp10.000 / token</b></div><div><small>Minimum pembelian</small><b id="appDetailMin">1 token (Rp10.000)</b></div><div><small>Estimasi hasil ilustratif</small><b id="appDetailYield">Rp500 / token / bulan</b></div></div><div class="funding-row"><div><span>Progres simulasi</span><b id="appDetailFunding">72%</b></div><div class="progress"><i id="appDetailProgress" style="width:72%"></i></div></div><div class="buy-demo-box"><label for="buyTokenCount">Jumlah token yang ingin dibeli</label><input id="buyTokenCount" type="number" min="1" step="1" value="1"><p id="buyEstimate">Total: Rp10.000 · Estimasi/bulan: Rp500</p><button class="btn btn-green full" id="detailSimulate">Lanjut ke detail pembelian →</button><small>Belum ada transaksi saat tombol ini ditekan. Kamu akan diminta memeriksa detail dan konfirmasi terlebih dahulu.</small></div></div></div>
+          <div class="property-detail-layout"><div class="detail-visual-large detail-photo-wrap"><span class="property-chip">Foto ilustrasi · KOS DEMO</span><img id="appDetailImage" class="detail-photo" src="teh-via-kost.jpg" alt="Ilustrasi bangunan kos"></div><div class="panel detail-info"><span class="kicker">DETAIL PROPERTI</span><h1 id="appDetailName">Teh Via Kost</h1><p id="appDetailLocation">Sindangsari, dekat Kampus Baru UNTIRTA</p><p class="detail-description">Nilai token dibuat seragam untuk seluruh proyek demo. Informasi aset dan akad di bawah merupakan ilustrasi edukatif, bukan dokumen kepemilikan atau kontrak investasi yang berlaku.</p><div class="detail-stat-grid"><div><small>Kategori</small><b id="appDetailCategory">Kos-kosan</b></div><div><small>Nilai setiap token</small><b id="appDetailToken">Rp10.000 / token</b></div><div><small>Minimum pembelian</small><b id="appDetailMin">1 token (Rp10.000)</b></div><div><small>Estimasi hasil ilustratif</small><b id="appDetailYield">Rp500 / token / bulan</b></div></div><div class="funding-row"><div><span>Progres simulasi</span><b id="appDetailFunding">72%</b></div><div class="progress"><i id="appDetailProgress" style="width:72%"></i></div></div><div class="buy-demo-box"><label for="buyTokenCount">Jumlah token yang ingin dibeli</label><input id="buyTokenCount" type="number" min="1" step="1" value="1"><p id="buyEstimate">Total: Rp10.000 · Estimasi/bulan: Rp500</p><button class="btn btn-green full" id="detailSimulate">Lanjut ke detail pembelian →</button><small>Belum ada transaksi saat tombol ini ditekan. Kamu akan diminta memeriksa detail dan konfirmasi terlebih dahulu.</small></div></div></div>
           <div class="panel asset-terms"><h3>Dasar aset dan akad simulasi</h3><p><b>Akad contoh:</b> <span id="appDetailAkad">Musyarakah (contoh akad untuk simulasi)</span></p><p><b>Aset dasar:</b> <span id="appDetailAsset">Bangunan rumah kos dan unit kamar sewa.</span></p><small>Struktur akad, hak investor, legalitas, dan kepemilikan harus ditetapkan dalam dokumen yang sah sebelum produk investasi nyata ditawarkan.</small></div>
         </section>
 
@@ -183,13 +183,34 @@
     <section class="purchase-modal">
       <button class="modal-x" id="reviewClose" aria-label="Tutup">×</button>
       <span class="kicker">LANGKAH KONFIRMASI</span><h2 id="reviewTitle">Periksa detail pembelian</h2>
-      <div class="review-property"><img id="reviewPropertyImage" src="assets/teh-via-kost.jpg" alt="Foto ilustrasi properti"><div><b id="reviewPropertyName">Teh Via Kost</b><small id="reviewPropertyLocation">Sindangsari, UNTIRTA</small><span class="soft-tag">Aset demo · ilustrasi</span></div></div>
+      <div class="review-property"><img id="reviewPropertyImage" src="teh-via-kost.jpg" alt="Foto ilustrasi properti"><div><b id="reviewPropertyName">Teh Via Kost</b><small id="reviewPropertyLocation">Sindangsari, UNTIRTA</small><span class="soft-tag">Aset demo · ilustrasi</span></div></div>
       <div class="review-grid"><div><small>Jumlah token</small><b id="reviewTokenCount">1 token</b></div><div><small>Nilai per token</small><b>Rp10.000</b></div><div class="review-total"><small>Total nominal pembelian</small><b id="reviewTotal">Rp10.000</b></div><div><small>Estimasi hasil per bulan</small><b id="reviewProfit">Rp500 / bulan</b></div></div>
-      <div class="review-explain"><p><b>Akad / skema dasar (ilustrasi)</b><span id="reviewAkad">Musyarakah (contoh akad untuk simulasi)</span></p><p><b>Aset dasar</b><span id="reviewAsset">Bangunan rumah kos dan unit kamar sewa.</span></p></div>
+      <div class="review-explain"><p><b>Akad Platform → Investor</b><span>Mudharabah — skema bagi hasil (ilustrasi demo).</span></p><p><b>Akad Platform → Mitra</b><span>Ijarah — skema pemanfaatan/sewa aset (ilustrasi demo).</span></p><p><b>Aset dasar</b><span id="reviewAsset">Bangunan rumah kos dan unit kamar sewa.</span></p></div>
       <div class="review-balance"><span>Saldo virtual saat ini</span><b id="reviewBalance">Rp5.250.000</b><span>Saldo setelah transaksi</span><b id="reviewAfter">Rp5.240.000</b></div>
       <p class="review-warning" id="reviewBalanceWarning">Periksa detail di atas sebelum menyetujui transaksi simulasi.</p>
       <p class="review-disclaimer">Estimasi Rp500 per token per bulan (5%) adalah asumsi demo, bukan janji keuntungan. Akad, aset, foto, dan proyeksi pada halaman ini tidak membuktikan kepemilikan atau penawaran investasi nyata.</p>
       <div class="review-actions"><button class="btn btn-outline" id="reviewCancel">Kembali</button><button class="btn btn-green" id="reviewConfirm">Konfirmasi pembelian simulasi</button></div>
+    </section>
+  </div>
+  <div class="purchase-overlay hidden" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptHeading">
+    <section class="receipt-paper">
+      <button class="modal-x" id="receiptClose" aria-label="Tutup">×</button>
+      <div class="receipt-brand"><img src="hunivest-logo.svg" alt="Logo HUNIVEST"><span class="soft-tag">BUKTI TRANSAKSI SIMULASI</span></div>
+      <h2 id="receiptHeading">Struk Pembelian Token</h2>
+      <div class="receipt-status">✓ TRANSAKSI DEMO BERHASIL</div>
+      <div class="receipt-meta"><span>Nomor transaksi</span><b id="receiptId">HNV-DEMO-00000000</b><span>Tanggal</span><b id="receiptDate">—</b></div>
+      <hr>
+      <small>PROPERTI / ASET</small><h3 id="receiptProperty">Nama kos</h3><p id="receiptLocation" class="receipt-location">Lokasi</p>
+      <div class="receipt-line"><span>Jumlah token</span><b id="receiptTokens">1 token</b></div>
+      <div class="receipt-line"><span>Harga per token</span><b id="receiptUnitPrice">Rp10.000</b></div>
+      <div class="receipt-line receipt-grand"><span>Total simulasi</span><b id="receiptTotal">Rp10.000</b></div>
+      <div class="receipt-line"><span>Estimasi hasil per bulan</span><b id="receiptProfit">Rp500</b></div>
+      <hr>
+      <small>AKAD YANG DITAMPILKAN DALAM MODEL DEMO</small>
+      <p class="receipt-akad"><b id="receiptAkadInvestor">Mudharabah — Platform dengan Investor</b><br><b id="receiptAkadPartner">Ijarah — Platform dengan Mitra</b></p>
+      <small>ASET DASAR</small><p id="receiptAsset" class="receipt-location">Deskripsi aset</p>
+      <p class="receipt-disclaimer">Dokumen ini hanya bukti pencatatan transaksi virtual pada demo HUNIVEST. Bukan bukti pembayaran, bukti kepemilikan, akad yang telah ditandatangani, atau penawaran investasi nyata. Estimasi hasil bukan jaminan.</p>
+      <div class="receipt-actions"><button class="btn btn-outline" id="receiptDone">Selesai</button><button class="btn btn-green" id="receiptPrint">Cetak / Simpan PDF</button></div>
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
