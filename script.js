@@ -404,9 +404,12 @@ function calculateZakat(){
   const gross=tokenValue+cash;
   const net=Math.max(0,gross-debt);
   const haulDate=$("#zakatHaulDate").value;
-  const haulDays=haulDate?Math.floor((Date.now()-new Date(haulDate+"T00:00:00").getTime())/86400000):-1;
+  const selectedHaulTime=haulDate?new Date(haulDate+"T00:00:00").getTime():NaN;
+  const todayStart=new Date(); todayStart.setHours(0,0,0,0);
+  const futureHaul=Number.isFinite(selectedHaulTime)&&selectedHaulTime>todayStart.getTime();
+  const haulDays=haulDate&&!futureHaul?Math.floor((todayStart.getTime()-selectedHaulTime)/86400000):-1;
   const reached=nisab>0&&net>=nisab;
-  const haulMet=haulDays>=354;
+  const haulMet=haulDays>=354&&!futureHaul;
   const due=reached&&haulMet;
   const amount=due?net*.025:0;
   $("#zakatTokenCount").value=tokens.toLocaleString("id-ID")+" token";
@@ -421,13 +424,28 @@ function calculateZakat(){
     $("#zakatExplanation").textContent=`Harta bersih ${rupiah(net)} masih di bawah nisab ${rupiah(nisab)}. Saat ini belum ada zakat investasi yang dihitung dengan metode ini.`;
   } else if(!haulMet){
     $("#zakatStatus").textContent="Nisab tercapai, haul belum terpenuhi";
-    $("#zakatExplanation").textContent=haulDays<0?"Harta bersih sudah mencapai nisab, tetapi tanggal pertama kali mencapai nisab belum diisi. Isi tanggal yang benar agar masa haul dapat diperiksa.":`Baru ${haulDays} hari sejak tanggal yang dimasukkan. Metode ini mensyaratkan sekitar 354 hari (satu tahun Hijriah); zakat belum dihitung.`;
+    $("#zakatExplanation").textContent=futureHaul?"Tanggal yang dimasukkan berada di masa depan. Masukkan tanggal sebenarnya saat harta pertama kali mencapai nisab.":haulDays<0?"Harta bersih sudah mencapai nisab, tetapi tanggal pertama kali mencapai nisab belum diisi. Isi tanggal yang benar agar masa haul dapat diperiksa.":`Baru ${haulDays} hari sejak tanggal yang dimasukkan. Metode ini mensyaratkan sekitar 354 hari (satu tahun Hijriah); zakat belum dihitung.`;
   } else {
     $("#zakatStatus").textContent="Nisab dan haul terpenuhi";
     $("#zakatExplanation").textContent=`Berdasarkan metode zakat investasi/surat berharga yang dipilih, harta bersih ${rupiah(net)} telah melewati nisab dan tanggal haul sudah lebih dari 354 hari. Estimasi zakat 2,5% dihitung dari harta bersih.`;
   }
 }
 $("#calculateZakat").addEventListener("click",calculateZakat);
+
+// A clearly labeled test scenario lets users verify that the calculator can
+// produce a non-zero result without falsifying their personal zakat record.
+$("#zakatExample")?.addEventListener("click",()=>{
+  $("#zakatCash").value="220000000";
+  $("#zakatDebt").value="0";
+  // Use the currently displayed gold-price input so the nisab and breakdown agree.
+  const sampleDate=new Date(); sampleDate.setDate(sampleDate.getDate()-355);
+  const yyyy=sampleDate.getFullYear();
+  const mm=String(sampleDate.getMonth()+1).padStart(2,"0");
+  const dd=String(sampleDate.getDate()).padStart(2,"0");
+  $("#zakatHaulDate").value=`${yyyy}-${mm}-${dd}`;
+  calculateZakat();
+  toast("Contoh simulasi dimuat. Ini data latihan, bukan catatan harta atau tanggal haul pribadimu.");
+});
 ["#zakatCash","#zakatDebt","#zakatGoldPrice","#zakatHaulDate"].forEach(id=>$(id).addEventListener("input",calculateZakat));
 // Recalculate immediately whenever a simulated token purchase is confirmed.
 calculateZakat();
