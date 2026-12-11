@@ -1,40 +1,26 @@
-# HUNIVEST — Website Demo Versi Terbaru
+# HUNIVEST — Rebuild Area Investor
 
-Website ini disusun sebagai implementasi front-end berdasarkan layar utama pada desain Figma HUNIVEST.
+Versi ini memisahkan dua pengalaman:
+1. **Website publik** untuk pengunjung yang belum login.
+2. **Investor Space** untuk pengguna dengan sesi Supabase yang valid.
 
-## Isi fitur
-- Beranda dan navigasi responsif
-- Katalog properti dengan pencarian dan filter kategori
-- Kalkulator simulasi imbal hasil
-- Penjelasan cara kerja
-- Pratinjau dashboard investor
-- Marketplace dan detail properti
-- Form masuk dan daftar dalam mode demo
+## File
+- `index.html` — struktur halaman publik, autentikasi, dan area investor.
+- `style.css` — tampilan responsif.
+- `script.js` — navigasi, fitur demo, dan Supabase Auth.
 
-## Cara menjalankan
-Buka `index.html` langsung di browser, atau gunakan ekstensi Live Server di VS Code.
+## Fitur area investor
+Dashboard, Marketplace, Detail Properti, Dompet & Transaksi, Auto-Zakat (kalkulator edukatif), AI Assistant demo, Dampak Sosial, Laporan (ekspor CSV), dan Pengaturan Akun.
 
-## Deploy ke GitHub Pages
-1. Buat repository GitHub BARU (jangan gunakan repository `hunivest` yang lama).
-2. Upload seluruh isi folder ini ke root repository baru.
-3. Buka **Settings → Pages**.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-6. Tunggu proses selesai; GitHub akan menampilkan alamat website.
+## Pasang ke GitHub Pages
+Ganti file `index.html`, `style.css`, dan `script.js` di root repository dengan file versi ini. Jangan unggah folder induk sebagai subfolder. Commit perubahan, lalu muat ulang GitHub Pages.
 
-## Catatan penting
-Ini adalah prototipe front-end. Form autentikasi belum terhubung ke backend/database. Data properti, harga, progres, dan persentase adalah data simulasi untuk demonstrasi, bukan penawaran atau rekomendasi investasi. Tidak ada transaksi atau penyimpanan data sungguhan.
+## Supabase
+Kode menggunakan Project URL dan Publishable Key yang sudah terpasang pada proyek HUNIVEST. Jangan pernah menaruh Secret Key atau service_role key di browser.
 
+Pastikan di Supabase Authentication → URL Configuration:
+- Site URL diarahkan ke URL GitHub Pages HUNIVEST.
+- Redirect URLs mencakup URL GitHub Pages, misalnya `https://USERNAME.github.io/hunivest-demo/`.
 
-## Supabase Auth
-Website ini menggunakan Supabase Auth untuk registrasi, login, dan logout.
-Project URL dan publishable key berada di `script.js`. Publishable key aman
-digunakan di browser; jangan pernah memasukkan `service_role` atau secret key.
-
-Di Supabase Dashboard, buka Authentication → URL Configuration:
-- Site URL: `https://azzahrawidya12-maker.github.io`
-- Redirect URLs: `https://azzahrawidya12-maker.github.io/hunivest-demo/`
-
-Jika Email Confirmations aktif, pengguna harus mengklik tautan verifikasi yang
-dikirim Supabase sebelum dapat login. Data properti dan portofolio pada halaman
-masih berupa data simulasi; autentikasi saja yang sudah terhubung.
+## Batasan penting
+Ini masih **prototype front-end edukatif**. Nilai aset, saldo, token, proyek, transaksi, zakat, dan laporan adalah data contoh. Tidak ada deposit, penarikan, pembelian token, kontrak pintar, atau transaksi keuangan sungguhan. AI Assistant adalah respons demo lokal, bukan model AI eksternal. Jangan gunakan untuk menerima dana atau menawarkan investasi nyata.

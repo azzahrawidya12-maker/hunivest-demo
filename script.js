@@ -1,108 +1,247 @@
-const projects=[
- {id:1,name:"Apartemen BSD Syariah",location:"BSD City, Tangerang Selatan",category:"Apartemen",token:1000000,min:1000000,funding:72,yield:6.5},
- {id:2,name:"Ruko Niaga Cendana",location:"Ciputat, Tangerang Selatan",category:"Komersial",token:750000,min:1500000,funding:84,yield:7.2},
- {id:3,name:"Hunian Asri Depok",location:"Beji, Depok",category:"Hunian",token:500000,min:1000000,funding:45,yield:5.8},
- {id:4,name:"Apartemen Green Vista",location:"Bekasi Selatan, Bekasi",category:"Apartemen",token:850000,min:1700000,funding:91,yield:6.1},
- {id:5,name:"Ruang Usaha Madani",location:"Bogor Tengah, Bogor",category:"Komersial",token:600000,min:1200000,funding:33,yield:7.0},
- {id:6,name:"Residensi Harmoni",location:"Cibubur, Jakarta Timur",category:"Hunian",token:900000,min:1800000,funding:64,yield:6.3}
-];
-const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
-function card(p){return `<article class="property-card"><div class="property-visual"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga token<b>${rupiah(p.token)}</b></div><div>Asumsi/tahun<b>${p.yield}%*</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-detail="${p.id}">Lihat detail ↗</button></div></div></article>`}
-function renderProjects(){const q=(document.querySelector("#propertySearch")?.value||"").toLowerCase();const c=document.querySelector("#categoryFilter")?.value||"all";const list=projects.filter(p=>(c==="all"||p.category===c)&&`${p.name} ${p.location}`.toLowerCase().includes(q));document.querySelector("#propertyGrid").innerHTML=list.map(card).join("")||"<p>Tidak ada properti yang cocok.</p>";document.querySelector("#marketList").innerHTML=projects.filter(p=>(c==="all"||p.category===c)&&`${p.name} ${p.location}`.toLowerCase().includes(q)).map(p=>`<div class="market-item"><div><b>${p.name}</b><small>${p.location} · ${p.category} · progres demo ${p.funding}%</small></div><button data-detail="${p.id}">Detail proyek</button></div>`).join("")}
-function showToast(msg){const t=document.querySelector("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
-function showDetail(id){const p=projects.find(x=>x.id===Number(id));if(!p)return;document.querySelector("#detailName").textContent=p.name;document.querySelector("#detailLocation").textContent=p.location;document.querySelector("#detailToken").textContent=rupiah(p.token);document.querySelector("#detailMin").textContent=rupiah(p.min);document.querySelector("#detailFunding").textContent=p.funding+"%";location.hash="detail"}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b)showDetail(b.dataset.detail)});
-document.querySelector("#propertySearch").addEventListener("input",renderProjects);document.querySelector("#categoryFilter").addEventListener("change",renderProjects);renderProjects();
-function calculate(){const amount=Math.max(0,Number(document.querySelector("#amount").value)||0);const rate=Math.max(0,Math.min(100,Number(document.querySelector("#yield").value)||0))/100;const years=Math.max(0,Number(document.querySelector("#period").value)||0);const total=amount*Math.pow(1+rate,years);document.querySelector("#result").textContent=rupiah(total);document.querySelector("#profit").textContent="Ilustrasi pertumbuhan: "+rupiah(total-amount)}
-document.querySelector("#calculate").addEventListener("click",calculate);["amount","yield","period"].forEach(id=>document.getElementById(id).addEventListener("change",calculate));calculate();
-document.querySelector(".menu-toggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav").classList.remove("open")));
-
-// Supabase Auth — gunakan URL dan publishable key project HUNIVEST.
+// HUNIVEST — public site + investor dashboard + Supabase Auth
 const SUPABASE_URL = "https://ljihjkncgtsgsbpfgyty.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_In6-rXgacTZDLXNHmFdvtg_iFhVa-4T";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const loginForm = document.querySelector("#loginForm");
-const registerForm = document.querySelector("#registerForm");
-const userWelcome = document.querySelector("#userWelcome");
-const logoutButton = document.querySelector("#logoutButton");
+const projects = [
+  {id:1,name:"Apartemen BSD Syariah",location:"BSD City, Tangerang Selatan",category:"Apartemen",token:1000000,min:1000000,funding:72,yield:6.5,units:"Apartemen",description:"Contoh proyek apartemen dengan fasilitas hunian terpadu dan akses kawasan komersial."},
+  {id:2,name:"Ruko Niaga Cendana",location:"Ciputat, Tangerang Selatan",category:"Komersial",token:750000,min:1500000,funding:84,yield:7.2,units:"Ruko",description:"Contoh properti komersial untuk simulasi pembelajaran aset produktif."},
+  {id:3,name:"Hunian Asri Depok",location:"Beji, Depok",category:"Hunian",token:500000,min:1000000,funding:45,yield:5.8,units:"Rumah",description:"Contoh hunian dengan lingkungan yang mendukung kebutuhan keluarga."},
+  {id:4,name:"Apartemen Green Vista",location:"Bekasi Selatan, Bekasi",category:"Apartemen",token:850000,min:1700000,funding:91,yield:6.1,units:"Apartemen",description:"Contoh proyek apartemen di kawasan perkotaan Bekasi."},
+  {id:5,name:"Ruang Usaha Madani",location:"Bogor Tengah, Bogor",category:"Komersial",token:600000,min:1200000,funding:33,yield:7.0,units:"Ruang usaha",description:"Contoh ruang usaha untuk memahami karakter aset komersial."},
+  {id:6,name:"Residensi Harmoni",location:"Cibubur, Jakarta Timur",category:"Hunian",token:900000,min:1800000,funding:64,yield:6.3,units:"Rumah",description:"Contoh proyek hunian di area penyangga Jakarta."}
+];
 
-registerForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = document.querySelector("#registerName").value.trim();
-  const email = document.querySelector("#registerEmail").value.trim();
-  const password = document.querySelector("#registerPassword").value;
-  const submit = registerForm.querySelector('button[type="submit"]');
-  submit.disabled = true;
-  submit.textContent = "Memproses...";
-  try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: name },
-        emailRedirectTo: window.location.origin + window.location.pathname + "#dashboard"
-      }
-    });
-    if (error) throw error;
-    if (data.session) {
-      showToast("Pendaftaran berhasil. Selamat datang di HUNIVEST!");
-      window.location.hash = "dashboard";
-      updateUserUI(data.user);
-    } else {
-      showToast("Pendaftaran berhasil. Silakan cek email untuk konfirmasi sebelum login.");
-    }
-    registerForm.reset();
-  } catch (err) {
-    showToast("Pendaftaran gagal: " + (err.message || "Periksa data dan coba lagi."));
-  } finally {
-    submit.disabled = false;
-    submit.textContent = "Buat akun";
-  }
-});
+const transactions = [
+  {title:"Alokasi token simulasi",date:"10 Des 2026",type:"Pembelian demo",amount:"Rp 2.000.000",status:"Simulasi"},
+  {title:"Penambahan saldo demo",date:"05 Des 2026",type:"Deposit demo",amount:"Rp 5.000.000",status:"Simulasi"},
+  {title:"Distribusi hasil ilustratif",date:"01 Des 2026",type:"Imbal hasil demo",amount:"Rp 125.000",status:"Simulasi"},
+  {title:"Alokasi token simulasi",date:"18 Nov 2026",type:"Pembelian demo",amount:"Rp 1.500.000",status:"Simulasi"}
+];
 
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = document.querySelector("#loginEmail").value.trim();
-  const password = document.querySelector("#loginPassword").value;
-  const submit = loginForm.querySelector('button[type="submit"]');
-  submit.disabled = true;
-  submit.textContent = "Memeriksa...";
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-    showToast("Login berhasil. Selamat datang!");
-    window.location.hash = "dashboard";
-    updateUserUI(data.user);
-    loginForm.reset();
-  } catch (err) {
-    showToast("Login gagal: " + (err.message || "Periksa email dan kata sandi."));
-  } finally {
-    submit.disabled = false;
-    submit.textContent = "Masuk";
-  }
-});
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let activeProject = projects[0];
+let currentUser = null;
 
-function updateUserUI(user) {
-  if (!user) {
-    userWelcome.textContent = "Silakan masuk untuk melihat area pengguna. Data portofolio yang tampil masih berupa simulasi.";
-    logoutButton.hidden = true;
-    return;
-  }
-  const name = user.user_metadata?.full_name || user.email || "Investor";
-  userWelcome.textContent = `Halo, ${name}. Kamu berhasil masuk. Ringkasan portofolio di bawah ini masih berupa data simulasi.`;
-  logoutButton.hidden = false;
+function toast(message){
+  const el=$("#toast"); if(!el) return;
+  el.textContent=message; el.classList.add("show");
+  clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("show"),3400);
 }
-logoutButton.addEventListener("click", async () => {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) {
-    showToast("Gagal keluar: " + error.message);
-    return;
-  }
-  updateUserUI(null);
-  showToast("Kamu sudah keluar dari akun.");
-  window.location.hash = "home";
-});
-supabaseClient.auth.getSession().then(({ data }) => updateUserUI(data.session?.user || null));
-supabaseClient.auth.onAuthStateChange((_event, session) => updateUserUI(session?.user || null));
+function projectCard(p){
+  return `<article class="property-card"><div class="property-visual"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga token<b>${rupiah(p.token)}</b></div><div>Asumsi/tahun<b>${p.yield.toLocaleString("id-ID")}%*</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
+}
+function filterProjects(search,category){
+  const q=(search||"").trim().toLowerCase();
+  return projects.filter(p=>(category==="all"||!category||p.category===category)&&`${p.name} ${p.location} ${p.category}`.toLowerCase().includes(q));
+}
+function renderPublicProjects(){
+  const grid=$("#publicPropertyGrid"); if(!grid)return;
+  const list=filterProjects($("#publicSearch").value,$("#publicCategory").value);
+  grid.innerHTML=list.map(projectCard).join("")||'<p class="empty-state">Tidak ada properti yang cocok.</p>';
+}
+function renderInvestorProjects(){
+  const grid=$("#investorPropertyGrid"); if(!grid)return;
+  const list=filterProjects($("#marketSearch").value,$("#marketCategory").value);
+  grid.innerHTML=list.map(projectCard).join("")||'<p class="empty-state">Tidak ada properti yang cocok.</p>';
+}
+function calculate(amountId,yieldId,periodId,resultId,profitId){
+  const amount=Math.max(0,Number($(amountId).value)||0);
+  const rate=Math.max(0,Math.min(100,Number($(yieldId).value)||0))/100;
+  const years=Math.max(0,Math.min(50,Number($(periodId).value)||0));
+  const total=amount*Math.pow(1+rate,years);
+  $(resultId).textContent=rupiah(total);
+  $(profitId).textContent="Ilustrasi pertumbuhan: "+rupiah(total-amount);
+}
+function renderDashboard(){
+  const name=currentUser?.user_metadata?.full_name || currentUser?.email?.split("@")[0] || "Investor";
+  const first=name.trim().split(/\s+/)[0];
+  $("#welcomeName").textContent=first;
+  $("#sidebarName").textContent=name;
+  $("#sidebarEmail").textContent=currentUser?.email||"";
+  $("#sidebarAvatar").textContent=first.charAt(0).toUpperCase();
+  $("#topAvatar").textContent=first.charAt(0).toUpperCase();
+  $("#settingsName").value=name;
+  $("#settingsEmail").value=currentUser?.email||"";
+  $("#dashboardHoldings").innerHTML=projects.slice(0,3).map((p,i)=>`<div class="holding-row"><div class="holding-thumb">${i===0?"⌂":i===1?"▤":"⌂"}</div><div><b>${p.name}</b><small>${p.category} · ${p.location}</small></div><strong>${[8,6.5,4][i]} HNV</strong></div>`).join("");
+  $("#dashboardActivity").innerHTML=transactions.slice(0,3).map(t=>`<div class="activity-row"><span class="activity-icon">↗</span><div><b>${t.title}</b><small>${t.date} · ${t.type}</small></div><strong>${t.amount}</strong></div>`).join("");
+  $("#transactionRows").innerHTML=transactions.map(t=>`<tr><td><b>${t.title}</b></td><td>${t.date}</td><td>${t.type}</td><td>${t.amount}</td><td><span class="status-pill">${t.status}</span></td></tr>`).join("");
+}
+function showPage(page){
+  const allowed=["dashboard","marketplace","property","wallet","zakat","assistant","impact","reports","settings"];
+  if(!allowed.includes(page))page="dashboard";
+  $$(".app-page").forEach(el=>el.classList.toggle("active",el.id===`page-${page}`));
+  $$(".investor-nav [data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+  const labels={dashboard:"Dashboard",marketplace:"Marketplace",property:"Detail Properti",wallet:"Dompet & Transaksi",zakat:"Auto-Zakat",assistant:"AI Assistant",impact:"Dampak Sosial",reports:"Laporan",settings:"Pengaturan Akun"};
+  $("#topbarPage").textContent=labels[page];
+  $("#investorSidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openProject(id){
+  const p=projects.find(x=>x.id===Number(id)); if(!p)return;
+  activeProject=p;
+  $("#appDetailName").textContent=p.name;
+  $("#appDetailLocation").textContent=p.location;
+  $("#appDetailCategory").textContent=p.category;
+  $("#appDetailToken").textContent=rupiah(p.token);
+  $("#appDetailMin").textContent=rupiah(p.min);
+  $("#appDetailYield").textContent=p.yield.toLocaleString("id-ID")+"%";
+  $("#appDetailFunding").textContent=p.funding+"%";
+  $("#appDetailProgress").style.width=p.funding+"%";
+  showPage("property");
+}
+function setAuthView(view){
+  $("#publicSite").classList.add("hidden");
+  $("#investorApp").classList.add("hidden");
+  $("#authScreen").classList.remove("hidden");
+  $("#loginForm").classList.toggle("hidden",view!=="login");
+  $("#registerForm").classList.toggle("hidden",view!=="register");
+  $("#authHeroTitle").innerHTML=view==="register"?"Mulai perjalanan<br><em>investasi syariah.</em>":"Satu Token,<br><em>Satu Kepemilikan.</em>";
+  window.scrollTo(0,0);
+}
+function showPublic(){
+  $("#authScreen").classList.add("hidden");
+  $("#investorApp").classList.add("hidden");
+  $("#publicSite").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function showInvestor(user){
+  currentUser=user;
+  $("#publicSite").classList.add("hidden");
+  $("#authScreen").classList.add("hidden");
+  $("#investorApp").classList.remove("hidden");
+  renderDashboard(); renderInvestorProjects(); showPage("dashboard");
+}
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){toast("Gagal keluar: "+error.message);return;}
+  currentUser=null; showPublic(); toast("Kamu sudah keluar dari akun.");
+}
 
+// Public page events
+$("#publicSearch").addEventListener("input",renderPublicProjects);
+$("#publicCategory").addEventListener("change",renderPublicProjects);
+renderPublicProjects();
+$("#publicCalculate").addEventListener("click",()=>calculate("#publicAmount","#publicYield","#publicPeriod","#publicResult","#publicProfit"));
+["#publicAmount","#publicYield","#publicPeriod"].forEach(id=>$(id).addEventListener("change",()=>calculate("#publicAmount","#publicYield","#publicPeriod","#publicResult","#publicProfit")));
+calculate("#publicAmount","#publicYield","#publicPeriod","#publicResult","#publicProfit");
+$(".menu-toggle").addEventListener("click",()=>$(".main-nav").classList.toggle("open"));
+$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$(".main-nav").classList.remove("open")));
+
+// Navigation/auth triggers
+document.addEventListener("click",e=>{
+  const auth=e.target.closest("[data-auth-view]");
+  if(auth){e.preventDefault();setAuthView(auth.dataset.authView);return;}
+  const page=e.target.closest("[data-page]");
+  if(page){e.preventDefault();if(!currentUser){setAuthView("login");return;}showPage(page.dataset.page);return;}
+  const project=e.target.closest("[data-open-project]");
+  if(project){openProject(project.dataset.openProject);return;}
+});
+$("#backToPublic").addEventListener("click",e=>{e.preventDefault();showPublic();});
+$("#authBack").addEventListener("click",showPublic);
+$("#logoutButton").addEventListener("click",logout);
+$("#settingsLogout").addEventListener("click",logout);
+$("#sidebarToggle").addEventListener("click",()=>$("#investorSidebar").classList.toggle("open"));
+$("#marketSearch").addEventListener("input",renderInvestorProjects);
+$("#marketCategory").addEventListener("change",renderInvestorProjects);
+
+// Supabase registration
+$("#registerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
+  const fullName=$("#registerName").value.trim(),email=$("#registerEmail").value.trim(),password=$("#registerPassword").value;
+  button.disabled=true;button.textContent="Memproses...";
+  try{
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:window.location.href.split("#")[0]}});
+    if(error)throw error;
+    form.reset();
+    if(data.session){showInvestor(data.user);toast("Akun berhasil dibuat. Selamat datang di HUNIVEST!");}
+    else{setAuthView("login");toast("Pendaftaran berhasil. Silakan konfirmasi email, lalu masuk.");}
+  }catch(err){toast("Pendaftaran gagal: "+(err.message||"Silakan coba lagi."));}
+  finally{button.disabled=false;button.textContent="Buat akun";}
+});
+
+// Supabase login
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
+  const email=$("#loginEmail").value.trim(),password=$("#loginPassword").value;
+  button.disabled=true;button.textContent="Memproses...";
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    form.reset();showInvestor(data.user);toast("Berhasil masuk. Dashboard investor siap digunakan.");
+  }catch(err){toast("Login gagal: "+(err.message||"Periksa email dan kata sandi."));}
+  finally{button.disabled=false;button.textContent="Masuk";}
+});
+
+// Keep public/investor experience in sync with Supabase session on refresh.
+supabaseClient.auth.getSession().then(({data,error})=>{
+  if(error){console.error(error);showPublic();return;}
+  if(data.session)showInvestor(data.session.user);else showPublic();
+});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  if(session?.user){showInvestor(session.user);}
+  else if(!session){currentUser=null;showPublic();}
+});
+
+// Property detail CTA
+$("#detailSimulate").addEventListener("click",()=>{
+  $("#publicAmount").value=activeProject.min;
+  $("#publicYield").value=activeProject.yield;
+  $("#publicPeriod").value=3;
+  calculate("#publicAmount","#publicYield","#publicPeriod","#publicResult","#publicProfit");
+  toast("Asumsi proyek dimasukkan ke kalkulator simulasi.");
+  showPage("wallet");
+});
+
+// Wallet/report CSV export
+function downloadCSV(filename,rows){
+  const csv=rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+$("#downloadTransactions").addEventListener("click",()=>downloadCSV("HUNIVEST-riwayat-transaksi-demo.csv",[["Aktivitas","Tanggal","Jenis","Nominal","Status"],...transactions.map(t=>[t.title,t.date,t.type,t.amount,t.status])]));
+$("#downloadReport").addEventListener("click",()=>downloadCSV("HUNIVEST-laporan-portofolio-demo.csv",[["Laporan HUNIVEST — DEMO"],["Periode","Juli–Desember 2026"],["Nilai portofolio simulasi","Rp 24.850.000"],["Perubahan ilustratif","+4,8%"],["Proyek diikuti","3"],["Catatan","Seluruh data merupakan simulasi, bukan transaksi atau kepemilikan nyata."],[],["Nama Proyek","Kategori","Lokasi","Harga Token","Progres"],...projects.map(p=>[p.name,p.category,p.location,rupiah(p.token),p.funding+"%"])]));
+
+// Auto-Zakat educational calculator
+function calculateZakat(){
+  const assets=Math.max(0,Number($("#zakatAssets").value)||0);
+  const debt=Math.max(0,Number($("#zakatDebt").value)||0);
+  const nisab=Math.max(0,Number($("#zakatNisab").value)||0);
+  const net=Math.max(0,assets-debt);
+  const eligible=nisab>0&&net>=nisab;
+  const amount=eligible?net*.025:0;
+  $("#zakatResult").textContent=rupiah(amount);
+  $("#zakatStatus").textContent=eligible?"Mencapai nisab — cek ketentuan haul":"Belum mencapai nisab";
+  $("#zakatExplanation").textContent=eligible?"Aset bersih mencapai nilai nisab yang dimasukkan. Angka 2,5% hanya ilustrasi dan belum memastikan kewajiban zakat.":"Aset bersih belum mencapai nilai nisab yang dimasukkan. Periksa kembali nilai nisab dan jenis aset yang diperhitungkan.";
+}
+$("#calculateZakat").addEventListener("click",calculateZakat);
+["#zakatAssets","#zakatDebt","#zakatNisab"].forEach(id=>$(id).addEventListener("input",calculateZakat));
+calculateZakat();
+
+// Local demo assistant — no external AI service or personal financial advice.
+function assistantReply(q){
+  const s=q.toLowerCase();
+  if(s.includes("token"))return "Tokenisasi properti adalah konsep merepresentasikan bagian atau hak ekonomi atas suatu aset menggunakan token digital. Detail hak, legalitas, kustodian, dan mekanisme proyek harus diperiksa secara terpisah. Di HUNIVEST ini hanya materi edukasi simulasi.";
+  if(s.includes("dashboard")||s.includes("portofolio"))return "Dashboard merangkum nilai portofolio simulasi, saldo demo, jumlah token ilustratif, proyek yang diikuti, grafik perkembangan, dan aktivitas terbaru. Semua angka pada versi ini adalah data contoh.";
+  if(s.includes("kalkulator")||s.includes("hitung"))return "Kalkulator menghitung ilustrasi nilai akhir berdasarkan nominal, asumsi persentase tahunan, dan periode. Hasilnya bukan janji atau jaminan keuntungan serta belum memperhitungkan biaya dan risiko.";
+  if(s.includes("zakat"))return "Menu Auto-Zakat menyediakan kalkulator edukatif dengan input aset, utang jatuh tempo, dan nilai nisab. Perhitungan sebenarnya bergantung pada jenis aset, haul, nisab yang berlaku, dan ketentuan syariah. Konsultasikan dengan lembaga zakat tepercaya.";
+  if(s.includes("marketplace")||s.includes("properti"))return "Marketplace berisi contoh proyek dengan kategori, lokasi, harga token simulasi, asumsi tahunan, dan progres pendanaan ilustratif. Pilih tombol Lihat detail untuk membuka halaman detail proyek.";
+  if(s.includes("transaksi")||s.includes("dompet"))return "Dompet & Transaksi menampilkan saldo dan riwayat aktivitas demo. Tidak ada deposit, penarikan, pembelian, atau pemindahan dana sungguhan di versi ini.";
+  return "Aku bisa menjelaskan tokenisasi properti, dashboard, marketplace, kalkulator simulasi, Auto-Zakat, dompet & transaksi, laporan, dan dampak sosial. Coba tanyakan salah satu topik tersebut.";
+}
+function sendAssistant(text){
+  const q=(text||"").trim();if(!q)return;
+  const box=$("#chatMessages");
+  box.insertAdjacentHTML("beforeend",`<div class="chat-bubble user">${escapeHTML(q)}</div><div class="chat-bubble bot">${escapeHTML(assistantReply(q))}</div>`);
+  $("#assistantQuestion").value="";box.scrollTop=box.scrollHeight;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("#assistantForm").addEventListener("submit",e=>{e.preventDefault();sendAssistant($("#assistantQuestion").value);});
+$$("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendAssistant(b.dataset.prompt)));
+
+// Initial view: the auth session handler decides which shell is visible.
