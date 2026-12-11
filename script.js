@@ -513,3 +513,29 @@ $("#assistantForm").addEventListener("submit",e=>{e.preventDefault();sendAssista
 $$("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendAssistant(b.dataset.prompt)));
 
 // Initial view: the auth session handler decides which shell is visible.
+
+
+// Theme preference: Light / Dark (persisted in this browser).
+(function initThemePreference(){
+  const key = "hunivest-theme";
+  const toggle = document.getElementById("themeToggle");
+  const label = document.getElementById("themeModeLabel");
+  const desc = document.getElementById("themeDescription");
+  if(!toggle) return;
+  function applyTheme(theme){
+    const dark = theme === "dark";
+    document.body.classList.toggle("dark-mode", dark);
+    toggle.setAttribute("aria-checked", String(dark));
+    toggle.setAttribute("aria-label", dark ? "Nonaktifkan mode gelap" : "Aktifkan mode gelap");
+    if(label) label.textContent = dark ? "Gelap" : "Terang";
+    if(desc) desc.textContent = dark ? "Mode gelap aktif. Lebih nyaman untuk suasana redup." : "Mode terang aktif. Tampilan putih hangat seperti semula.";
+  }
+  let saved = "light";
+  try { saved = localStorage.getItem(key) || "light"; } catch(e) {}
+  applyTheme(saved);
+  toggle.addEventListener("click", function(){
+    const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
+    try { localStorage.setItem(key, next); } catch(e) {}
+    applyTheme(next);
+  });
+})();

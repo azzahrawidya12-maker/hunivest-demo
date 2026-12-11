@@ -503,3 +503,66 @@ input::placeholder,textarea::placeholder{color:#858078;opacity:1}
   .hero-art.hero-photo{min-height:440px!important;height:440px!important}
   .hero-art.hero-photo .art-caption{left:22px!important;bottom:24px!important}
 }
+
+
+/* Settings theme switch */
+.theme-setting-row{align-items:center!important;gap:18px!important}
+.theme-switch-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.theme-switch{
+  width:48px;height:27px;border:0;border-radius:99px;background:#D8D1C5;
+  padding:3px;cursor:pointer;display:flex;align-items:center;transition:background .2s ease;
+}
+.theme-switch-knob{width:21px;height:21px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .2s ease}
+.theme-switch[aria-checked="true"]{background:#62605B}
+.theme-switch[aria-checked="true"] .theme-switch-knob{transform:translateX(21px)}
+.theme-mode-label{font-size:12px;font-weight:600;color:#4B4944;min-width:38px}
+body.dark-mode{background:#171817!important;color:#EAE7E0!important}
+body.dark-mode .site-header,
+body.dark-mode .investor-topbar,
+body.dark-mode .sidebar,
+body.dark-mode .panel,
+body.dark-mode .metric-card,
+body.dark-mode .property-card,
+body.dark-mode .feature-card,
+body.dark-mode .form-panel,
+body.dark-mode .trust-strip,
+body.dark-mode .footer,
+body.dark-mode .app-page,
+body.dark-mode .investor-content{background:#202220!important;color:#EAE7E0!important;border-color:#393B37!important}
+body.dark-mode .hero,
+body.dark-mode .calculator-section,
+body.dark-mode .auth-brand{background:#242622!important;color:#EAE7E0!important}
+body.dark-mode .hero-copy h1,
+body.dark-mode .hero h1,
+body.dark-mode .hero h1 em,
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,
+body.dark-mode h4,body.dark-mode b,
+body.dark-mode .brand,body.dark-mode .nav-item,
+body.dark-mode .topbar-kicker,body.dark-mode .investor-topbar b{color:#F1EEE8!important}
+body.dark-mode p,body.dark-mode li,body.dark-mode label,
+body.dark-mode small,body.dark-mode span,
+body.dark-mode .hero-copy>p,body.dark-mode .hero-stats span,
+body.dark-mode .page-heading p,body.dark-mode .demo-note,
+body.dark-mode .panel p,body.dark-mode .property-card p,
+body.dark-mode .feature-card p{color:#C3BFB5!important}
+body.dark-mode input,body.dark-mode select,body.dark-mode textarea{
+  background:#292C28!important;color:#F1EEE8!important;border-color:#4A4D46!important
+}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#A6A196!important}
+body.dark-mode .btn-outline{background:transparent!important;color:#F1EEE8!important;border-color:#777064!important}
+body.dark-mode .btn-green,body.dark-mode .btn-gold{background:#D6C7A5!important;color:#242622!important;border-color:#D6C7A5!important}
+body.dark-mode .zakat-result{background:#292C28!important;border-color:#4A4D46!important}
+body.dark-mode #page-zakat .zakat-result *{color:#EAE7E0!important}
+body.dark-mode #page-zakat .zakat-result h2,
+body.dark-mode #page-zakat .zakat-result>b{color:#FFFFFF!important}
+body.dark-mode #page-zakat .zakat-result .calc-disclaimer{background:#202220!important;color:#C3BFB5!important;border-color:#4A4D46!important}
+body.dark-mode .notice-banner{background:#292C28!important;color:#EAE7E0!important;border-color:#4A4D46!important}
+body.dark-mode .nav-item.active,body.dark-mode .nav-item:hover{background:#383A34!important;color:#FFFFFF!important}
+body.dark-mode .soft-tag,body.dark-mode .status-pill{background:#383A34!important;color:#EAE7E0!important}
+body.dark-mode .theme-mode-label{color:#F1EEE8!important}
+body.dark-mode .theme-switch{background:#B6A995}
+body.dark-mode .theme-switch-knob{background:#292A28}
+body.dark-mode .chat-bubble.bot{background:#30332E!important;color:#EAE7E0!important}
+body.dark-mode .chat-bubble.user{background:#D6C7A5!important;color:#242622!important}
+body.dark-mode .table-wrap,body.dark-mode table,body.dark-mode th,body.dark-mode td{background:#202220!important;color:#EAE7E0!important;border-color:#393B37!important}
+body.dark-mode .hero-art.hero-photo{background:#292C28!important}
