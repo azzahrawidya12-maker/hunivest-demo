@@ -18,7 +18,7 @@ document.querySelector("#calculate").addEventListener("click",calculate);["amoun
 document.querySelector(".menu-toggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav").classList.remove("open")));
 
 // Supabase Auth — gunakan URL dan publishable key project HUNIVEST.
-const SUPABASE_URL = "https://ljihjkncgtsgsbpfgty.supabase.co";
+const SUPABASE_URL = "https://ljihjkncgtsgsbpfgyty.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_In6-rXgacTZDLXNHmFdvtg_iFhVa-4T";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
