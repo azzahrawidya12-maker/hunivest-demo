@@ -234,3 +234,54 @@ input:focus,select:focus,textarea:focus{border-color:#B6A995!important;box-shado
 th{color:#858078!important}td,th{border-color:#EEEAE2!important}
 .empty-state,.demo-note{color:#858078!important}
 @media(max-width:760px){.main-nav{background:#FFFFFF!important}}
+
+
+/* HUNIVEST Warm White Luxury — visual readability refinement */
+:root{
+  --green:#292A28; --green2:#46443F; --deep:#292A28;
+  --gold:#B6A995; --gold2:#B6A995; --cream:#F7F5F0; --paper:#FFFFFF;
+  --ink:#4B4944; --muted:#716D66; --line:#E8E2D8; --sage:#EEEAE2;
+}
+body{background:#F7F5F0;color:#4B4944}
+h1,h2,h3,h4,h5,h6,.brand,.page-heading h1,.welcome-row h1{color:#292A28}
+p,li,label,small,.demo-note,.page-heading p,.form-panel>p,.panel p{color:#62605B}
+label,.form-panel label{display:block;color:#4B4944;font-weight:600;line-height:1.55}
+input,select,textarea{color:#292A28;background:#FFFFFF;border:1px solid #DCD5C9}
+input::placeholder,textarea::placeholder{color:#858078;opacity:1}
+.btn-green,.btn-gold{background:#292A28;color:#FFFFFF}
+.btn-outline{border:1px solid #B6A995;background:#FFFFFF;color:#292A28}
+.text-button,.text-link,.inline-link,.back-link{color:#4B4944}
+.kicker,.eyebrow-pill{color:#8B7961}
+.panel,.metric-card,.property-card,.feature-card{background:#FFFFFF;color:#4B4944;border-color:#E8E2D8}
+.panel h3,.panel h2,.metric-card b,.property-card h3{color:#292A28}
+.panel p,.metric-card span,.property-card p,.feature-card p{color:#62605B}
+.hero{background:#F7F5F0;color:#292A28}
+.hero h1{color:#292A28}
+.hero h1 em{color:#292A28}
+.hero-copy>p{color:#62605B}
+.hero-stats b,.hero-stats span{color:#62605B}
+.hero-photo{position:relative;min-height:510px;overflow:hidden;background:#E8E2D8}
+.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+.hero-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(25,24,22,.58));pointer-events:none}
+.hero-photo .art-caption{z-index:2;left:8%;bottom:34px;color:#FFFFFF;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero-photo .art-caption span,.hero-photo .art-caption b{color:#FFFFFF}
+.zakat-result{background:#FFFFFF!important;color:#292A28!important;border:1px solid #DCD5C9!important;box-shadow:0 12px 32px rgba(41,42,40,.06)}
+.zakat-result .kicker{color:#8B7961!important}
+.zakat-result h2{color:#292A28!important;font-size:38px}
+.zakat-result>b{color:#4B4944!important;font-size:14px;line-height:1.6}
+.zakat-result>p,.zakat-result .calc-disclaimer{color:#62605B!important;font-size:13px;line-height:1.75}
+.zakat-result .calc-disclaimer{background:#F7F5F0;border:1px solid #E8E2D8;border-radius:9px;padding:14px;margin-top:12px}
+#page-zakat .form-panel{background:#FFFFFF}
+#page-zakat .form-panel input{color:#292A28;background:#FFFFFF}
+#page-zakat .demo-note{color:#716D66!important;line-height:1.7}
+#page-zakat .form-panel label{color:#4B4944}
+#page-zakat .btn{color:#FFFFFF}
+#page-zakat .btn-outline{color:#292A28}
+.notice-banner{color:#4B4944;background:#F7F5F0;border-color:#E8E2D8}
+.notice-banner b,.notice-banner span{color:#4B4944}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .hero-photo{min-height:330px}
+ .hero-copy{padding:55px 7% 42px}
+ .zakat-result{min-height:280px}
+}
