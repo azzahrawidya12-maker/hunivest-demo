@@ -514,28 +514,38 @@ $$("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendAssistant(b.da
 
 // Initial view: the auth session handler decides which shell is visible.
 
+// HUNIVEST appearance preference. Buttons are explicit and persist on this device.
+(function(){
+  function setupHunivestTheme(){
+    const lightBtn = document.getElementById("themeLightButton");
+    const darkBtn = document.getElementById("themeDarkButton");
+    const label = document.getElementById("themeModeLabel");
+    const desc = document.getElementById("themeDescription");
+    if(!lightBtn || !darkBtn) return;
 
-// Theme preference: Light / Dark (persisted in this browser).
-(function initThemePreference(){
-  const key = "hunivest-theme";
-  const toggle = document.getElementById("themeToggle");
-  const label = document.getElementById("themeModeLabel");
-  const desc = document.getElementById("themeDescription");
-  if(!toggle) return;
-  function applyTheme(theme){
-    const dark = theme === "dark";
-    document.body.classList.toggle("dark-mode", dark);
-    toggle.setAttribute("aria-checked", String(dark));
-    toggle.setAttribute("aria-label", dark ? "Nonaktifkan mode gelap" : "Aktifkan mode gelap");
-    if(label) label.textContent = dark ? "Gelap" : "Terang";
-    if(desc) desc.textContent = dark ? "Mode gelap aktif. Lebih nyaman untuk suasana redup." : "Mode terang aktif. Tampilan putih hangat seperti semula.";
+    function setTheme(mode){
+      const dark = mode === "dark";
+      document.body.classList.toggle("dark-mode", dark);
+      document.documentElement.setAttribute("data-hunivest-theme", dark ? "dark" : "light");
+      lightBtn.classList.toggle("active", !dark);
+      darkBtn.classList.toggle("active", dark);
+      lightBtn.setAttribute("aria-pressed", String(!dark));
+      darkBtn.setAttribute("aria-pressed", String(dark));
+      if(label) label.textContent = "Tampilan aktif: " + (dark ? "Gelap" : "Terang");
+      if(desc) desc.textContent = dark
+        ? "Mode gelap aktif. Warna halaman berubah menjadi gelap dan teks menjadi terang."
+        : "Mode terang aktif. Tampilan putih hangat HUNIVEST.";
+      try { localStorage.setItem("hunivest-theme", dark ? "dark" : "light"); } catch(e) {}
+    }
+    let initial = "light";
+    try { initial = localStorage.getItem("hunivest-theme") || "light"; } catch(e) {}
+    setTheme(initial);
+    lightBtn.addEventListener("click", function(){ setTheme("light"); });
+    darkBtn.addEventListener("click", function(){ setTheme("dark"); });
   }
-  let saved = "light";
-  try { saved = localStorage.getItem(key) || "light"; } catch(e) {}
-  applyTheme(saved);
-  toggle.addEventListener("click", function(){
-    const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
-    try { localStorage.setItem(key, next); } catch(e) {}
-    applyTheme(next);
-  });
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", setupHunivestTheme, {once:true});
+  } else {
+    setupHunivestTheme();
+  }
 })();

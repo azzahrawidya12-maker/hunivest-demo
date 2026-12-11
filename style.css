@@ -566,3 +566,27 @@ body.dark-mode .chat-bubble.bot{background:#30332E!important;color:#EAE7E0!impor
 body.dark-mode .chat-bubble.user{background:#D6C7A5!important;color:#242622!important}
 body.dark-mode .table-wrap,body.dark-mode table,body.dark-mode th,body.dark-mode td{background:#202220!important;color:#EAE7E0!important;border-color:#393B37!important}
 body.dark-mode .hero-art.hero-photo{background:#292C28!important}
+
+/* Clear, visible theme selector in Settings */
+.theme-preference-card{
+  margin:12px 0 8px;padding:18px 16px;background:#F7F5F0;
+  border:1px solid #E8E2D8;border-radius:12px;display:grid;gap:13px;
+}
+.theme-preference-heading b{display:block;color:#292A28;font-size:13px}
+.theme-preference-heading small{display:block;color:#716D66;font-size:11px;line-height:1.6;margin-top:5px}
+.theme-choice-group{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.theme-choice{
+  min-height:44px;padding:10px 12px;border:1px solid #D8D1C5;border-radius:8px;
+  background:#FFFFFF;color:#4B4944;font-size:11px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.theme-choice span{font-size:16px;line-height:1}
+.theme-choice.active{background:#292A28;color:#FFFFFF;border-color:#292A28}
+.theme-current{color:#716D66;font-size:10px}
+body.dark-mode .theme-preference-card{background:#292C28!important;border-color:#4A4D46!important}
+body.dark-mode .theme-preference-heading b{color:#F1EEE8!important}
+body.dark-mode .theme-preference-heading small,
+body.dark-mode .theme-current{color:#C3BFB5!important}
+body.dark-mode .theme-choice{background:#202220!important;color:#EAE7E0!important;border-color:#55584F!important}
+body.dark-mode .theme-choice.active{background:#D6C7A5!important;color:#242622!important;border-color:#D6C7A5!important}
+@media(max-width:520px){.theme-choice-group{grid-template-columns:1fr}}
