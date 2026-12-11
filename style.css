@@ -10,3 +10,42 @@
 .buy-demo-box p{font-weight:700;margin:8px 0 12px}
 .buy-demo-box small{display:block;color:#778078;margin-top:9px;line-height:1.5}
 .btn-outline{background:transparent!important;border:1px solid #294b3d!important;color:#294b3d!important;margin-top:10px}
+
+/* Token purchase review + generated property gallery */
+.property-visual{background-size:cover;background-position:center;min-height:155px;}
+.property-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,42,29,.05),rgba(17,42,29,.28));pointer-events:none}
+.detail-photo-wrap{background:#dce7dd}
+.detail-photo{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}
+.detail-photo-wrap .property-chip{position:absolute;z-index:2;top:18px;left:18px}
+.asset-terms{margin-top:18px}
+.asset-terms h3{font:700 19px "Playfair Display";margin:0 0 12px}
+.asset-terms p{font-size:12px;line-height:1.65;color:var(--muted)}
+.asset-terms small{font-size:10px;color:var(--muted);line-height:1.6;display:block}
+.purchase-overlay{position:fixed;inset:0;background:rgba(13,29,20,.62);z-index:200;display:grid;place-items:center;padding:22px;overflow:auto}
+.purchase-overlay.hidden{display:none!important}
+.purchase-modal{position:relative;background:#fff;border-radius:18px;width:min(100%,690px);max-height:92vh;overflow:auto;padding:30px;box-shadow:0 25px 80px rgba(0,0,0,.25)}
+.purchase-modal h2{font:700 29px "Playfair Display";margin:8px 0 20px}
+.modal-x{position:absolute;right:20px;top:16px;border:0;background:#f1f4ef;border-radius:50%;width:36px;height:36px;font-size:24px;cursor:pointer;color:var(--green)}
+.review-property{display:flex;gap:15px;align-items:center;padding:12px;background:#f5f7f2;border-radius:12px;margin-bottom:17px}
+.review-property img{width:118px;height:88px;object-fit:cover;border-radius:8px}
+.review-property b,.review-property small{display:block}
+.review-property b{font-size:14px}
+.review-property small{font-size:10px;color:var(--muted);margin:5px 0 9px}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.review-grid>div{padding:14px;background:#f8f9f6;border-radius:9px}
+.review-grid small,.review-grid b{display:block}
+.review-grid small{font-size:10px;color:var(--muted);margin-bottom:7px}
+.review-grid b{font-size:15px}
+.review-grid .review-total{background:#eaf1e9;border:1px solid #dce7dd}
+.review-grid .review-total b{font:700 24px "Playfair Display";color:var(--green)}
+.review-explain{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.review-explain p{display:grid;gap:5px;font-size:11px;line-height:1.6}
+.review-explain span{color:var(--muted)}
+.review-balance{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px;background:#f8f9f6;border-radius:9px;font-size:11px}
+.review-warning{font-size:11px;color:var(--green);font-weight:700}
+.review-disclaimer{font-size:10px;color:#8a6e35;background:#fbf7e9;padding:12px;border-radius:8px;line-height:1.6}
+.review-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.review-actions .btn{margin:0}
+#reviewConfirm:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.purchase-modal{padding:22px 17px}.purchase-modal h2{font-size:24px}.review-property img{width:90px;height:78px}.review-grid{grid-template-columns:1fr 1fr}.review-actions .btn{flex:1}.detail-photo{min-height:300px}}
+.property-visual:before,.property-visual:after{display:none!important}

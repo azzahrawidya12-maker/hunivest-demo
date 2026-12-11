@@ -4,14 +4,14 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_In6-rXgacTZDLXNHmFdvtg_iFhVa-4T
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const projects = [
-  {id:1,name:"Teh Via Kost",location:"Sindangsari, depan gerbang utama Kampus Baru UNTIRTA",category:"Kos-kosan",token:250000,min:500000,funding:72,yield:7.2,units:"Kamar kos",description:"Nama dan petunjuk lokasi mengikuti daftar yang diberikan pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi HUNIVEST."},
-  {id:2,name:"RedLiving Syariah MKostel - Tower A1 Kencana Loka",location:"Sindangsari, kawasan Kampus Baru UNTIRTA",category:"Kos-kosan",token:300000,min:600000,funding:84,yield:8.1,units:"Unit kamar",description:"Konsep apartemen mini sesuai keterangan pengguna. Angka token, progres, okupansi, dan proyeksi hasil hanya untuk demonstrasi."},
-  {id:3,name:"Nayya Home",location:"Sindangsari, dekat Kampus Baru UNTIRTA",category:"Kos-kosan",token:275000,min:550000,funding:45,yield:7.8,units:"Kamar kos putri",description:"Khusus putri, sesuai daftar pengguna. Harga, progres, okupansi, dan proyeksi hasil merupakan data simulasi."},
-  {id:4,name:"Citra Sindangsari Kost",location:"Pinggir jalan utama Palima-Ciomas, Sindangsari",category:"Kos-kosan",token:225000,min:450000,funding:91,yield:8.4,units:"Kamar kos",description:"Nama dan petunjuk lokasi mengikuti daftar pengguna. Seluruh angka finansial dan detail operasional adalah data contoh."},
-  {id:5,name:"Humaira Kost",location:"Perumahan Pesona Sindangheula, Sindangsari",category:"Kos-kosan",token:200000,min:400000,funding:33,yield:7.5,units:"Kamar kos",description:"Nama dan kawasan mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah simulasi."},
-  {id:6,name:"Perumahan Pesona Sindangheula",location:"Sindangheula, kawasan Sindangsari",category:"Kontrakan / Perumahan",token:250000,min:500000,funding:64,yield:7.0,units:"Unit kontrakan",description:"Kompleks utama berburu kontrakan, sesuai keterangan pengguna. Data harga, progres, okupansi, dan hasil adalah simulasi."},
-  {id:7,name:"KIKA Kost & Studio",location:"Kompleks Pesona, Blok E",category:"Kontrakan / Perumahan",token:350000,min:700000,funding:58,yield:7.4,units:"Unit kost & studio",description:"Nama dan lokasi mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi."},
-  {id:8,name:"Perumahan Palima Grand City",location:"Arah lampu merah Palima",category:"Kontrakan / Perumahan",token:400000,min:800000,funding:49,yield:7.1,units:"Unit sewa",description:"Alternatif arah lampu merah Palima, sesuai keterangan pengguna. Seluruh angka finansial dan detail unit merupakan simulasi."}
+  {id:1,name:"Teh Via Kost",location:"Sindangsari, depan gerbang utama Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:72,yield:5,units:"Kamar kos",image:"assets/teh-via-kost.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan rumah kos dan unit kamar sewa di depan gerbang utama Kampus Baru UNTIRTA.",description:"Nama dan petunjuk lokasi mengikuti daftar yang diberikan pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi HUNIVEST."},
+  {id:2,name:"RedLiving Syariah MKostel - Tower A1 Kencana Loka",location:"Sindangsari, kawasan Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:84,yield:5,units:"Unit kamar",image:"assets/redliving-mkostel.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan kos bergaya apartemen mini, Tower A1 Kencana Loka.",description:"Konsep apartemen mini sesuai keterangan pengguna. Angka token, progres, okupansi, dan proyeksi hasil hanya untuk demonstrasi."},
+  {id:3,name:"Nayya Home",location:"Sindangsari, dekat Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:45,yield:5,units:"Kamar kos putri",image:"assets/nayya-home.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan dan unit kamar kos khusus putri di kawasan Sindangsari.",description:"Khusus putri, sesuai daftar pengguna. Harga, progres, okupansi, dan proyeksi hasil merupakan data simulasi."},
+  {id:4,name:"Citra Sindangsari Kost",location:"Pinggir jalan utama Palima-Ciomas, Sindangsari",category:"Kos-kosan",token:10000,min:10000,funding:91,yield:5,units:"Kamar kos",image:"assets/citra-sindangsari.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan rumah kos di pinggir jalan utama Palima–Ciomas.",description:"Nama dan petunjuk lokasi mengikuti daftar pengguna. Seluruh angka finansial dan detail operasional adalah data contoh."},
+  {id:5,name:"Humaira Kost",location:"Perumahan Pesona Sindangheula, Sindangsari",category:"Kos-kosan",token:10000,min:10000,funding:33,yield:5,units:"Kamar kos",image:"assets/humaira-kost.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Bangunan rumah kos di kawasan Perumahan Pesona Sindangheula.",description:"Nama dan kawasan mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah simulasi."},
+  {id:6,name:"Perumahan Pesona Sindangheula",location:"Sindangheula, kawasan Sindangsari",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:64,yield:5,units:"Unit kontrakan",image:"assets/pesona-sindangheula.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Unit rumah tinggal/kontrakan di kompleks Perumahan Pesona Sindangheula.",description:"Kompleks utama berburu kontrakan, sesuai keterangan pengguna. Data harga, progres, okupansi, dan hasil adalah simulasi."},
+  {id:7,name:"KIKA Kost & Studio",location:"Kompleks Pesona, Blok E",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:58,yield:5,units:"Unit kost & studio",image:"assets/kika-kost-studio.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Unit kost dan studio di Kompleks Pesona Blok E.",description:"Nama dan lokasi mengikuti daftar pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi."},
+  {id:8,name:"Perumahan Palima Grand City",location:"Arah lampu merah Palima",category:"Kontrakan / Perumahan",token:10000,min:10000,funding:49,yield:5,units:"Unit sewa",image:"assets/palima-grand-city.jpg",akad:"Musyarakah (contoh akad untuk simulasi)",assetBasis:"Unit rumah tinggal/sewa di kawasan Palima Grand City.",description:"Alternatif arah lampu merah Palima, sesuai keterangan pengguna. Seluruh angka finansial dan detail unit merupakan simulasi."}
 ];
 
 const transactions = [
@@ -21,6 +21,8 @@ const transactions = [
   {title:"Alokasi token simulasi",date:"18 Nov 2026",type:"Pembelian demo",amount:"Rp 1.500.000",status:"Simulasi"}
 ];
 
+const TOKEN_PRICE = 10000;
+const MONTHLY_PROFIT_PER_TOKEN = 500;
 const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -36,7 +38,7 @@ function toast(message){
   clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("show"),3400);
 }
 function projectCard(p){
-  return `<article class="property-card"><div class="property-visual"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga token<b>${rupiah(p.token)}</b></div><div>Asumsi/tahun<b>${p.yield.toLocaleString("id-ID")}%*</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
+  return `<article class="property-card"><div class="property-visual" style="background-image:url('${p.image}')"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga per token<b>${rupiah(TOKEN_PRICE)}</b></div><div>Estimasi/bulan/token<b>${rupiah(MONTHLY_PROFIT_PER_TOKEN)}</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
 }
 function filterProjects(search,category){
   const q=(search||"").trim().toLowerCase();
@@ -71,6 +73,9 @@ function renderDashboard(){
   $("#settingsName").value=name;
   $("#settingsEmail").value=currentUser?.email||"";
   const bal=$("#dashboardBalance"); if(bal)bal.textContent=rupiah(demoBalance); const wb=$("#walletBalance");if(wb)wb.textContent=rupiah(demoBalance);
+  const ownedTokens=18.5+Number(localStorage.getItem("hunivest_demo_tokens")||0);
+  const dt=$("#dashboardTokenTotal");if(dt)dt.innerHTML=ownedTokens.toLocaleString("id-ID")+' <small class="unit">HNV</small>';
+  const wt=$("#walletTokenTotal");if(wt)wt.textContent=ownedTokens.toLocaleString("id-ID")+" HNV";
   $("#dashboardHoldings").innerHTML=projects.slice(0,3).map((p,i)=>`<div class="holding-row"><div class="holding-thumb">${i===0?"⌂":i===1?"▤":"⌂"}</div><div><b>${p.name}</b><small>${p.category} · ${p.location}</small></div><strong>${[8,6.5,4][i]} HNV</strong></div>`).join("");
   $("#dashboardActivity").innerHTML=demoTransactions.slice(0,3).map(t=>`<div class="activity-row"><span class="activity-icon">↗</span><div><b>${t.title}</b><small>${t.date} · ${t.type}</small></div><strong>${t.amount}</strong></div>`).join("");
   $("#transactionRows").innerHTML=demoTransactions.map(t=>`<tr><td><b>${t.title}</b></td><td>${t.date}</td><td>${t.type}</td><td>${t.amount}</td><td><span class="status-pill">${t.status}</span></td></tr>`).join("");
@@ -91,12 +96,15 @@ function openProject(id){
   $("#appDetailName").textContent=p.name;
   $("#appDetailLocation").textContent=p.location;
   $("#appDetailCategory").textContent=p.category;
-  $("#appDetailToken").textContent=rupiah(p.token);
-  $("#appDetailMin").textContent=rupiah(p.min);
-  $("#appDetailYield").textContent=p.yield.toLocaleString("id-ID")+"%";
+  $("#appDetailToken").textContent=rupiah(TOKEN_PRICE)+" / token";
+  $("#appDetailMin").textContent="1 token ("+rupiah(TOKEN_PRICE)+")";
+  $("#appDetailYield").textContent=rupiah(MONTHLY_PROFIT_PER_TOKEN)+" / token / bulan";
+  $("#appDetailImage").src=p.image;
+  $("#appDetailAkad").textContent=p.akad;
+  $("#appDetailAsset").textContent=p.assetBasis;
   $("#appDetailFunding").textContent=p.funding+"%";
   $("#appDetailProgress").style.width=p.funding+"%";
-  $("#buyTokenCount").value=2;updateBuyEstimate();
+  $("#buyTokenCount").value=1;updateBuyEstimate();
   showPage("property");
 }
 function setAuthView(view){
@@ -211,16 +219,6 @@ supabaseClient.auth.onAuthStateChange((_event,session)=>{
   else if(!session){currentUser=null;showPublic();}
 });
 
-// Property detail CTA
-$("#detailSimulate").addEventListener("click",()=>{
-  $("#publicAmount").value=activeProject.min;
-  $("#publicYield").value=activeProject.yield;
-  $("#publicPeriod").value=3;
-  calculate("#publicAmount","#publicYield","#publicPeriod","#publicResult","#publicProfit");
-  toast("Asumsi proyek dimasukkan ke kalkulator simulasi.");
-  showPage("wallet");
-});
-
 // Wallet/report CSV export
 function downloadCSV(filename,rows){
   const csv=rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
@@ -228,27 +226,58 @@ function downloadCSV(filename,rows){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
 }
-$("#downloadTransactions").addEventListener("click",()=>downloadCSV("HUNIVEST-riwayat-transaksi-demo.csv",[["Aktivitas","Tanggal","Jenis","Nominal","Status"],...transactions.map(t=>[t.title,t.date,t.type,t.amount,t.status])]));
+$("#downloadTransactions").addEventListener("click",()=>downloadCSV("HUNIVEST-riwayat-transaksi-demo.csv",[["Aktivitas","Tanggal","Jenis","Nominal","Status"],...demoTransactions.map(t=>[t.title,t.date,t.type,t.amount,t.status])]));
 $("#downloadReport").addEventListener("click",()=>downloadCSV("HUNIVEST-laporan-portofolio-demo.csv",[["Laporan HUNIVEST — DEMO"],["Periode","Juli–Desember 2026"],["Nilai portofolio simulasi","Rp 24.850.000"],["Perubahan ilustratif","+4,8%"],["Proyek diikuti","3"],["Catatan","Seluruh data merupakan simulasi, bukan transaksi atau kepemilikan nyata."],[],["Nama Proyek","Kategori","Lokasi","Harga Token","Progres"],...projects.map(p=>[p.name,p.category,p.location,rupiah(p.token),p.funding+"%"])]));
 
 // Auto-Zakat educational calculator
-// Purchase simulation: deduct virtual balance and add a visible transaction record.
+// Token purchase flow: review details first, then explicitly confirm the virtual transaction.
 function updateBuyEstimate(){
-  const count=Math.max(1,Math.floor(Number($("#buyTokenCount")?.value)||1));
-  if($("#buyEstimate"))$("#buyEstimate").textContent="Total simulasi: "+rupiah(count*activeProject.token);
+  const raw=Number($("#buyTokenCount")?.value)||1;
+  const count=Math.max(1,Math.floor(raw));
+  if($("#buyEstimate"))$("#buyEstimate").textContent=`Total: ${rupiah(count*TOKEN_PRICE)} · Estimasi/bulan: ${rupiah(count*MONTHLY_PROFIT_PER_TOKEN)}`;
 }
-$("#detailSimulate").addEventListener("click",()=>{
-  const count=Math.max(1,Math.floor(Number($("#buyTokenCount").value)||1));
-  const total=count*activeProject.token;
-  if(total>demoBalance){toast("Saldo demo tidak cukup. Kurangi jumlah token untuk melanjutkan.");return;}
+function openPurchaseReview(){
+  const raw=Number($("#buyTokenCount").value);
+  const count=Math.floor(raw);
+  if(!Number.isFinite(count)||count<1){toast("Masukkan jumlah token minimal 1.");return;}
+  const total=count*TOKEN_PRICE;
+  $("#reviewPropertyName").textContent=activeProject.name;
+  $("#reviewPropertyLocation").textContent=activeProject.location;
+  $("#reviewPropertyImage").src=activeProject.image;
+  $("#reviewTokenCount").textContent=count.toLocaleString("id-ID")+" token";
+  $("#reviewTotal").textContent=rupiah(total);
+  $("#reviewProfit").textContent=rupiah(count*MONTHLY_PROFIT_PER_TOKEN)+" / bulan";
+  $("#reviewAkad").textContent=activeProject.akad;
+  $("#reviewAsset").textContent=activeProject.assetBasis;
+  $("#reviewBalance").textContent=rupiah(demoBalance);
+  $("#reviewAfter").textContent=rupiah(demoBalance-total);
+  $("#reviewConfirm").disabled=total>demoBalance;
+  $("#reviewBalanceWarning").textContent=total>demoBalance?"Saldo virtual tidak mencukupi. Kurangi jumlah token atau isi saldo demo.":"Periksa detail di atas sebelum menyetujui transaksi simulasi.";
+  $("#purchaseReview").classList.remove("hidden");
+  document.body.classList.add("modal-open");
+}
+function closePurchaseReview(){
+  $("#purchaseReview").classList.add("hidden");
+  document.body.classList.remove("modal-open");
+}
+$("#detailSimulate").addEventListener("click",openPurchaseReview);
+$("#reviewClose").addEventListener("click",closePurchaseReview);
+$("#reviewCancel").addEventListener("click",closePurchaseReview);
+$("#purchaseReview").addEventListener("click",e=>{if(e.target.id==="purchaseReview")closePurchaseReview();});
+$("#reviewConfirm").addEventListener("click",()=>{
+  const count=Math.floor(Number($("#buyTokenCount").value));
+  const total=count*TOKEN_PRICE;
+  if(count<1||total>demoBalance){toast("Jumlah token tidak valid atau saldo demo tidak cukup.");return;}
   demoBalance-=total;
-  demoTransactions.unshift({title:"Pembelian token — "+activeProject.name,date:new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}),type:"Pembelian kos demo",amount:rupiah(total),status:"Berhasil · Demo"});
+  const date=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+  demoTransactions.unshift({title:`Pembelian ${count} token — ${activeProject.name}`,date,type:"Pembelian token · Demo",amount:rupiah(total),status:"Berhasil · Simulasi"});
   localStorage.setItem("hunivest_demo_balance",String(demoBalance));
   localStorage.setItem("hunivest_demo_transactions",JSON.stringify(demoTransactions));
-  renderDashboard();toast("Pembelian simulasi berhasil! Saldo virtual telah diperbarui.");
-  showPage("wallet");
+  localStorage.setItem("hunivest_demo_tokens",String(Number(localStorage.getItem("hunivest_demo_tokens")||0)+count));
+  closePurchaseReview();renderDashboard();toast(`Simulasi pembelian ${count} token berhasil. Saldo virtual diperbarui.`);showPage("wallet");
 });
 $("#buyTokenCount").addEventListener("input",updateBuyEstimate);
+
 function calculateZakat(){
   const assets=Math.max(0,Number($("#zakatAssets").value)||0);
   const debt=Math.max(0,Number($("#zakatDebt").value)||0);
@@ -264,16 +293,39 @@ $("#calculateZakat").addEventListener("click",calculateZakat);
 ["#zakatAssets","#zakatDebt","#zakatNisab"].forEach(id=>$(id).addEventListener("input",calculateZakat));
 calculateZakat();
 
-// Local demo assistant — no external AI service or personal financial advice.
+// HUNIVEST demo knowledge assistant: rule-based, grounded in the displayed demo catalog.
+// It is not connected to an external AI model and does not provide investment advice.
 function assistantReply(q){
   const s=q.toLowerCase();
-  if(s.includes("token"))return "Tokenisasi properti adalah konsep merepresentasikan bagian atau hak ekonomi atas suatu aset menggunakan token digital. Detail hak, legalitas, kustodian, dan mekanisme proyek harus diperiksa secara terpisah. Di HUNIVEST ini hanya materi edukasi simulasi.";
-  if(s.includes("dashboard")||s.includes("portofolio"))return "Dashboard merangkum nilai portofolio simulasi, saldo demo, jumlah token ilustratif, proyek yang diikuti, grafik perkembangan, dan aktivitas terbaru. Semua angka pada versi ini adalah data contoh.";
-  if(s.includes("kalkulator")||s.includes("hitung"))return "Kalkulator menghitung ilustrasi nilai akhir berdasarkan nominal, asumsi persentase tahunan, dan periode. Hasilnya bukan janji atau jaminan keuntungan serta belum memperhitungkan biaya dan risiko.";
-  if(s.includes("zakat"))return "Menu Auto-Zakat menyediakan kalkulator edukatif dengan input aset, utang jatuh tempo, dan nilai nisab. Perhitungan sebenarnya bergantung pada jenis aset, haul, nisab yang berlaku, dan ketentuan syariah. Konsultasikan dengan lembaga zakat tepercaya.";
-  if(s.includes("marketplace")||s.includes("properti"))return "Marketplace berisi contoh proyek dengan kategori, lokasi, harga token simulasi, asumsi tahunan, dan progres pendanaan ilustratif. Pilih tombol Lihat detail untuk membuka halaman detail proyek.";
-  if(s.includes("transaksi")||s.includes("dompet"))return "Dompet & Transaksi menampilkan saldo dan riwayat aktivitas demo. Tidak ada deposit, penarikan, pembelian, atau pemindahan dana sungguhan di versi ini.";
-  return "Aku bisa menjelaskan tokenisasi properti, dashboard, marketplace, kalkulator simulasi, Auto-Zakat, dompet & transaksi, laporan, dan dampak sosial. Coba tanyakan salah satu topik tersebut.";
+  const money=n=>rupiah(n);
+  const list=projects.map((p,i)=>`${i+1}. ${p.name} — ${p.category}; lokasi: ${p.location}; harga token ${money(TOKEN_PRICE)} per token; asumsi tahunan ${p.yield.toLocaleString("id-ID")}%`).join("\n");
+  const findProject=()=>projects.find(p=>s.includes(p.name.toLowerCase()) || p.name.toLowerCase().split(/\s+/).some(w=>w.length>4 && s.includes(w)));
+  const p=findProject();
+  if(/halo|hai|assalam|selamat/.test(s)) return "Halo! Aku HUNIVEST Assistant. Aku bisa membantu menjelajahi katalog kos Sindangsari, menjelaskan token simulasi, menghitung estimasi pembelian, membandingkan properti, serta menjelaskan fitur dompet, transaksi, dan Auto-Zakat. Silakan pilih pertanyaan cepat atau ketik pertanyaanmu.";
+  if(/daftar|list|semua kos|kos.*sindang|properti apa|aset apa/.test(s)) return "Berikut katalog HUNIVEST di sekitar Sindangsari dan Kampus Baru UNTIRTA. Harga token dan asumsi hasil adalah angka DEMO, bukan penawaran resmi:\n"+list+"\n\nPilih nama properti tertentu jika ingin melihat ringkasannya.";
+  if(/putri|khusus perempuan|khusus wanita/.test(s)) return "Berdasarkan keterangan katalog yang kamu berikan, Nayya Home adalah kos khusus putri. Detail fasilitas, harga sewa, ketersediaan kamar, dan aturan penghuni perlu dikonfirmasi langsung kepada pengelola.";
+  if(/banding|beda|perbandingan/.test(s)) {
+    const names=projects.filter(x=>s.includes(x.name.toLowerCase().split(/\s+/).filter(w=>w.length>3).join(" ")) || x.name.toLowerCase().split(/\s+/).some(w=>w.length>4&&s.includes(w)));
+    const chosen=names.length>=2?names.slice(0,2):projects.slice(0,2);
+    return "Perbandingan berdasarkan angka simulasi HUNIVEST:\n"+chosen.map(x=>`${x.name}: token ${money(x.token)}, asumsi tahunan ${x.yield.toLocaleString("id-ID")}%, progres demo ${x.funding}%. Lokasi: ${x.location}.`).join("\n")+"\n\nAngka tersebut bukan data kinerja terverifikasi. Bandingkan juga kondisi bangunan, legalitas, okupansi aktual, biaya perawatan, dan perjanjian dengan pemilik.";
+  }
+  if(p) return `${p.name}\nKategori: ${p.category}\nLokasi menurut katalog: ${p.location}\nHarga token: ${money(TOKEN_PRICE)}\nMinimum pembelian: 1 token\nEstimasi hasil ilustratif: ${money(MONTHLY_PROFIT_PER_TOKEN)} per token per bulan\nProgres pendanaan demo: ${p.funding}%\n\n${p.description}\n\nInformasi fasilitas, jumlah kamar, harga sewa, okupansi aktual, kepemilikan, dan legalitas belum diverifikasi. Buka Marketplace lalu tekan Lihat detail untuk mencoba simulasi pembelian.`;
+  if(/beli|pembelian|cara.*invest|cara.*token|pesan token/.test(s)) return "Cara mencoba pembelian token di DEMO:\n1. Buka Marketplace.\n2. Pilih kos lalu tekan Lihat detail.\n3. Masukkan jumlah token (Rp10.000 per token).\n4. Periksa halaman detail pembelian yang memuat nominal, akad ilustratif, aset dasar, dan estimasi hasil.\n5. Tekan Konfirmasi pembelian simulasi.\n6. Buka Dompet & Transaksi untuk melihat catatannya.\n\nSaldo yang digunakan adalah saldo virtual di browser ini. Tidak ada pembayaran, kepemilikan, atau akad investasi sungguhan.";
+  if(/harga|berapa.*token|modal|minimal|minimum|biaya.*beli/.test(s)) return p?`${p.name}: nilai setiap token ${money(TOKEN_PRICE)}. Estimasi hasil ilustratif ${money(MONTHLY_PROFIT_PER_TOKEN)} per token per bulan. Ini angka demo, bukan harga atau hasil resmi.`:"Semua properti memakai nilai token yang sama: Rp10.000 per token. Estimasi hasil demo Rp500 per token per bulan. Sebutkan nama kos untuk melihat detail aset dasarnya.";
+  if(/okupansi|terisi|kamar kosong|tingkat hunian/.test(s)) return "Okupansi adalah persentase kamar yang sedang tersewa dibandingkan total kamar yang tersedia. Contoh: jika 8 dari 10 kamar terisi, okupansi = 80%. HUNIVEST demo belum memiliki data okupansi aktual untuk kos-kos dalam katalog, jadi jangan menganggap angka progres pendanaan sebagai okupansi.";
+  if(/risiko|aman|kerugian|rugi|jaminan|untung|keuntungan|imbal hasil|yield/.test(s)) return "Risiko yang perlu diperiksa sebelum investasi properti antara lain kamar kosong, keterlambatan pembayaran sewa, biaya perawatan, kerusakan bangunan, perubahan permintaan, sengketa atau masalah legalitas, serta ketidakjelasan hak investor. Persentase tahunan di HUNIVEST hanya asumsi demo, bukan keuntungan yang dijanjikan atau dijamin.";
+  if(/tokenisasi|token itu|apa itu token/.test(s)) return "Tokenisasi properti adalah konsep merepresentasikan hak atau kepentingan tertentu atas aset melalui token digital. Token tidak otomatis berarti sertifikat tanah atau kepemilikan langsung. Hak pemegang token, badan penerbit, perjanjian, legalitas, kustodian, dan mekanisme keluar harus jelas. HUNIVEST saat ini hanya simulasi edukatif.";
+  if(/dashboard|portofolio/.test(s)) return "Dashboard merangkum saldo virtual, ringkasan portofolio, aset contoh, dan aktivitas simulasi. Nilai yang tampil merupakan data demonstrasi. Setelah mencoba pembelian token, cek aktivitasnya di Dompet & Transaksi.";
+  if(/kalkulator|hitung.*hasil|simulasi.*hasil|estimasi/.test(s)) return "Kalkulator simulasi membantu menghitung ilustrasi nilai akhir dari modal, asumsi persentase tahunan, dan periode. Rumus demo menggunakan pertumbuhan majemuk: modal × (1 + tingkat tahunan)^jumlah tahun. Hasil tidak menjamin keuntungan dan belum memperhitungkan biaya, pajak, kekosongan kamar, atau risiko.";
+  if(/zakat|nisab|haul/.test(s)) return "Auto-Zakat adalah kalkulator edukatif zakat maal. Masukkan total aset yang termasuk perhitungan, kurangi utang jatuh tempo, lalu bandingkan aset bersih dengan nisab. Jika memenuhi nisab dan haul, kalkulator menampilkan ilustrasi 2,5%. Penentuan aset, nisab, dan haul perlu mengikuti ketentuan syariah serta konsultasi lembaga zakat tepercaya.";
+  if(/transaksi|dompet|saldo|deposit|tarik/.test(s)) return "Dompet & Transaksi menampilkan saldo virtual serta riwayat pembelian simulasi. Tombol beli hanya mengurangi saldo demo dan menambahkan catatan transaksi pada browser. Deposit dan penarikan uang sungguhan belum tersedia.";
+  if(/laporan|unduh|csv/.test(s)) return "Menu Laporan menyediakan ringkasan portofolio demo dan unduhan CSV. File tersebut berisi angka simulasi, bukan laporan keuangan atau bukti kepemilikan.";
+  if(/dampak sosial|lingkungan|komunitas/.test(s)) return "Menu Dampak Sosial menampilkan contoh indikator yang dapat dinilai, seperti lingkungan, kontribusi komunitas, dan tata kelola. Nilai yang tampil bersifat ilustratif sampai ada data dan bukti dari pengelola properti.";
+  if(/fasilitas|kamar mandi|wifi|parkir|ac|listrik|air|jumlah kamar/.test(s)) return "Detail fasilitas, jumlah kamar, biaya listrik dan air, Wi-Fi, parkir, serta kondisi bangunan belum tersedia atau terverifikasi pada katalog demo. Silakan konfirmasi langsung kepada pemilik/pengelola sebelum mengambil keputusan.";
+  if(/lokasi|alamat|arah|maps|kampus/.test(s)) return "Katalog menggunakan nama dan petunjuk lokasi yang kamu berikan: sekitar Sindangsari, Kampus Baru UNTIRTA, Palima-Ciomas, Pesona Sindangheula, dan Palima Grand City. Alamat jalan, titik peta, serta jarak tempuh belum diverifikasi.";
+  if(/kontak|telepon|wa|pemilik|pengelola/.test(s)) return "Nomor kontak pemilik atau pengelola belum tersedia di data demo. HUNIVEST tidak akan mengarang nomor telepon. Hubungi pengelola melalui sumber resmi atau informasi yang kamu miliki.";
+  if(/bantuan|fitur|bisa apa|menu/.test(s)) return "Aku bisa membantu dengan: daftar kos, detail tiap properti, perbandingan kos, harga token simulasi, cara mencoba beli token, penjelasan risiko, okupansi, tokenisasi, dashboard, kalkulator, Auto-Zakat, dompet, transaksi, laporan, dan dampak sosial. Coba ketik salah satu topik itu.";
+  return "Aku belum menemukan jawaban yang tepat dari panduan demo. Coba tanyakan dengan kata kunci seperti: daftar kos, Nayya Home, harga token, cara beli token, bandingkan kos, okupansi, risiko, fasilitas, lokasi, kalkulator, atau zakat. Untuk data nyata seperti fasilitas, kontak, harga sewa, dan ketersediaan kamar, perlu konfirmasi kepada pengelola.";
 }
 function sendAssistant(text){
   const q=(text||"").trim();if(!q)return;
