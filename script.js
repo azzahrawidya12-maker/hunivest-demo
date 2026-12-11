@@ -37,9 +37,9 @@ function toast(message){
   el.textContent=message; el.classList.add("show");
   clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("show"),3400);
 }
-function assetUrl(filename){ return `assets/${filename}`; }
+function assetUrl(filename){ return filename; }
 function projectCard(p){
-  return `<article class="property-card"><div class="property-visual"><img src="${assetUrl(p.image)}" alt="Foto ilustrasi ${p.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/teh-via-kost.jpg'"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga per token<b>${rupiah(TOKEN_PRICE)}</b></div><div>Estimasi/bulan/token<b>${rupiah(MONTHLY_PROFIT_PER_TOKEN)}</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
+  return `<article class="property-card"><div class="property-visual"><img src="${assetUrl(p.image)}" alt="Foto ilustrasi ${p.name}" loading="lazy" onerror="this.onerror=null;this.src='teh-via-kost.jpg'"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga per token<b>${rupiah(TOKEN_PRICE)}</b></div><div>Estimasi/bulan/token<b>${rupiah(MONTHLY_PROFIT_PER_TOKEN)}</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
 }
 function filterProjects(search,category){
   const q=(search||"").trim().toLowerCase();
