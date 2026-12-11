@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#244536">
-  <meta name="description" content="HUNIVEST — platform edukasi dan simulasi investasi properti berbasis token.">
+  <meta name="description" content="HUNIVEST — platform edukasi dan simulasi investasi rumah kos berbasis token.">
   <title>HUNIVEST — Satu Token, Satu Kepemilikan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,8 +47,8 @@
       </section>
 
       <section class="section properties-section" id="properties">
-        <div class="section-heading split-heading"><div><span class="kicker">PILIHAN PROPERTI</span><h2>Temukan properti pilihan.</h2><p>Contoh katalog proyek untuk eksplorasi fitur HUNIVEST.</p></div><button class="text-link" data-auth-view="register">Gabung untuk menjelajah ↗</button></div>
-        <div class="filter-row"><input id="publicSearch" type="search" placeholder="Cari nama atau lokasi properti..."><select id="publicCategory"><option value="all">Semua kategori</option><option>Apartemen</option><option>Komersial</option><option>Hunian</option></select></div>
+        <div class="section-heading split-heading"><div><span class="kicker">PILIHAN PROPERTI</span><h2>Kos & kontrakan sekitar UNTIRTA.</h2><p>Daftar nama dan kawasan mengikuti informasi yang diberikan. Nominal dan proyeksi merupakan simulasi.</p></div><button class="text-link" data-auth-view="register">Gabung untuk menjelajah ↗</button></div>
+        <div class="filter-row"><input id="publicSearch" type="search" placeholder="Cari nama atau lokasi properti..."><select id="publicCategory"><option value="all">Semua kategori</option><option>Kos-kosan</option><option>Kontrakan / Perumahan</option></select></div>
         <div class="property-grid" id="publicPropertyGrid"></div>
         <p class="demo-note">*Seluruh nama proyek, nominal, persentase, dan angka merupakan data simulasi untuk demonstrasi antarmuka, bukan penawaran investasi.</p>
       </section>
@@ -62,7 +62,7 @@
 
       <section class="section" id="how">
         <div class="section-heading"><span class="kicker">LANGKAH MUDAH</span><h2>Bagaimana HUNIVEST bekerja?</h2><p>Kenali alur pengalaman pengguna di platform.</p></div>
-        <div class="steps"><article><b>01</b><h3>Jelajahi</h3><p>Pelajari informasi dan detail proyek properti.</p></article><article><b>02</b><h3>Analisis</h3><p>Periksa informasi proyek dan gunakan kalkulator.</p></article><article><b>03</b><h3>Pahami Token</h3><p>Pelajari konsep pembagian kepemilikan melalui token.</p></article><article><b>04</b><h3>Pantau</h3><p>Masuk ke area investor untuk melihat ringkasan simulasi.</p></article></div>
+        <div class="steps"><article><b>01</b><h3>Jelajahi</h3><p>Pelajari informasi dan detail aset rumah kos.</p></article><article><b>02</b><h3>Analisis</h3><p>Periksa informasi proyek dan gunakan kalkulator.</p></article><article><b>03</b><h3>Pahami Token</h3><p>Pelajari konsep pembagian kepemilikan melalui token.</p></article><article><b>04</b><h3>Pantau</h3><p>Masuk ke area investor untuk melihat ringkasan simulasi.</p></article></div>
       </section>
     </main>
     <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><p>Platform demonstrasi edukasi tokenisasi properti.</p><span>© 2026 HUNIVEST · Demo UI</span></footer>
@@ -70,7 +70,7 @@
 
   <!-- AUTH: formulir terpisah dari menu publik -->
   <section id="authScreen" class="auth-screen hidden">
-    <div class="auth-brand"><a class="brand brand-light" href="#" id="backToPublic"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><div><span class="kicker kicker-light">HUNIVEST INVESTOR</span><h1 id="authHeroTitle">Satu Token,<br><em>Satu Kepemilikan.</em></h1><p>Platform edukasi dan simulasi investasi properti berbasis token.</p></div><small>Simulasi edukatif · Bukan penawaran investasi</small></div>
+    <div class="auth-brand"><a class="brand brand-light" href="#" id="backToPublic"><span class="brand-mark">⌂</span><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a><div><span class="kicker kicker-light">HUNIVEST INVESTOR</span><h1 id="authHeroTitle">Satu Token,<br><em>Satu Kepemilikan.</em></h1><p>Platform edukasi dan simulasi investasi rumah kos berbasis token.</p></div><small>Simulasi edukatif · Bukan penawaran investasi</small></div>
     <div class="auth-panel">
       <button class="back-link" id="authBack">← Kembali ke halaman utama</button>
       <form id="loginForm" class="auth-form">
@@ -78,6 +78,7 @@
         <label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="email" placeholder="nama@email.com">
         <label for="loginPassword">Kata sandi</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi">
         <button class="btn btn-green full" type="submit">Masuk</button>
+        <button class="btn btn-outline full" type="button" id="demoLoginButton">Masuk sebagai akun demo</button>
         <p class="auth-switch">Belum memiliki akun? <button type="button" class="inline-link" data-auth-view="register">Daftar sekarang</button></p>
       </form>
       <form id="registerForm" class="auth-form hidden">
@@ -114,42 +115,42 @@
       <main class="investor-content">
         <section class="app-page active" id="page-dashboard">
           <div class="welcome-row"><div><span class="kicker">RINGKASAN INVESTASI</span><h1>Selamat datang, <span id="welcomeName">Investor</span>.</h1><p>Pantau ringkasan aktivitas dan simulasi portofoliomu.</p></div><button class="btn btn-green" data-page="marketplace">Jelajahi marketplace ↗</button></div>
-          <div class="notice-banner"><b>ⓘ Akun demonstrasi HUNIVEST</b><span>Seluruh saldo, token, transaksi, imbal hasil, dan data proyek pada dashboard ini adalah simulasi. Tidak ada dana sungguhan yang diproses.</span></div>
+          <div class="notice-banner"><b>ⓘ Akun demonstrasi HUNIVEST</b><span>Seluruh saldo, token, transaksi, imbal hasil, dan data kos-kosan adalah simulasi. Tombol beli hanya mencatat transaksi virtual, bukan pembelian atau kepemilikan nyata.</span></div>
           <div class="metric-grid">
             <article class="metric-card"><span>Total nilai portofolio</span><b>Rp 24.850.000</b><small class="positive">↗ 4,8% · simulasi</small><i>▥</i></article>
-            <article class="metric-card"><span>Saldo tersedia</span><b>Rp 5.250.000</b><small>Saldo demo</small><i>▣</i></article>
+            <article class="metric-card"><span>Saldo tersedia</span><b id="dashboardBalance">Rp 5.250.000</b><small>Saldo demo</small><i>▣</i></article>
             <article class="metric-card"><span>Total token</span><b>18.5 <small class="unit">HNV</small></b><small>Alokasi simulasi</small><i>◈</i></article>
-            <article class="metric-card"><span>Proyek dimiliki</span><b>3 Proyek</b><small>Portofolio demo</small><i>⌂</i></article>
+            <article class="metric-card"><span>Kos-kosan diikuti</span><b>3 Aset kos</b><small>Portofolio demo</small><i>⌂</i></article>
           </div>
           <div class="dashboard-grid">
             <article class="panel portfolio-panel"><div class="panel-heading"><div><h3>Perkembangan portofolio</h3><p>Ilustrasi nilai portofolio selama 6 bulan</p></div><span class="soft-tag">6 bulan</span></div><div class="chart-wrap"><div class="chart-y"><span>30 jt</span><span>20 jt</span><span>10 jt</span><span>0</span></div><div class="line-chart"><svg viewBox="0 0 600 210" preserveAspectRatio="none" role="img" aria-label="Grafik simulasi portofolio"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c6a45c" stop-opacity=".30"/><stop offset="1" stop-color="#c6a45c" stop-opacity="0"/></linearGradient></defs><path d="M0 170 C45 160 55 145 100 150 S155 120 200 130 S255 92 300 110 S355 72 400 85 S455 55 500 68 S555 25 600 34 L600 210 L0 210Z" fill="url(#chartFill)"/><path d="M0 170 C45 160 55 145 100 150 S155 120 200 130 S255 92 300 110 S355 72 400 85 S455 55 500 68 S555 25 600 34" fill="none" stroke="#b08b43" stroke-width="4" stroke-linecap="round"/></svg><div class="chart-x"><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div></div></div></article>
-            <article class="panel allocation-panel"><div class="panel-heading"><div><h3>Alokasi aset</h3><p>Komposisi portofolio demo</p></div></div><div class="donut-chart"><div><b>3</b><small>Proyek</small></div></div><div class="allocation-legend"><span><i class="dot dot-gold"></i>Apartemen <b>45%</b></span><span><i class="dot dot-green"></i>Komersial <b>35%</b></span><span><i class="dot dot-sage"></i>Hunian <b>20%</b></span></div></article>
+            <article class="panel allocation-panel"><div class="panel-heading"><div><h3>Alokasi aset</h3><p>Komposisi portofolio demo</p></div></div><div class="donut-chart"><div><b>3</b><small>Proyek</small></div></div><div class="allocation-legend"><span><i class="dot dot-gold"></i>Kos-kosan <b>45%</b></span><span><i class="dot dot-green"></i>Kos-kosan <b>35%</b></span><span><i class="dot dot-sage"></i>Kos-kosan <b>20%</b></span></div></article>
           </div>
-          <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><h3>Proyek dalam portofolio</h3><p>Contoh aset yang diikuti</p></div><button class="inline-link" data-page="marketplace">Lihat semua</button></div><div id="dashboardHoldings" class="holding-list"></div></article><article class="panel"><div class="panel-heading"><div><h3>Aktivitas terbaru</h3><p>Riwayat simulasi akun</p></div><button class="inline-link" data-page="wallet">Semua transaksi</button></div><div id="dashboardActivity" class="activity-list"></div></article></div>
+          <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><h3>Kos-kosan dalam portofolio</h3><p>Contoh rumah kos dalam portofolio</p></div><button class="inline-link" data-page="marketplace">Lihat semua</button></div><div id="dashboardHoldings" class="holding-list"></div></article><article class="panel"><div class="panel-heading"><div><h3>Aktivitas terbaru</h3><p>Riwayat simulasi akun</p></div><button class="inline-link" data-page="wallet">Semua transaksi</button></div><div id="dashboardActivity" class="activity-list"></div></article></div>
         </section>
 
         <section class="app-page" id="page-marketplace">
-          <div class="page-heading"><div><span class="kicker">PILIHAN PROYEK</span><h1>Marketplace Properti</h1><p>Jelajahi contoh proyek dan buka detail informasinya.</p></div></div>
-          <div class="filter-row app-filter"><input id="marketSearch" type="search" placeholder="Cari nama atau lokasi properti..."><select id="marketCategory"><option value="all">Semua kategori</option><option>Apartemen</option><option>Komersial</option><option>Hunian</option></select></div>
+          <div class="page-heading"><div><span class="kicker">PILIHAN PROYEK</span><h1>Marketplace Kos & Kontrakan</h1><p>Jelajahi kos-kosan dan properti sewa di kawasan Sindangsari dekat Kampus Baru UNTIRTA.</p></div></div>
+          <div class="filter-row app-filter"><input id="marketSearch" type="search" placeholder="Cari nama atau lokasi properti..."><select id="marketCategory"><option value="all">Semua kategori</option><option>Kos-kosan</option><option>Kontrakan / Perumahan</option></select></div>
           <div class="property-grid app-property-grid" id="investorPropertyGrid"></div>
           <p class="demo-note">Data proyek dan indikator merupakan simulasi edukatif, bukan penawaran investasi.</p>
         </section>
 
         <section class="app-page" id="page-property">
           <button class="back-link" data-page="marketplace">← Kembali ke marketplace</button>
-          <div class="property-detail-layout"><div class="detail-visual-large"><span class="property-chip">✓ PROYEK DEMO</span><div class="detail-building-large"></div></div><div class="panel detail-info"><span class="kicker">DETAIL PROPERTI</span><h1 id="appDetailName">Apartemen BSD Syariah</h1><p id="appDetailLocation">BSD City, Tangerang Selatan</p><p class="detail-description">Halaman ini berisi ringkasan contoh proyek untuk membantu pengguna memahami informasi properti, nilai token, dan progres pendanaan. Periksa dokumen dan risiko secara mandiri pada investasi nyata.</p><div class="detail-stat-grid"><div><small>Kategori</small><b id="appDetailCategory">Apartemen</b></div><div><small>Harga token</small><b id="appDetailToken">Rp 1.000.000</b></div><div><small>Minimum simulasi</small><b id="appDetailMin">Rp 1.000.000</b></div><div><small>Asumsi tahunan</small><b id="appDetailYield">6,5%</b></div></div><div class="funding-row"><div><span>Progres pendanaan simulasi</span><b id="appDetailFunding">72%</b></div><div class="progress"><i id="appDetailProgress" style="width:72%"></i></div></div><button class="btn btn-green full" id="detailSimulate">Simulasikan alokasi token</button></div></div>
+          <div class="property-detail-layout"><div class="detail-visual-large"><span class="property-chip">✓ KOS DEMO</span><div class="detail-building-large"></div></div><div class="panel detail-info"><span class="kicker">DETAIL PROPERTI</span><h1 id="appDetailName">Teh Via Kost</h1><p id="appDetailLocation">Sindangsari, dekat Kampus Baru UNTIRTA</p><p class="detail-description">Halaman ini berisi ringkasan contoh proyek untuk membantu pengguna memahami informasi properti, nilai token, dan progres pendanaan. Periksa dokumen dan risiko secara mandiri pada investasi nyata.</p><div class="detail-stat-grid"><div><small>Kategori</small><b id="appDetailCategory">Kos-kosan</b></div><div><small>Harga token</small><b id="appDetailToken">Rp 1.000.000</b></div><div><small>Minimum simulasi</small><b id="appDetailMin">Rp 1.000.000</b></div><div><small>Asumsi tahunan</small><b id="appDetailYield">6,5%</b></div></div><div class="funding-row"><div><span>Progres pendanaan simulasi</span><b id="appDetailFunding">72%</b></div><div class="progress"><i id="appDetailProgress" style="width:72%"></i></div></div><div class="buy-demo-box"><label for="buyTokenCount">Jumlah token yang ingin dibeli</label><input id="buyTokenCount" type="number" min="1" value="2"><p id="buyEstimate">Total simulasi: Rp 500.000</p><button class="btn btn-green full" id="detailSimulate">Beli token (simulasi)</button><small>Transaksi hanya menggunakan saldo virtual demo. Tidak ada uang sungguhan yang diproses.</small></div></div></div>
         </section>
 
         <section class="app-page" id="page-wallet">
           <div class="page-heading"><div><span class="kicker">ASET DAN AKTIVITAS</span><h1>Dompet & Transaksi</h1><p>Ringkasan saldo dan riwayat aktivitas simulasi akun.</p></div><button class="btn btn-green" id="downloadTransactions">Unduh riwayat ↓</button></div>
-          <div class="metric-grid wallet-metrics"><article class="metric-card"><span>Saldo tersedia</span><b>Rp 5.250.000</b><small>Saldo simulasi</small></article><article class="metric-card"><span>Nilai aset</span><b>Rp 24.850.000</b><small>Nilai portofolio demo</small></article><article class="metric-card"><span>Total token</span><b>18.5 HNV</b><small>Token simulasi</small></article></div>
+          <div class="metric-grid wallet-metrics"><article class="metric-card"><span>Saldo tersedia</span><b id="walletBalance">Rp 5.250.000</b><small>Saldo simulasi</small></article><article class="metric-card"><span>Nilai aset</span><b>Rp 24.850.000</b><small>Nilai portofolio demo</small></article><article class="metric-card"><span>Total token</span><b>18.5 HNV</b><small>Token simulasi</small></article></div>
           <article class="panel table-panel"><div class="panel-heading"><div><h3>Riwayat transaksi</h3><p>Catatan aktivitas akun demonstrasi</p></div><span class="soft-tag">Semua aktivitas</span></div><div class="table-scroll"><table><thead><tr><th>Aktivitas</th><th>Tanggal</th><th>Jenis</th><th>Nominal</th><th>Status</th></tr></thead><tbody id="transactionRows"></tbody></table></div></article>
           <div class="notice-banner"><b>Transaksi dinonaktifkan pada versi demo.</b><span>Tombol deposit, penarikan, atau pembelian tidak memindahkan uang dan tidak membuat transaksi finansial sungguhan.</span></div>
         </section>
 
         <section class="app-page" id="page-zakat">
           <div class="page-heading"><div><span class="kicker">FITUR KEUANGAN SYARIAH</span><h1>Auto-Zakat</h1><p>Pelajari simulasi perhitungan zakat maal berdasarkan aset yang kamu masukkan.</p></div></div>
-          <div class="two-col"><article class="panel form-panel"><h3>Kalkulator zakat maal</h3><p>Masukkan total aset yang memenuhi ketentuan zakat. Kalkulasi ini bersifat edukatif.</p><label for="zakatAssets">Total aset (Rp)</label><input id="zakatAssets" type="number" min="0" value="24850000"><label for="zakatDebt">Utang jatuh tempo (Rp)</label><input id="zakatDebt" type="number" min="0" value="0"><label for="zakatNisab">Nilai nisab (Rp) — dapat disesuaikan</label><input id="zakatNisab" type="number" min="0" value="85000000"><button class="btn btn-green full" id="calculateZakat">Hitung simulasi zakat</button></article><article class="panel zakat-result"><span class="kicker">HASIL SIMULASI</span><h2 id="zakatResult">Rp 0</h2><b id="zakatStatus">Belum mencapai nisab</b><p id="zakatExplanation">Nilai ini hanya ilustrasi. Konsultasikan perhitungan dan ketentuan zakat kepada lembaga/ahli yang tepercaya.</p><div class="calc-disclaimer">Tarif ilustrasi 2,5% jika aset bersih mencapai nisab dan memenuhi haul. Bukan fatwa atau penetapan kewajiban.</div></article></div>
+          <div class="two-col"><article class="panel form-panel"><h3>Kalkulator zakat maal</h3><p>Masukkan total aset zakatable, kurangi utang jatuh tempo, lalu bandingkan aset bersih dengan nisab. Simulasi memakai tarif 2,5% jika mencapai nisab.</p><label for="zakatAssets">Total aset (Rp)</label><input id="zakatAssets" type="number" min="0" value="24850000"><label for="zakatDebt">Utang jatuh tempo (Rp)</label><input id="zakatDebt" type="number" min="0" value="0"><label for="zakatNisab">Nilai nisab (Rp) — dapat disesuaikan</label><input id="zakatNisab" type="number" min="0" value="85000000"><button class="btn btn-green full" id="calculateZakat">Hitung simulasi zakat</button></article><article class="panel zakat-result"><span class="kicker">HASIL SIMULASI</span><h2 id="zakatResult">Rp 0</h2><b id="zakatStatus">Belum mencapai nisab</b><p id="zakatExplanation">Nilai ini hanya ilustrasi. Konsultasikan perhitungan dan ketentuan zakat kepada lembaga/ahli yang tepercaya.</p><div class="calc-disclaimer">Tarif ilustrasi 2,5% jika aset bersih mencapai nisab dan memenuhi haul. Bukan fatwa atau penetapan kewajiban.</div></article></div>
         </section>
 
         <section class="app-page" id="page-assistant">

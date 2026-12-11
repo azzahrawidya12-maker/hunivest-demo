@@ -1,26 +1,23 @@
-# HUNIVEST — Rebuild Area Investor
+# HUNIVEST — Demo Marketplace Kos-kosan
 
-Versi ini memisahkan dua pengalaman:
-1. **Website publik** untuk pengunjung yang belum login.
-2. **Investor Space** untuk pengguna dengan sesi Supabase yang valid.
+Versi demo edukatif HUNIVEST dengan fokus aset rumah kos.
 
-## File
-- `index.html` — struktur halaman publik, autentikasi, dan area investor.
-- `style.css` — tampilan responsif.
-- `script.js` — navigasi, fitur demo, dan Supabase Auth.
+## Perubahan
+- Seluruh listing apartemen, ruko, dan hunian diganti menjadi contoh rumah kos.
+- Lokasi menggunakan kawasan nyata (Bekasi, Depok, Bandung, Sleman/Yogyakarta, Malang); nama aset, harga, okupansi, pendanaan, dan proyeksi adalah data simulasi, bukan listing atau penawaran nyata.
+- Tersedia tombol **Masuk sebagai akun demo** tanpa email konfirmasi.
+- Pembelian token demo dapat dicoba: saldo virtual berkurang dan riwayat transaksi diperbarui. Data demo tersimpan di browser pengguna melalui localStorage.
+- Kalkulator Auto-Zakat menghitung aset bersih (aset dikurangi utang), membandingkannya dengan nisab yang dimasukkan, lalu menghitung ilustrasi 2,5% jika mencapai nisab. Ketentuan haul dan jenis aset tetap perlu diperiksa.
+- AI Assistant, kalkulator publik, filter marketplace, laporan, dan navigasi tersedia sebagai fitur demo.
 
-## Fitur area investor
-Dashboard, Marketplace, Detail Properti, Dompet & Transaksi, Auto-Zakat (kalkulator edukatif), AI Assistant demo, Dampak Sosial, Laporan (ekspor CSV), dan Pengaturan Akun.
+## Cara memasang
+Unggah dan timpa `index.html`, `style.css`, `script.js`, dan `README.md` di root repository GitHub Pages, lalu commit perubahan.
 
-## Pasang ke GitHub Pages
-Ganti file `index.html`, `style.css`, dan `script.js` di root repository dengan file versi ini. Jangan unggah folder induk sebagai subfolder. Commit perubahan, lalu muat ulang GitHub Pages.
+## Penting
+Mode demo tidak memproses uang, tidak membeli properti/token sungguhan, dan tidak menciptakan hak kepemilikan. Semua transaksi bersifat virtual dan hanya tersimpan di browser yang digunakan. Jangan gunakan untuk menghimpun dana atau menawarkan investasi nyata.
 
-## Supabase
-Kode menggunakan Project URL dan Publishable Key yang sudah terpasang pada proyek HUNIVEST. Jangan pernah menaruh Secret Key atau service_role key di browser.
+Login Supabase tetap tersedia untuk akun yang sudah ada. Untuk mencoba tanpa email konfirmasi, gunakan tombol **Masuk sebagai akun demo**.
 
-Pastikan di Supabase Authentication → URL Configuration:
-- Site URL diarahkan ke URL GitHub Pages HUNIVEST.
-- Redirect URLs mencakup URL GitHub Pages, misalnya `https://USERNAME.github.io/hunivest-demo/`.
 
-## Batasan penting
-Ini masih **prototype front-end edukatif**. Nilai aset, saldo, token, proyek, transaksi, zakat, dan laporan adalah data contoh. Tidak ada deposit, penarikan, pembelian token, kontrak pintar, atau transaksi keuangan sungguhan. AI Assistant adalah respons demo lokal, bukan model AI eksternal. Jangan gunakan untuk menerima dana atau menawarkan investasi nyata.
+## Data katalog Sindangsari
+Nama aset dan petunjuk lokasi mengikuti daftar yang diberikan pengguna: Teh Via Kost, RedLiving Syariah MKostel - Tower A1 Kencana Loka, Nayya Home, Citra Sindangsari Kost, Humaira Kost, Perumahan Pesona Sindangheula, KIKA Kost & Studio, dan Perumahan Palima Grand City. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi, bukan listing atau penawaran investasi terverifikasi.
