@@ -37,8 +37,9 @@ function toast(message){
   el.textContent=message; el.classList.add("show");
   clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("show"),3400);
 }
+function assetUrl(filename){ return `assets/${filename}`; }
 function projectCard(p){
-  return `<article class="property-card"><div class="property-visual" style="background-image:url('${p.image}')"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga per token<b>${rupiah(TOKEN_PRICE)}</b></div><div>Estimasi/bulan/token<b>${rupiah(MONTHLY_PROFIT_PER_TOKEN)}</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
+  return `<article class="property-card"><div class="property-visual"><img src="${assetUrl(p.image)}" alt="Foto ilustrasi ${p.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/teh-via-kost.jpg'"><span class="property-chip">✓ ${p.category} · DEMO</span></div><div class="property-content"><h3>${p.name}</h3><div class="property-location">⌖ ${p.location}</div><div class="property-meta"><div>Harga per token<b>${rupiah(TOKEN_PRICE)}</b></div><div>Estimasi/bulan/token<b>${rupiah(MONTHLY_PROFIT_PER_TOKEN)}</b></div></div><div class="progress"><i style="width:${p.funding}%"></i></div><div class="property-bottom"><small>Progres simulasi ${p.funding}%</small><button data-open-project="${p.id}">Lihat detail ↗</button></div></div></article>`;
 }
 function filterProjects(search,category){
   const q=(search||"").trim().toLowerCase();
@@ -78,7 +79,7 @@ function renderDashboard(){
   const wt=$("#walletTokenTotal");if(wt)wt.textContent=ownedTokens.toLocaleString("id-ID")+" HNV";
   $("#dashboardHoldings").innerHTML=projects.slice(0,3).map((p,i)=>`<div class="holding-row"><div class="holding-thumb">${i===0?"⌂":i===1?"▤":"⌂"}</div><div><b>${p.name}</b><small>${p.category} · ${p.location}</small></div><strong>${[8,6.5,4][i]} HNV</strong></div>`).join("");
   $("#dashboardActivity").innerHTML=demoTransactions.slice(0,3).map(t=>`<div class="activity-row"><span class="activity-icon">↗</span><div><b>${t.title}</b><small>${t.date} · ${t.type}</small></div><strong>${t.amount}</strong></div>`).join("");
-  $("#transactionRows").innerHTML=demoTransactions.map(t=>`<tr><td><b>${t.title}</b></td><td>${t.date}</td><td>${t.type}</td><td>${t.amount}</td><td><span class="status-pill">${t.status}</span></td></tr>`).join("");
+  $("#transactionRows").innerHTML=demoTransactions.map(t=>`<tr><td><b>${t.title}</b>${t.receiptId?`<br><button class="receipt-reopen" data-receipt-id="${t.receiptId}">Lihat struk</button>`:""}</td><td>${t.date}</td><td>${t.type}</td><td>${t.amount}</td><td><span class="status-pill">${t.status}</span></td></tr>`).join("");
 }
 function showPage(page){
   const allowed=["dashboard","marketplace","property","wallet","zakat","assistant","impact","reports","settings"];
@@ -99,7 +100,7 @@ function openProject(id){
   $("#appDetailToken").textContent=rupiah(TOKEN_PRICE)+" / token";
   $("#appDetailMin").textContent="1 token ("+rupiah(TOKEN_PRICE)+")";
   $("#appDetailYield").textContent=rupiah(MONTHLY_PROFIT_PER_TOKEN)+" / token / bulan";
-  $("#appDetailImage").src=p.image;
+  $("#appDetailImage").src=assetUrl(p.image);
   $("#appDetailAkad").textContent=p.akad;
   $("#appDetailAsset").textContent=p.assetBasis;
   $("#appDetailFunding").textContent=p.funding+"%";
@@ -150,6 +151,8 @@ $$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$(".main-nav").class
 
 // Navigation/auth triggers
 document.addEventListener("click",e=>{
+  const receiptButton=e.target.closest("[data-receipt-id]");
+  if(receiptButton){const saved=JSON.parse(localStorage.getItem("hunivest_last_receipt")||"null");if(saved&&saved.id===receiptButton.dataset.receiptId)showReceipt(saved);else toast("Struk demo tidak ditemukan di perangkat ini.");return;}
   const auth=e.target.closest("[data-auth-view]");
   if(auth){e.preventDefault();setAuthView(auth.dataset.authView);return;}
   const page=e.target.closest("[data-page]");
@@ -243,7 +246,7 @@ function openPurchaseReview(){
   const total=count*TOKEN_PRICE;
   $("#reviewPropertyName").textContent=activeProject.name;
   $("#reviewPropertyLocation").textContent=activeProject.location;
-  $("#reviewPropertyImage").src=activeProject.image;
+  $("#reviewPropertyImage").src=assetUrl(activeProject.image);
   $("#reviewTokenCount").textContent=count.toLocaleString("id-ID")+" token";
   $("#reviewTotal").textContent=rupiah(total);
   $("#reviewProfit").textContent=rupiah(count*MONTHLY_PROFIT_PER_TOKEN)+" / bulan";
@@ -270,7 +273,7 @@ $("#reviewConfirm").addEventListener("click",()=>{
   demoBalance-=total;
   const date=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
   const receiptId="HNV-DEMO-"+Date.now().toString().slice(-8);
-  const receipt={id:receiptId,property:activeProject.name,location:activeProject.location,count,total,date,profit:count*MONTHLY_PROFIT_PER_TOKEN,akadInvestor:"Mudharabah",akadPartner:"Ijarah",asset:activeProject.assetBasis,image:activeProject.image};
+  const receipt={id:receiptId,property:activeProject.name,location:activeProject.location,count,total,date,profit:count*MONTHLY_PROFIT_PER_TOKEN,akadInvestor:"Mudharabah",akadPartner:"Ijarah",asset:activeProject.assetBasis,image:assetUrl(activeProject.image)};
   demoTransactions.unshift({title:`Pembelian ${count} token — ${activeProject.name}`,date,type:"Pembelian token · Demo",amount:rupiah(total),status:"Berhasil · Simulasi",receiptId,akad:"Mudharabah / Ijarah"});
   localStorage.setItem("hunivest_demo_balance",String(demoBalance));
   localStorage.setItem("hunivest_demo_transactions",JSON.stringify(demoTransactions));
@@ -281,7 +284,8 @@ $("#reviewConfirm").addEventListener("click",()=>{
 $("#buyTokenCount").addEventListener("input",updateBuyEstimate);
 
 function showReceipt(r){
-  const modal=$("#receiptModal"); if(!modal)return;
+  if(!r){ try{r=JSON.parse(localStorage.getItem("hunivest_last_receipt")||"null");}catch(_){r=null;} }
+  const modal=$("#receiptModal"); if(!modal||!r)return;
   $("#receiptId").textContent=r.id; $("#receiptDate").textContent=r.date;
   $("#receiptProperty").textContent=r.property; $("#receiptLocation").textContent=r.location;
   $("#receiptTokens").textContent=r.count.toLocaleString("id-ID")+" token";
