@@ -103,3 +103,44 @@
 .avatar-choice:hover,.avatar-choice.selected{border:2px solid var(--gold);background:#f8f3e5;}
 .avatar-remove{border:0;background:transparent;color:#9a5a4c;font-size:10px;font-weight:700;cursor:pointer;padding:8px;}
 @media(max-width:600px){.profile-editor{align-items:flex-start}.profile-preview{width:70px;height:70px;}}
+
+/* HUNIVEST soft floral palette refresh */
+:root{
+ --green:#6B6D43;--green2:#85865B;--deep:#555638;--gold:#ABA66F;--gold2:#E1B8A2;
+ --cream:#F8F3EA;--paper:#FFFCF7;--ink:#414438;--muted:#858477;--line:#E8E0D5;--sage:#DDE7E0;
+ --shadow:0 16px 45px rgba(83,82,55,.09);
+}
+body,.investor-app{background:#F8F3EA;color:#414438}
+.site-header,.sidebar,.panel,.feature-card,.property-card,.calc-card,.purchase-modal,.receipt-paper{background:#FFFCF7}
+.hero,.calculator-section,.auth-brand,.impact-intro-stat{background:#6B6D43;color:#fff}
+.hero-art{background:linear-gradient(145deg,#F2DEC7,#E1B8A2 48%,#99B4AA)}
+.sun{background:#F2DEC7}
+.tower-main{background:#E1B8A2;border-color:#F8F3EA}
+.tower-back{background:#99B4AA}.tower-side{background:#ABA66F}
+.tower-main:before{background:repeating-linear-gradient(90deg,transparent 0 24px,#99B4AA 25px 33px,transparent 34px 48px),repeating-linear-gradient(0deg,transparent 0 35px,#99B4AA 36px 43px,transparent 44px 65px)}
+.btn-green,.chat-bubble.user,.toast{background:#6B6D43;color:#fff}
+.btn-gold{background:#CF7D65;color:#fff}
+.btn-outline{border-color:#99B4AA;color:#6B6D43}
+.kicker,.feature-no,.impact-icon{color:#ABA66F}
+.hero h1 em,.auth-brand h1 em,.hero-stats b{color:#F2DEC7}
+.hero-copy>p,.auth-brand p{color:#F5EDE3}
+.property-visual{background:linear-gradient(135deg,#DDE7E0,#99B4AA 58%,#ABA66F)!important}
+.property-visual:before{background:#F2DEC7;border-color:#FFFCF7;box-shadow:inset 0 0 0 5px #99B4AA}
+.property-visual:after{background:#6B6D43}
+.progress i{background:#CF7D65}
+.calculator-section .calc-result,.chat-bubble.bot,.buy-demo-box,.review-grid>div,.review-balance{background:#F4F0E7}
+.calc-result b{color:#6B6D43}
+.report-cover{background:linear-gradient(120deg,#FFFCF7,#F2DEC7)}
+.report-summary>div{border-color:#CF7D65}
+.avatar,.top-avatar,.profile-avatar{background:#DDE7E0;color:#6B6D43}
+.sidebar .nav-item.active,.sidebar a.active{background:#E9EEE7;color:#555638}
+.sidebar-brand,.brand{color:#6B6D43}
+.footer{background:#555638}
+input,select,textarea{accent-color:#6B6D43}
+input:focus,select:focus,textarea:focus{border-color:#99B4AA!important;box-shadow:0 0 0 3px rgba(153,180,170,.18)!important}
+.receipt-status{background:#E9EEE7;color:#6B6D43}
+.receipt-grand{color:#6B6D43}
+.review-total{background:#E9EEE7!important;border-color:#DDE7E0!important}
+.review-disclaimer{background:#FBF1E8;color:#93604F}
+.impact-detail{background:#F4F0E7}
+.chat-suggestions button{color:#6B6D43}
