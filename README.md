@@ -1,7 +1,16 @@
-# HUNIVEST — perbaikan foto marketplace & struk transaksi demo
+# HUNIVEST — Demo Investor Kos & Kontrakan
 
-Unggah seluruh isi folder ZIP ini ke root repository GitHub Pages, pertahankan folder `assets/` beserta semua gambar JPG di dalamnya. Timpa `index.html`, `style.css`, dan `script.js` yang lama.
+Versi demo statis untuk GitHub Pages. Seluruh pembelian bersifat virtual dan disimpan di browser (localStorage), bukan transaksi atau investasi nyata.
 
-Foto marketplace/detail/konfirmasi memakai path `assets/nama-file.jpg`. Setelah konfirmasi pembelian simulasi, struk otomatis terbuka. Riwayat transaksi pembelian juga menyediakan tombol **Lihat struk** pada browser/perangkat yang sama. Tombol Cetak dapat dipakai untuk menyimpan PDF.
+## Pembaruan laporan investor
+- Ringkasan laporan dihitung dari pembelian token demo yang benar-benar dikonfirmasi pada browser tersebut.
+- Rincian alokasi dan riwayat pembelian ditampilkan berdasarkan struk yang tersimpan.
+- Tombol **Unduh laporan** membuat PDF investor berisi identitas akun demo, ringkasan token, rincian pembelian, rancangan akad, dan batasan penggunaan.
+- PDF menggunakan jsPDF dari CDN, sehingga koneksi internet diperlukan saat mengunduh.
+- Estimasi Rp500/token/bulan tetap ditandai sebagai asumsi simulasi, bukan keuntungan aktual atau jaminan.
 
-Seluruh transaksi, saldo, dan struk hanya simulasi lokal pada browser; bukan pembayaran atau kepemilikan nyata.
+## Cara memperbarui GitHub Pages
+Unggah dan timpa file `index.html`, `script.js`, `style.css`, `hunivest-logo.svg`, dan folder `assets/` ke root repositori. Commit perubahan, lalu tunggu GitHub Pages selesai menerbitkan.
+
+## Batasan demo
+Riwayat dan struk tersimpan lokal pada browser/perangkat. Data tidak tersinkron antarperangkat dan dapat hilang jika data situs/browser dihapus. Tidak ada pembayaran, pemindahan dana, kepemilikan properti, atau pencairan keuntungan nyata.

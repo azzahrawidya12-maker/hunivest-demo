@@ -63,6 +63,27 @@ function calculate(amountId,yieldId,periodId,resultId,profitId){
   $(resultId).textContent=rupiah(total);
   $(profitId).textContent="Ilustrasi pertumbuhan: "+rupiah(total-amount);
 }
+function renderProfileAvatar(){
+  const saved=localStorage.getItem("hunivest_profile_avatar");
+  ["#sidebarAvatar","#topAvatar","#settingsAvatarPreview"].forEach(sel=>{
+    const el=$(sel); if(!el)return;
+    el.classList.add("profile-avatar");
+    if(saved){
+      if(saved.startsWith("data:image/")){el.innerHTML=`<img src="${saved}" alt="Foto profil">`;}
+      else {el.textContent=saved;}
+    } else {
+      const name=currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"I";
+      el.textContent=name.trim().charAt(0).toUpperCase();
+    }
+  });
+  $$(".avatar-choice").forEach(btn=>btn.classList.toggle("selected",saved===btn.dataset.avatar));
+}
+function saveProfileAvatar(value){
+  if(value)localStorage.setItem("hunivest_profile_avatar",value);
+  else localStorage.removeItem("hunivest_profile_avatar");
+  renderProfileAvatar();
+  toast(value?"Foto/avatar profil berhasil disimpan.":"Foto profil dihapus.");
+}
 function renderDashboard(){
   const name=currentUser?.user_metadata?.full_name || currentUser?.email?.split("@")[0] || "Investor";
   const first=name.trim().split(/\s+/)[0];
@@ -71,6 +92,8 @@ function renderDashboard(){
   $("#sidebarEmail").textContent=currentUser?.email||"";
   $("#sidebarAvatar").textContent=first.charAt(0).toUpperCase();
   $("#topAvatar").textContent=first.charAt(0).toUpperCase();
+  $("#settingsAvatarPreview").textContent=first.charAt(0).toUpperCase();
+  renderProfileAvatar();
   $("#settingsName").value=name;
   $("#settingsEmail").value=currentUser?.email||"";
   const bal=$("#dashboardBalance"); if(bal)bal.textContent=rupiah(demoBalance); const wb=$("#walletBalance");if(wb)wb.textContent=rupiah(demoBalance);
@@ -156,13 +179,24 @@ document.addEventListener("click",e=>{
   const auth=e.target.closest("[data-auth-view]");
   if(auth){e.preventDefault();setAuthView(auth.dataset.authView);return;}
   const page=e.target.closest("[data-page]");
-  if(page){e.preventDefault();if(!currentUser){setAuthView("login");return;}showPage(page.dataset.page);return;}
+  if(page){e.preventDefault();if(!currentUser){setAuthView("login");return;}showPage(page.dataset.page);if(page.dataset.page==="reports")renderInvestorReport();return;}
   const project=e.target.closest("[data-open-project]");
   if(project){openProject(project.dataset.openProject);return;}
+  const impact=e.target.closest("[data-impact-toggle]");
+  if(impact){const key=impact.dataset.impactToggle;const detail=$("#impact-"+key);if(detail){const opening=detail.classList.contains("hidden");detail.classList.toggle("hidden");impact.textContent=opening?"Tutup penjelasan ↑":"Lihat contoh dampak ↗";}return;}
 });
 $("#backToPublic").addEventListener("click",e=>{e.preventDefault();showPublic();});
 $("#authBack").addEventListener("click",showPublic);
 $("#logoutButton").addEventListener("click",logout);
+$("#profilePhotoInput").addEventListener("change",e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  if(!file.type.startsWith("image/")){toast("Pilih file gambar yang valid.");e.target.value="";return;}
+  if(file.size>2*1024*1024){toast("Ukuran foto maksimal 2 MB agar penyimpanan demo tidak penuh.");e.target.value="";return;}
+  const reader=new FileReader();reader.onload=()=>saveProfileAvatar(reader.result);reader.readAsDataURL(file);
+  e.target.value="";
+});
+$$(".avatar-choice").forEach(btn=>btn.addEventListener("click",()=>saveProfileAvatar(btn.dataset.avatar)));
+$("#removeProfilePhoto").addEventListener("click",()=>saveProfileAvatar(null));
 $("#settingsLogout").addEventListener("click",logout);
 $("#sidebarToggle").addEventListener("click",()=>$("#investorSidebar").classList.toggle("open"));
 $("#marketSearch").addEventListener("input",renderInvestorProjects);
@@ -230,7 +264,63 @@ function downloadCSV(filename,rows){
   a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
 }
 $("#downloadTransactions").addEventListener("click",()=>downloadCSV("HUNIVEST-riwayat-transaksi-demo.csv",[["Aktivitas","Tanggal","Jenis","Nominal","Status"],...demoTransactions.map(t=>[t.title,t.date,t.type,t.amount,t.status])]));
-$("#downloadReport").addEventListener("click",()=>downloadCSV("HUNIVEST-laporan-portofolio-demo.csv",[["Laporan HUNIVEST — DEMO"],["Periode","Juli–Desember 2026"],["Nilai portofolio simulasi","Rp 24.850.000"],["Perubahan ilustratif","+4,8%"],["Proyek diikuti","3"],["Catatan","Seluruh data merupakan simulasi, bukan transaksi atau kepemilikan nyata."],[],["Nama Proyek","Kategori","Lokasi","Harga Token","Progres"],...projects.map(p=>[p.name,p.category,p.location,rupiah(p.token),p.funding+"%"])]));
+function getReportPurchases(){
+  return demoTransactions.filter(t=>t.receiptId).map(t=>{
+    const receipt=JSON.parse(localStorage.getItem("hunivest_receipt_"+t.receiptId)||"null");
+    return receipt ? {...receipt,transactionDate:t.date} : null;
+  }).filter(Boolean);
+}
+function renderInvestorReport(){
+  const purchases=getReportPurchases();
+  const tokens=purchases.reduce((sum,r)=>sum+Number(r.count||0),0);
+  const total=purchases.reduce((sum,r)=>sum+Number(r.total||0),0);
+  const monthly=tokens*MONTHLY_PROFIT_PER_TOKEN;
+  const name=currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Investor Demo";
+  const period=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+  set("reportPeriod",`Nama investor: ${name} · Dibuat: ${period} · Periode aktivitas: seluruh riwayat pembelian demo tersimpan`);
+  set("reportTokenCount",tokens.toLocaleString("id-ID")+" token");
+  set("reportPurchaseValue",rupiah(total));
+  set("reportMonthlyEstimate",rupiah(monthly));
+  const holdingRows=$("#reportHoldingRows"),transactionRows=$("#reportTransactionRows");
+  if(holdingRows)holdingRows.innerHTML=purchases.length?purchases.map(r=>`<tr><td>${r.property}</td><td>${Number(r.count).toLocaleString("id-ID")}</td><td>${rupiah(r.total)}</td><td>Mudharabah / Ijarah</td></tr>`).join(""):'<tr><td colspan="4">Belum ada pembelian token yang dikonfirmasi.</td></tr>';
+  if(transactionRows)transactionRows.innerHTML=purchases.length?purchases.map(r=>`<tr><td>${r.transactionDate||r.date}</td><td>${r.id}</td><td>${r.property}</td><td>${Number(r.count).toLocaleString("id-ID")}</td><td>${rupiah(r.total)}</td></tr>`).join(""):'<tr><td colspan="5">Belum ada transaksi pembelian.</td></tr>';
+}
+function downloadInvestorPDF(){
+  renderInvestorReport();
+  if(!window.jspdf?.jsPDF){toast("Komponen PDF belum termuat. Periksa koneksi internet lalu coba lagi.");return;}
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"});
+  const margin=16, pageW=210, contentW=178; let y=18;
+  const name=currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Investor Demo";
+  const purchases=getReportPurchases(); const tokens=purchases.reduce((s,r)=>s+Number(r.count||0),0); const total=purchases.reduce((s,r)=>s+Number(r.total||0),0);
+  const fmtDate=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+  const money=n=>rupiah(n);
+  doc.setFillColor(31,67,51);doc.rect(0,0,pageW,43,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("HUNIVEST",margin,18);
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("SATU TOKEN, SATU KEPEMILIKAN",margin,25);
+  doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("LAPORAN PORTOFOLIO INVESTOR",margin,36);
+  y=54;doc.setTextColor(35,48,40);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Informasi laporan",margin,y);y+=7;
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(`Nama investor: ${name}`,margin,y);y+=5;doc.text(`Tanggal dibuat: ${fmtDate}`,margin,y);y+=5;doc.text("Jenis akun: Demo / simulasi",margin,y);y+=10;
+  doc.setFillColor(242,245,240);doc.roundedRect(margin,y,contentW,27,2,2,"F");
+  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text("TOTAL TOKEN",margin+5,y+7);doc.text("NILAI PEMBELIAN",margin+68,y+7);doc.text("ESTIMASI HASIL / BULAN*",margin+127,y+7);
+  doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(`${tokens.toLocaleString("id-ID")} token`,margin+5,y+17);doc.text(money(total),margin+68,y+17);doc.text(money(tokens*MONTHLY_PROFIT_PER_TOKEN),margin+127,y+17);y+=38;
+  const section=(title)=>{if(y>265){doc.addPage();y=20;}doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(31,67,51);doc.text(title,margin,y);y+=7;};
+  const line=(txt)=>{doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(55,62,57);const lines=doc.splitTextToSize(txt,contentW);if(y+lines.length*4.5>278){doc.addPage();y=20;}doc.text(lines,margin,y);y+=lines.length*4.5+2;};
+  section("Rincian pembelian token");
+  if(!purchases.length)line("Belum ada pembelian token yang dikonfirmasi pada akun demo ini.");
+  purchases.forEach((r,i)=>{line(`${i+1}. ${r.property} | ${Number(r.count).toLocaleString("id-ID")} token | ${money(r.total)} | ${r.date} | Struk: ${r.id}`);});
+  section("Informasi akad dalam rancangan demo");
+  line("Platform dengan investor: Mudharabah. Platform dengan mitra: Ijarah. Penjelasan ini menggambarkan rancangan simulasi HUNIVEST dan bukan pengesahan hukum atau fatwa atas akad produk nyata.");
+  section("Catatan penting dan batasan laporan");
+  line("*Estimasi hasil Rp500 per token per bulan merupakan asumsi demonstrasi, bukan janji, jaminan, atau pendapatan yang telah diterima.");
+  line("Seluruh transaksi dalam dokumen ini bersifat virtual. Dokumen ini bukan bukti pembayaran, bukti kepemilikan properti, sertifikat investasi, laporan audit, atau penawaran investasi.");
+  line("Data diambil dari riwayat pembelian demo yang tersimpan secara lokal pada browser/perangkat ini. Data dapat berbeda atau hilang jika penyimpanan browser dihapus atau pengguna berpindah perangkat.");
+  line("Sebelum digunakan untuk produk nyata, data aset, dasar perhitungan imbal hasil, legalitas, perlindungan investor, serta penerapan akad wajib diverifikasi oleh pihak profesional dan otoritas terkait.");
+  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(130,130,130);doc.text("HUNIVEST · DOKUMEN DEMO · BUKAN BUKTI INVESTASI",margin,289);doc.text(`Halaman ${i}/${pages}`,pageW-margin,289,{align:"right"});}
+  doc.save(`HUNIVEST-Laporan-Investor-Demo-${new Date().toISOString().slice(0,10)}.pdf`);
+}
+$("#downloadReport").addEventListener("click",downloadInvestorPDF);
+
 
 // Auto-Zakat educational calculator
 // Token purchase flow: review details first, then explicitly confirm the virtual transaction.
@@ -278,7 +368,9 @@ $("#reviewConfirm").addEventListener("click",()=>{
   localStorage.setItem("hunivest_demo_balance",String(demoBalance));
   localStorage.setItem("hunivest_demo_transactions",JSON.stringify(demoTransactions));
   localStorage.setItem("hunivest_demo_tokens",String(Number(localStorage.getItem("hunivest_demo_tokens")||0)+count));
+  calculateZakat();
   localStorage.setItem("hunivest_last_receipt",JSON.stringify(receipt));
+  localStorage.setItem("hunivest_receipt_"+receiptId,JSON.stringify(receipt));
   closePurchaseReview();renderDashboard();showReceipt(receipt);toast(`Simulasi pembelian ${count} token berhasil. Saldo virtual diperbarui.`);
 });
 $("#buyTokenCount").addEventListener("input",updateBuyEstimate);
@@ -301,19 +393,43 @@ $("#receiptClose")?.addEventListener("click",closeReceipt);
 $("#receiptDone")?.addEventListener("click",()=>{closeReceipt();showPage("wallet");});
 $("#receiptPrint")?.addEventListener("click",()=>window.print());
 
+function getPurchasedTokenCount(){ return Math.max(0, Number(localStorage.getItem("hunivest_demo_tokens") || 0)); }
 function calculateZakat(){
-  const assets=Math.max(0,Number($("#zakatAssets").value)||0);
+  const tokens=getPurchasedTokenCount();
+  const tokenValue=tokens*TOKEN_PRICE;
+  const cash=Math.max(0,Number($("#zakatCash").value)||0);
   const debt=Math.max(0,Number($("#zakatDebt").value)||0);
-  const nisab=Math.max(0,Number($("#zakatNisab").value)||0);
-  const net=Math.max(0,assets-debt);
-  const eligible=nisab>0&&net>=nisab;
-  const amount=eligible?net*.025:0;
+  const goldPrice=Math.max(0,Number($("#zakatGoldPrice").value)||0);
+  const nisab=goldPrice*85;
+  const gross=tokenValue+cash;
+  const net=Math.max(0,gross-debt);
+  const haulDate=$("#zakatHaulDate").value;
+  const haulDays=haulDate?Math.floor((Date.now()-new Date(haulDate+"T00:00:00").getTime())/86400000):-1;
+  const reached=nisab>0&&net>=nisab;
+  const haulMet=haulDays>=354;
+  const due=reached&&haulMet;
+  const amount=due?net*.025:0;
+  $("#zakatTokenCount").value=tokens.toLocaleString("id-ID")+" token";
+  $("#zakatTokenValue").value=rupiah(tokenValue);
   $("#zakatResult").textContent=rupiah(amount);
-  $("#zakatStatus").textContent=eligible?"Mencapai nisab — cek ketentuan haul":"Belum mencapai nisab";
-  $("#zakatExplanation").textContent=eligible?"Aset bersih mencapai nilai nisab yang dimasukkan. Angka 2,5% hanya ilustrasi dan belum memastikan kewajiban zakat.":"Aset bersih belum mencapai nilai nisab yang dimasukkan. Periksa kembali nilai nisab dan jenis aset yang diperhitungkan.";
+  $("#zakatBreakdown").textContent=`Nilai token ${rupiah(tokenValue)} + uang/tabungan ${rupiah(cash)} − utang jatuh tempo ${rupiah(debt)} = harta bersih ${rupiah(net)}. Nisab 85 gram × ${rupiah(goldPrice)} = ${rupiah(nisab)}. Kadar 2,5%.`;
+  if(!tokens && !cash){
+    $("#zakatStatus").textContent="Belum ada harta yang dimasukkan";
+    $("#zakatExplanation").textContent="Belum ada token pembelian yang tercatat. Masukkan uang/tabungan yang benar-benar kamu miliki jika ingin menghitung harta lainnya.";
+  } else if(!reached){
+    $("#zakatStatus").textContent="Belum mencapai nisab";
+    $("#zakatExplanation").textContent=`Harta bersih ${rupiah(net)} masih di bawah nisab ${rupiah(nisab)}. Saat ini belum ada zakat investasi yang dihitung dengan metode ini.`;
+  } else if(!haulMet){
+    $("#zakatStatus").textContent="Nisab tercapai, haul belum terpenuhi";
+    $("#zakatExplanation").textContent=haulDays<0?"Harta bersih sudah mencapai nisab, tetapi tanggal pertama kali mencapai nisab belum diisi. Isi tanggal yang benar agar masa haul dapat diperiksa.":`Baru ${haulDays} hari sejak tanggal yang dimasukkan. Metode ini mensyaratkan sekitar 354 hari (satu tahun Hijriah); zakat belum dihitung.`;
+  } else {
+    $("#zakatStatus").textContent="Nisab dan haul terpenuhi";
+    $("#zakatExplanation").textContent=`Berdasarkan metode zakat investasi/surat berharga yang dipilih, harta bersih ${rupiah(net)} telah melewati nisab dan tanggal haul sudah lebih dari 354 hari. Estimasi zakat 2,5% dihitung dari harta bersih.`;
+  }
 }
 $("#calculateZakat").addEventListener("click",calculateZakat);
-["#zakatAssets","#zakatDebt","#zakatNisab"].forEach(id=>$(id).addEventListener("input",calculateZakat));
+["#zakatCash","#zakatDebt","#zakatGoldPrice","#zakatHaulDate"].forEach(id=>$(id).addEventListener("input",calculateZakat));
+// Recalculate immediately whenever a simulated token purchase is confirmed.
 calculateZakat();
 
 // HUNIVEST demo knowledge assistant: rule-based, grounded in the displayed demo catalog.
@@ -324,7 +440,25 @@ function assistantReply(q){
   const list=projects.map((p,i)=>`${i+1}. ${p.name} — ${p.category}; lokasi: ${p.location}; harga token ${money(TOKEN_PRICE)} per token; asumsi tahunan ${p.yield.toLocaleString("id-ID")}%`).join("\n");
   const findProject=()=>projects.find(p=>s.includes(p.name.toLowerCase()) || p.name.toLowerCase().split(/\s+/).some(w=>w.length>4 && s.includes(w)));
   const p=findProject();
-  if(/halo|hai|assalam|selamat/.test(s)) return "Halo! Aku HUNIVEST Assistant. Aku bisa membantu menjelajahi katalog kos Sindangsari, menjelaskan token simulasi, menghitung estimasi pembelian, membandingkan properti, serta menjelaskan fitur dompet, transaksi, dan Auto-Zakat. Silakan pilih pertanyaan cepat atau ketik pertanyaanmu.";
+  if(/halo|hai|assalam|selamat/.test(s)) return "Halo! Aku HUNIVEST Learning Assistant. Aku bisa jadi teman belajar investasi properti dan keuangan syariah: mulai dari tokenisasi, akad, cara membaca potensi hasil, risiko, sampai simulasi pembelian token kos. Kamu boleh bertanya dengan bahasa sehari-hari atau meminta contoh hitungan. Semua angka dan transaksi di website ini adalah data demo.";
+  if(/beda.*mudharabah|mudharabah.*ijarah|perbedaan.*akad|akad.*apa/.test(s)) return `Perbedaannya: Mudharabah adalah kerja sama pengelolaan modal/usaha dengan pembagian keuntungan sesuai nisbah. Ijarah adalah sewa manfaat aset atau jasa dengan imbalan yang disepakati. Keduanya punya fungsi berbeda dan tidak boleh hanya ditempel sebagai label.\n\nDi demo HUNIVEST, alur konsep ditampilkan Platform → Investor: Mudharabah dan Platform → Mitra: Ijarah. Struktur hukum dan syariahnya tetap perlu ditinjau ahli serta dituangkan dalam perjanjian yang benar.`;
+  if(/mudharabah|mudarabah/.test(s)) return `Mudharabah adalah akad kerja sama ketika satu pihak menyediakan modal (shahibul maal) dan pihak lain mengelola usaha (mudharib). Keuntungan dibagi berdasarkan nisbah yang disepakati, bukan nominal tetap yang dijamin. Kerugian usaha pada prinsipnya ditanggung pemilik modal sepanjang bukan akibat kelalaian, pelanggaran, atau kesalahan pengelola.
+
+Dalam rancangan HUNIVEST demo, label Platform → Investor ditulis Mudharabah. Ini baru gambaran konsep; peran para pihak, sumber keuntungan, nisbah, risiko, dan dokumen akad wajib ditetapkan secara sah sebelum produk nyata.`;
+  if(/ijarah/.test(s)) return `Ijarah adalah akad pemindahan hak manfaat suatu aset atau jasa dengan imbalan sewa (ujrah), tanpa otomatis memindahkan kepemilikan aset. Contoh sederhana: pemilik menyewakan manfaat kamar kos kepada penghuni dengan harga dan masa sewa yang disepakati.
+
+Dalam rancangan HUNIVEST demo, label Platform → Mitra ditulis Ijarah. Pastikan objek manfaat, masa sewa, ujrah, tanggung jawab perawatan, dan pihak yang berakad jelas dalam dokumen sebenarnya.`;
+  if(/beda.*mudharabah|mudharabah.*ijarah|perbedaan.*akad|akad.*apa/.test(s)) return `Perbedaannya: Mudharabah adalah kerja sama pengelolaan modal/usaha dengan pembagian keuntungan sesuai nisbah. Ijarah adalah sewa manfaat aset atau jasa dengan imbalan yang disepakati. Keduanya punya fungsi berbeda dan tidak boleh hanya ditempel sebagai label.
+
+Di demo HUNIVEST, alur konsep ditampilkan Platform → Investor: Mudharabah dan Platform → Mitra: Ijarah. Struktur hukum dan syariahnya tetap perlu ditinjau ahli serta dituangkan dalam perjanjian yang benar.`;
+  if(/contoh.*hitung|simulasi.*(untung|hasil)|hitung.*(keuntungan|imbal hasil)|500.*token|token.*500/.test(s)) return "Contoh hitungan DEMO: 1 token bernilai Rp10.000. Jika asumsi hasil yang ditampilkan Rp500 per bulan per token, maka 1 token × Rp500 = Rp500 per bulan; 10 token = Rp5.000 per bulan. Ini hanya simulasi aritmetika, bukan janji hasil. Hasil nyata bisa berubah atau tidak ada, tergantung pendapatan sewa, biaya, okupansi, pembagian hasil, dan ketentuan akad. Coba sebut jumlah token yang ingin dihitung.";
+  const tokenQuestion=s.match(/(\d+(?:[.,]\d+)?)\s*token/);
+  if(tokenQuestion && /berapa|hitung|hasil|keuntungan|per bulan|estimasi/.test(s)){const qty=Number(tokenQuestion[1].replace(",","."));if(Number.isFinite(qty)&&qty>0&&qty<=1000000){return `Untuk ${qty.toLocaleString("id-ID")} token: total nilai simulasi ${money(qty*TOKEN_PRICE)}. Dengan asumsi demo Rp500 per token per bulan, estimasi aritmetika menjadi ${money(qty*MONTHLY_PROFIT_PER_TOKEN)} per bulan. Angka ini bukan janji hasil; hasil nyata bergantung pada pendapatan sewa, biaya, okupansi, nisbah, dan risiko.`;}}
+  if(/nisbah|bagi hasil|pembagian hasil/.test(s)) return "Nisbah adalah rasio pembagian keuntungan yang disepakati dalam akad, misalnya 60:40. Rasio itu diterapkan pada keuntungan yang menjadi dasar pembagian, bukan otomatis pada modal dan bukan jaminan nominal tetap. Sebelum bertransaksi, periksa siapa para pihak, berapa nisbahnya, bagaimana keuntungan dihitung, kapan dibagikan, biaya apa yang dipotong, dan bagaimana kerugian ditangani. Di HUNIVEST demo, nisbah final belum ditetapkan.";
+  if(/kalau.*rugi|kerugian.*(siapa|ditanggung)|risiko.*(investor|pemilik modal)/.test(s)) return "Risiko dan penanggung kerugian bergantung pada akad serta penyebab kerugian. Dalam mudharabah, kerugian usaha normal pada prinsipnya mengurangi modal pemilik modal; pengelola menanggung kerugian jika terbukti lalai, melanggar kesepakatan, atau melakukan kesalahan. Dalam ijarah, kewajiban pemilik dan penyewa terkait aset/manfaat harus diatur sesuai sebab kerusakan dan perjanjian. Demo ini belum memiliki kontrak yang menetapkan pembagian tanggung jawab.";
+  if(/cek.*(sebelum|legal)|legalitas|due diligence|apa yang harus diperiksa|periksa.*properti/.test(s)) return "Sebelum menilai proyek kos, periksa: (1) identitas pemilik dan pengelola; (2) bukti hak atas tanah/bangunan dan izin yang relevan; (3) persetujuan pemilik untuk skema kerja sama; (4) kondisi bangunan dan biaya perawatan; (5) jumlah kamar, tarif sewa, okupansi, dan bukti penerimaan; (6) biaya operasional dan pajak; (7) akad, nisbah/ujrah, hak investor, risiko, mekanisme pengaduan, serta cara keluar; (8) siapa yang mengaudit dan melaporkan dana. Data-data ini belum tersedia/terverifikasi di demo HUNIVEST.";
+  if(/apa.*(yang|bisa).*dipelajari|materi|belajar investasi|edukasi/.test(s)) return "Kamu bisa belajar bertahap: 1) dasar investasi properti; 2) tokenisasi dan hak yang diwakili token; 3) akad Mudharabah dan Ijarah; 4) membaca harga token serta simulasi hasil; 5) memahami risiko dan pemeriksaan legalitas; 6) membaca transaksi dan struk demo; 7) zakat maal dan perbedaan nisab-haul. Pilih satu topik atau ketik 'mulai dari dasar' untuk penjelasan bertahap.";
+  if(/mulai dari dasar|investasi properti itu apa|apa itu investasi/.test(s)) return "Investasi properti adalah penempatan dana pada aset atau kegiatan terkait properti dengan harapan memperoleh manfaat ekonomi, misalnya pendapatan sewa atau kenaikan nilai. Potensi tersebut disertai risiko: aset bisa kosong, biaya perawatan meningkat, penyewa terlambat membayar, atau nilai aset turun. Dalam skema tokenisasi, hal terpenting adalah memahami hak apa yang benar-benar diwakili token—bukan menganggap token otomatis sebagai sertifikat atau kepemilikan langsung.";
   if(/daftar|list|semua kos|kos.*sindang|properti apa|aset apa/.test(s)) return "Berikut katalog HUNIVEST di sekitar Sindangsari dan Kampus Baru UNTIRTA. Harga token dan asumsi hasil adalah angka DEMO, bukan penawaran resmi:\n"+list+"\n\nPilih nama properti tertentu jika ingin melihat ringkasannya.";
   if(/putri|khusus perempuan|khusus wanita/.test(s)) return "Berdasarkan keterangan katalog yang kamu berikan, Nayya Home adalah kos khusus putri. Detail fasilitas, harga sewa, ketersediaan kamar, dan aturan penghuni perlu dikonfirmasi langsung kepada pengelola.";
   if(/banding|beda|perbandingan/.test(s)) {
@@ -336,7 +470,7 @@ function assistantReply(q){
   if(/beli|pembelian|cara.*invest|cara.*token|pesan token/.test(s)) return "Cara mencoba pembelian token di DEMO:\n1. Buka Marketplace.\n2. Pilih kos lalu tekan Lihat detail.\n3. Masukkan jumlah token (Rp10.000 per token).\n4. Periksa halaman detail pembelian yang memuat nominal, akad ilustratif, aset dasar, dan estimasi hasil.\n5. Tekan Konfirmasi pembelian simulasi.\n6. Buka Dompet & Transaksi untuk melihat catatannya.\n\nSaldo yang digunakan adalah saldo virtual di browser ini. Tidak ada pembayaran, kepemilikan, atau akad investasi sungguhan.";
   if(/harga|berapa.*token|modal|minimal|minimum|biaya.*beli/.test(s)) return p?`${p.name}: nilai setiap token ${money(TOKEN_PRICE)}. Estimasi hasil ilustratif ${money(MONTHLY_PROFIT_PER_TOKEN)} per token per bulan. Ini angka demo, bukan harga atau hasil resmi.`:"Semua properti memakai nilai token yang sama: Rp10.000 per token. Estimasi hasil demo Rp500 per token per bulan. Sebutkan nama kos untuk melihat detail aset dasarnya.";
   if(/okupansi|terisi|kamar kosong|tingkat hunian/.test(s)) return "Okupansi adalah persentase kamar yang sedang tersewa dibandingkan total kamar yang tersedia. Contoh: jika 8 dari 10 kamar terisi, okupansi = 80%. HUNIVEST demo belum memiliki data okupansi aktual untuk kos-kos dalam katalog, jadi jangan menganggap angka progres pendanaan sebagai okupansi.";
-  if(/risiko|aman|kerugian|rugi|jaminan|untung|keuntungan|imbal hasil|yield/.test(s)) return "Risiko yang perlu diperiksa sebelum investasi properti antara lain kamar kosong, keterlambatan pembayaran sewa, biaya perawatan, kerusakan bangunan, perubahan permintaan, sengketa atau masalah legalitas, serta ketidakjelasan hak investor. Persentase tahunan di HUNIVEST hanya asumsi demo, bukan keuntungan yang dijanjikan atau dijamin.";
+  if(/risiko|aman|kerugian|rugi|jaminan|untung|keuntungan|imbal hasil|yield/.test(s)) return "Risiko investasi kos meliputi kamar kosong (vacancy), penyewa menunggak, biaya perawatan dan renovasi, kerusakan, perubahan permintaan, persaingan kos, sengketa, masalah legalitas, serta ketidakjelasan hak investor dan likuiditas token. Cara belajar menilainya: minta data okupansi dan arus kas historis, cek biaya, legalitas aset, kontrak pengelolaan, skenario terburuk, serta mekanisme keluar. Persentase di HUNIVEST hanya asumsi demo, bukan keuntungan yang dijanjikan atau dijamin.";
   if(/tokenisasi|token itu|apa itu token/.test(s)) return "Tokenisasi properti adalah konsep merepresentasikan hak atau kepentingan tertentu atas aset melalui token digital. Token tidak otomatis berarti sertifikat tanah atau kepemilikan langsung. Hak pemegang token, badan penerbit, perjanjian, legalitas, kustodian, dan mekanisme keluar harus jelas. HUNIVEST saat ini hanya simulasi edukatif.";
   if(/dashboard|portofolio/.test(s)) return "Dashboard merangkum saldo virtual, ringkasan portofolio, aset contoh, dan aktivitas simulasi. Nilai yang tampil merupakan data demonstrasi. Setelah mencoba pembelian token, cek aktivitasnya di Dompet & Transaksi.";
   if(/kalkulator|hitung.*hasil|simulasi.*hasil|estimasi/.test(s)) return "Kalkulator simulasi membantu menghitung ilustrasi nilai akhir dari modal, asumsi persentase tahunan, dan periode. Rumus demo menggunakan pertumbuhan majemuk: modal × (1 + tingkat tahunan)^jumlah tahun. Hasil tidak menjamin keuntungan dan belum memperhitungkan biaya, pajak, kekosongan kamar, atau risiko.";
@@ -348,7 +482,7 @@ function assistantReply(q){
   if(/lokasi|alamat|arah|maps|kampus/.test(s)) return "Katalog menggunakan nama dan petunjuk lokasi yang kamu berikan: sekitar Sindangsari, Kampus Baru UNTIRTA, Palima-Ciomas, Pesona Sindangheula, dan Palima Grand City. Alamat jalan, titik peta, serta jarak tempuh belum diverifikasi.";
   if(/kontak|telepon|wa|pemilik|pengelola/.test(s)) return "Nomor kontak pemilik atau pengelola belum tersedia di data demo. HUNIVEST tidak akan mengarang nomor telepon. Hubungi pengelola melalui sumber resmi atau informasi yang kamu miliki.";
   if(/bantuan|fitur|bisa apa|menu/.test(s)) return "Aku bisa membantu dengan: daftar kos, detail tiap properti, perbandingan kos, harga token simulasi, cara mencoba beli token, penjelasan risiko, okupansi, tokenisasi, dashboard, kalkulator, Auto-Zakat, dompet, transaksi, laporan, dan dampak sosial. Coba ketik salah satu topik itu.";
-  return "Aku belum menemukan jawaban yang tepat dari panduan demo. Coba tanyakan dengan kata kunci seperti: daftar kos, Nayya Home, harga token, cara beli token, bandingkan kos, okupansi, risiko, fasilitas, lokasi, kalkulator, atau zakat. Untuk data nyata seperti fasilitas, kontak, harga sewa, dan ketersediaan kamar, perlu konfirmasi kepada pengelola.";
+  return "Pertanyaanmu belum tercakup dalam panduan edukasi demo yang tersedia. Coba ubah menjadi pertanyaan yang lebih spesifik, misalnya: 'jelaskan Mudharabah dengan contoh', 'apa beda Ijarah dan Mudharabah?', 'bagaimana menghitung 10 token?', 'apa risiko kamar kosong?', atau 'apa yang harus dicek sebelum investasi kos?'. Aku tidak akan mengarang data fasilitas, kontak, legalitas, atau kinerja kos yang belum tersedia. Untuk topik syariah dan keputusan investasi nyata, gunakan juga rujukan ahli/lembaga berwenang.";
 }
 function sendAssistant(text){
   const q=(text||"").trim();if(!q)return;
