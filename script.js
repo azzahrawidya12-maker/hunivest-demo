@@ -328,14 +328,37 @@ const savedDemoUser=localStorage.getItem("hunivest_demo_user");
 if(savedDemoUser){try{demoMode=true;currentUser=JSON.parse(savedDemoUser);showInvestor(currentUser);}catch{localStorage.removeItem("hunivest_demo_user");showPublic();}}
 else{showPublic();}
 
-// Wallet/report CSV export
-function downloadCSV(filename,rows){
-  const csv=rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+// Wallet export as a print-ready PDF (browser: Print > Save as PDF)
+function escapePDFText(value){
+  return String(value ?? "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 }
-$("#downloadTransactions").addEventListener("click",()=>downloadCSV("HUNIVEST-riwayat-transaksi-demo.csv",[["Aktivitas","Tanggal","Jenis","Nominal","Status"],...demoTransactions.map(t=>[t.title,t.date,t.type,t.amount,t.status])]));
+function downloadTransactionsPDF(){
+  const rows = demoTransactions.map(t => `<tr><td>${escapePDFText(t.title)}</td><td>${escapePDFText(t.date)}</td><td>${escapePDFText(t.type)}</td><td>${escapePDFText(t.amount)}</td><td>${escapePDFText(t.status)}</td></tr>`).join("");
+  const popup = window.open("", "_blank");
+  if(!popup){ alert("Izinkan pop-up untuk HUNIVEST agar laporan PDF dapat dibuat."); return; }
+  popup.document.open();
+  popup.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>HUNIVEST - Riwayat Transaksi Demo</title>
+  <style>
+  @page{size:A4;margin:18mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#292a28}
+  h1{font: bold 24px Georgia,serif;margin:0 0 6px}p{color:#666;margin:4px 0 18px}
+  .tag{display:inline-block;padding:6px 10px;background:#f1ede5;border-radius:20px;font-size:10px;letter-spacing:.08em}
+  table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:10px 7px;border-bottom:1px solid #e8e2d8;text-align:left;vertical-align:top}
+  th{background:#f7f5f0;font-size:10px;text-transform:uppercase}td{font-size:11px}
+  .foot{margin-top:24px;padding-top:12px;border-top:1px solid #e8e2d8;color:#777;font-size:10px}
+  .actions{margin:18px 0}.actions button{border:0;border-radius:20px;background:#292a28;color:white;padding:10px 18px;cursor:pointer}
+  @media print{.actions{display:none}}
+  </style></head><body>
+  <span class="tag">HUNIVEST • MODE SIMULASI</span><h1>Riwayat Transaksi</h1>
+  <p>Ringkasan aktivitas akun demonstrasi. Tanggal cetak: ${new Date().toLocaleDateString("id-ID")}</p>
+  <div class="actions"><button onclick="window.print()">Cetak / Simpan sebagai PDF</button></div>
+  <table><thead><tr><th>Aktivitas</th><th>Tanggal</th><th>Jenis</th><th>Nominal</th><th>Status</th></tr></thead>
+  <tbody>${rows || '<tr><td colspan="5">Belum ada transaksi.</td></tr>'}</tbody></table>
+  <div class="foot">Dokumen ini merupakan laporan simulasi HUNIVEST, bukan bukti transaksi uang sungguhan atau laporan keuangan resmi.</div>
+  <script>window.onload=()=>setTimeout(()=>window.print(),350);</script></body></html>`);
+  popup.document.close();
+}
+$("#downloadTransactions").textContent="Unduh PDF ↓";
+$("#downloadTransactions").addEventListener("click",downloadTransactionsPDF);
 function getReportPurchases(){
   return demoTransactions.filter(t=>t.receiptId).map(t=>{
     const receipt=JSON.parse(localStorage.getItem("hunivest_receipt_"+t.receiptId)||"null");
