@@ -105,11 +105,11 @@ function renderDashboard(){
   $("#transactionRows").innerHTML=demoTransactions.map(t=>`<tr><td><b>${t.title}</b>${t.receiptId?`<br><button class="receipt-reopen" data-receipt-id="${t.receiptId}">Lihat struk</button>`:""}</td><td>${t.date}</td><td>${t.type}</td><td>${t.amount}</td><td><span class="status-pill">${t.status}</span></td></tr>`).join("");
 }
 function showPage(page){
-  const allowed=["dashboard","marketplace","property","wallet","zakat","assistant","impact","reports","settings"];
+  const allowed=["dashboard","marketplace","property","syariah","wallet","zakat","assistant","impact","reports","settings"];
   if(!allowed.includes(page))page="dashboard";
   $$(".app-page").forEach(el=>el.classList.toggle("active",el.id===`page-${page}`));
   $$(".investor-nav [data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
-  const labels={dashboard:"Dashboard",marketplace:"Marketplace",property:"Detail Properti",wallet:"Dompet & Transaksi",zakat:"Auto-Zakat",assistant:"AI Assistant",impact:"Dampak Sosial",reports:"Laporan",settings:"Pengaturan Akun"};
+  const labels={dashboard:"Dashboard",marketplace:"Marketplace",property:"Detail Properti",syariah:"Pusat Syariah",wallet:"Dompet & Transaksi",zakat:"Auto-Zakat",assistant:"AI Assistant",impact:"Dampak Sosial",reports:"Laporan",settings:"Pengaturan Akun"};
   $("#topbarPage").textContent=labels[page];
   $("#investorSidebar").classList.remove("open");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -511,6 +511,30 @@ function sendAssistant(text){
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("#assistantForm").addEventListener("submit",e=>{e.preventDefault();sendAssistant($("#assistantQuestion").value);});
 $$("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendAssistant(b.dataset.prompt)));
+
+// Sharia Hub demo interactions: transparent, assumption-based calculations only.
+function calculateShariaDemo(){
+  const gross=Math.max(0,Number($("#shariaGross").value)||0);
+  const costs=Math.max(0,Number($("#shariaCosts").value)||0);
+  const ratio=Math.max(0,Math.min(100,Number($("#shariaRatio").value)||0));
+  const net=Math.max(0,gross-costs);
+  $("#shariaNet").textContent=rupiah(net);
+  $("#shariaInvestor").textContent=rupiah(net*ratio/100);
+  $("#shariaManager").textContent=rupiah(net*(100-ratio)/100);
+  $("#shariaCalcNote").textContent=`Simulasi: pendapatan ${rupiah(gross)} dikurangi biaya ${rupiah(costs)} menghasilkan ${rupiah(net)}. Nisbah investor ${ratio}% dan pengelola ${100-ratio}%. Ini bukan penetapan nisbah atau janji hasil.`;
+  return {gross,costs,ratio,net};
+}
+$("#shariaCalculate")?.addEventListener("click",calculateShariaDemo);
+["#shariaGross","#shariaCosts","#shariaRatio"].forEach(id=>$(id)?.addEventListener("input",calculateShariaDemo));
+$$("[data-risk]").forEach(btn=>btn.addEventListener("click",()=>{
+  const base=calculateShariaDemo();
+  const factors={optimis:1.1,moderat:0.85,pesimis:0.6};
+  const labels={optimis:"Optimistis: pendapatan kotor naik 10%",moderat:"Moderat: pendapatan kotor turun 15%",pesimis:"Pesimistis: pendapatan kotor turun 40%"};
+  const gross=base.gross*factors[btn.dataset.risk];
+  const net=Math.max(0,gross-base.costs);
+  $("#scenarioResult").textContent=`${labels[btn.dataset.risk]}. Pendapatan bersih simulasi: ${rupiah(net)}. Bagian investor pada nisbah ${base.ratio}%: ${rupiah(net*base.ratio/100)}.`;
+}));
+calculateShariaDemo();
 
 // Initial view: the auth session handler decides which shell is visible.
 

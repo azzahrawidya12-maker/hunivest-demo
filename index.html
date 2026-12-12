@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=warm-white-luxury-2">
+  <link rel="stylesheet" href="style.css?v=sharia-hub-1">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
@@ -19,7 +19,7 @@
       <a class="brand" href="#home"><svg class="brand-logo" viewBox="0 0 180 150" role="img" aria-label="Logo HUNIVEST" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#292A28" stroke-width="11" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 65 90 8l78 57v75h-57V94H69v46H12Z"/><path d="M90 8 127 36V8h26v57"/><path d="M42 72v48h27V94h42v26h27V72"/></g></svg><span><b>HUNIVEST</b><small>Satu Token, Satu Kepemilikan</small></span></a>
       <button class="menu-toggle" aria-label="Buka menu">☰</button>
       <nav class="main-nav">
-        <a href="#home">Beranda</a><a href="#features">Fitur</a><a href="#properties">Properti</a><a href="#calculator">Kalkulator</a><a href="#how">Cara Kerja</a>
+        <a href="#home">Beranda</a><a href="#features">Fitur</a><a href="#properties">Properti</a><a href="#calculator">Kalkulator</a><a href="#syariah">Prinsip Syariah</a><a href="#how">Cara Kerja</a>
       </nav>
       <div class="header-actions"><button class="text-button" data-auth-view="login">Masuk</button><button class="btn btn-gold btn-small" data-auth-view="register">Daftar</button></div>
     </header>
@@ -59,6 +59,17 @@
           <div><span class="kicker kicker-light">KALKULATOR SIMULASI</span><h2>Rencanakan dengan<br><em>lebih terukur.</em></h2><p>Ubah nominal dan asumsi untuk melihat ilustrasi perhitungan. Hasil bukan jaminan keuntungan.</p><div class="calc-disclaimer">ⓘ Simulasi edukatif. Belum memperhitungkan biaya, pajak, risiko, atau perubahan kondisi proyek.</div></div>
           <div class="calc-card"><label for="publicAmount">Nominal simulasi (Rp)</label><input id="publicAmount" type="number" min="100000" step="100000" value="5000000"><label for="publicYield">Asumsi imbal hasil tahunan (%)</label><input id="publicYield" type="number" min="0" max="100" step=".5" value="6"><label for="publicPeriod">Periode (tahun)</label><input id="publicPeriod" type="number" min="1" max="30" value="3"><div class="calc-result"><span>Estimasi nilai akhir (simulasi)</span><b id="publicResult">Rp 5.955.080</b><small id="publicProfit">Ilustrasi pertumbuhan: Rp 955.080</small></div><button class="btn btn-gold" id="publicCalculate">Hitung Simulasi</button></div>
         </div>
+      </section>
+
+      <section class="section sharia-public" id="syariah">
+        <div class="section-heading"><span class="kicker">KOMITMEN HUNIVEST</span><h2>Syariah yang bisa dipahami dan diperiksa.</h2>
+          <p>HUNIVEST menempatkan kejelasan akad, transparansi informasi aset, pembagian hasil, dan pemahaman risiko sebagai bagian dari pengalaman pengguna.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-no">01 / AKAD</span><div class="feature-icon">☾</div><h3>Akad dijelaskan</h3><p>Pengguna dapat mempelajari para pihak, peran, hak, kewajiban, dan alur akad yang direncanakan.</p></article>
+          <article class="feature-card"><span class="feature-no">02 / KETERBUKAAN</span><div class="feature-icon">▤</div><h3>Informasi aset terbuka</h3><p>Status dokumen dan informasi yang belum diverifikasi ditampilkan secara jujur.</p></article>
+          <article class="feature-card"><span class="feature-no">03 / BAGI HASIL</span><div class="feature-icon">⌁</div><h3>Perhitungan transparan</h3><p>Simulasi memperlihatkan pendapatan, biaya, hasil bersih, dan nisbah yang digunakan.</p></article>
+        </div>
+        <p class="demo-note">Model akad dan seluruh angka pada website ini masih berupa rancangan edukatif. Belum merupakan pernyataan kepatuhan syariah atau penawaran investasi.</p>
       </section>
 
       <section class="section" id="how">
@@ -102,7 +113,7 @@
       <div class="nav-label">MENU INVESTOR</div>
       <nav class="investor-nav">
         <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
-        <button class="nav-item" data-page="marketplace"><span>⌕</span> Marketplace</button>
+        <button class="nav-item" data-page="marketplace"><span>⌕</span> Marketplace</button>\n        <button class="nav-item" data-page="syariah"><span>☾</span> Pusat Syariah</button>
         <button class="nav-item" data-page="wallet"><span>▣</span> Dompet & Transaksi</button>
         <button class="nav-item" data-page="zakat"><span>☾</span> Auto-Zakat</button>
         <button class="nav-item" data-page="assistant"><span>✧</span> AI Assistant</button>
@@ -185,6 +196,44 @@
             <div class="impact-article-item"><span class="soft-tag">Studi kawasan kampus</span><h4>Pertumbuhan hunian sewa dan perubahan lingkungan sekitar</h4><p>Studi tentang kawasan pendidikan menunjukkan bahwa bertambahnya hunian sewa dapat mendorong usaha pendukung, tetapi juga perlu diimbangi pengelolaan ruang dan hubungan sosial yang baik.</p><a href="https://journal.unismuh.ac.id/index.php/linears/article/view/16813" target="_blank" rel="noopener">Baca artikel di J-Linears ↗</a></div>
           </article>
           <article class="panel impact-method"><h3>Bagaimana HUNIVEST seharusnya membuktikan dampaknya?</h3><p>Angka dampak untuk proyek Sindangsari belum tersedia sebagai data lapangan terverifikasi. Karena itu, halaman ini tidak menampilkan skor atau persentase rekaan. Pada implementasi nyata, pengelola perlu mengisi data berkala berikut:</p><div class="impact-checklist"><label><input type="checkbox" disabled> Data tenaga kerja lokal dan pemasok UMKM</label><label><input type="checkbox" disabled> Catatan konsumsi air, listrik, dan pengelolaan sampah</label><label><input type="checkbox" disabled> Catatan keluhan penghuni/warga dan penyelesaiannya</label><label><input type="checkbox" disabled> Bukti inspeksi keamanan dan pemeliharaan fasilitas</label></div><small class="demo-note">Checklist ini merupakan contoh indikator yang perlu dikumpulkan, bukan bukti bahwa kegiatan tersebut sudah dilakukan oleh properti yang tercantum.</small></article>
+        </section>
+
+        <section class="app-page" id="page-syariah">
+          <div class="page-heading"><div><span class="kicker">TRANSPARANSI & EDUKASI</span><h1>Pusat Syariah HUNIVEST</h1><p>Pelajari rancangan akad, periksa informasi aset, dan hitung simulasi pembagian hasil secara terbuka.</p></div></div>
+          <div class="notice-banner"><b>STATUS: RANCANGAN SIMULASI</b><span>HUNIVEST belum menyatakan telah memperoleh fatwa, opini DPS, sertifikasi, atau verifikasi legalitas aset. Label status di halaman ini menjelaskan kelengkapan data demo, bukan pengesahan.</span></div>
+          <div class="sharia-feature-grid">
+            <article class="panel sharia-card"><span class="soft-tag">AKAD 01</span><h3>Mudharabah</h3><p>Konsep kerja sama antara pemilik modal (shahibul maal) dan pengelola (mudharib), dengan nisbah bagi hasil yang disepakati. Kerugian usaha dan tanggung jawab para pihak harus diatur sesuai ketentuan akad.</p><details><summary>Hal yang harus dijelaskan dalam akad</summary><ul><li>Identitas dan peran para pihak.</li><li>Modal, tujuan penggunaan, dan batasan pengelolaan.</li><li>Nisbah, periode, biaya, dan metode laporan.</li><li>Penanganan kerugian, kelalaian, dan sengketa.</li></ul></details></article>
+            <article class="panel sharia-card"><span class="soft-tag">AKAD 02</span><h3>Ijarah</h3><p>Konsep pemindahan hak guna/manfaat atas aset atau jasa melalui pembayaran sewa/ujrah. Objek manfaat, masa sewa, nilai ujrah, dan tanggung jawab pemeliharaan harus jelas.</p><details><summary>Hal yang harus dijelaskan dalam akad</summary><ul><li>Objek dan manfaat yang disewakan.</li><li>Jangka waktu dan nilai ujrah.</li><li>Hak dan kewajiban pemilik serta penyewa.</li><li>Biaya pemeliharaan dan kondisi berakhirnya akad.</li></ul></details></article>
+          </div>
+          <article class="panel sharia-card"><div class="panel-heading"><div><h3>Alur hubungan dalam rancangan demo</h3><p>Diagram ini menjelaskan konsep awal, bukan pengganti dokumen akad.</p></div></div>
+            <div class="sharia-flow"><div><b>Investor</b><small>Calon pemilik dana</small></div><span>↔ Mudharabah (rancangan)</span><div><b>HUNIVEST / Pengelola</b><small>Peran dan kewenangan perlu ditetapkan</small></div><span>↔ Ijarah (rancangan terpisah)</span><div><b>Mitra properti</b><small>Penyedia aset/manfaat</small></div></div>
+            <p class="demo-note">Struktur dua akad tersebut belum dinyatakan final. Perlu ditinjau ahli syariah dan hukum agar objek, urutan transaksi, hubungan para pihak, dan aliran dana tidak saling bertentangan.</p>
+          </article>
+          <div class="two-col">
+            <article class="panel sharia-card"><h3>Transparansi dokumen properti</h3><p>Gunakan daftar periksa berikut untuk menilai kelengkapan data sebelum proyek ditampilkan sebagai terverifikasi.</p>
+              <div class="verification-list"><div><b>Identitas pemilik / mitra</b><span class="status-pill status-pending">Belum diverifikasi</span></div><div><b>Bukti hak atau kewenangan atas aset</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Perjanjian pengelolaan / sewa</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Opini / tinjauan syariah</b><span class="status-pill status-pending">Belum dilakukan</span></div><div><b>Laporan kondisi dan okupansi</b><span class="status-pill status-pending">Data aktual belum tersedia</span></div></div>
+            </article>
+            <article class="panel sharia-card"><h3>Property Health Monitor</h3><p>Contoh indikator yang nantinya perlu diperbarui oleh pengelola berdasarkan bukti dan periode pelaporan.</p>
+              <div class="health-metrics"><div><small>Status kamar</small><b>Belum ada data aktual</b></div><div><small>Okupansi</small><b>Belum dilaporkan</b></div><div><small>Pendapatan sewa</small><b>Belum dilaporkan</b></div><div><small>Pemeliharaan</small><b>Belum dilaporkan</b></div></div>
+            </article>
+          </div>
+          <article class="panel sharia-card"><div class="panel-heading"><div><h3>Simulasi pembagian hasil</h3><p>Masukkan asumsi sendiri. Hasil hanya ilustrasi, bukan proyeksi atau janji imbal hasil.</p></div></div>
+            <div class="sharia-calculator">
+              <label>Pendapatan sewa kotor per bulan (Rp)<input id="shariaGross" type="number" min="0" value="12000000"></label>
+              <label>Biaya operasional dan pemeliharaan (Rp)<input id="shariaCosts" type="number" min="0" value="3000000"></label>
+              <label>Nisbah investor (%)<input id="shariaRatio" type="number" min="0" max="100" value="60"></label>
+              <button class="btn btn-green" id="shariaCalculate" type="button">Hitung simulasi</button>
+            </div>
+            <div class="sharia-results"><div><small>Pendapatan bersih simulasi</small><b id="shariaNet">Rp9.000.000</b></div><div><small>Bagian investor (60%)</small><b id="shariaInvestor">Rp5.400.000</b></div><div><small>Bagian pengelola (40%)</small><b id="shariaManager">Rp3.600.000</b></div></div>
+            <p class="demo-note" id="shariaCalcNote">Asumsi contoh. Perhitungan sederhana ini belum memperhitungkan seluruh ketentuan akad, pajak, cadangan, kerugian, dan biaya lain.</p>
+          </article>
+          <article class="panel sharia-card"><h3>Simulasi risiko properti</h3><p>Pilih kondisi untuk melihat pengaruh perubahan pendapatan sewa. Angka dasar mengikuti input kalkulator di atas.</p>
+            <div class="scenario-buttons"><button class="btn btn-outline" data-risk="optimis" type="button">Optimistis</button><button class="btn btn-outline" data-risk="moderat" type="button">Moderat</button><button class="btn btn-outline" data-risk="pesimis" type="button">Pesimistis</button></div>
+            <div class="scenario-result" id="scenarioResult" aria-live="polite">Pilih skenario untuk melihat ilustrasi perubahan pendapatan.</div>
+          </article>
+          <article class="panel sharia-card"><h3>Prinsip dan proses peninjauan</h3><p>Prinsip syariah perlu ditelaah secara substantif, bukan hanya melalui penamaan akad. HUNIVEST perlu memperoleh kajian pihak berwenang sebelum menggunakan klaim kepatuhan.</p><ul><li>Kejujuran informasi dan keterbukaan risiko.</li><li>Kejelasan objek, manfaat, harga, biaya, dan pihak terkait.</li><li>Tidak menjanjikan keuntungan tetap untuk skema bagi hasil.</li><li>Pemeriksaan hukum aset dan hak yang direpresentasikan token.</li><li>Peninjauan akad dan model bisnis oleh ahli syariah serta penasihat hukum.</li></ul>
+            <p class="demo-note">Rujukan awal: <a href="https://www.ojk.go.id/id/kanal/syariah/tentang-syariah/Pages/akad-PBS.Aspx" target="_blank" rel="noopener">Penjelasan akad OJK</a> dan <a href="https://www.ojk.go.id/id/regulasi/Documents/Pages/POJK-40-Tahun-2024-Layanan-Pendanaan-Bersama-Berbasis-Teknologi-Informasi/POJK%2040%20Tahun%202024%20Layanan%20Pendanaan%20Bersama%20Berbasis%20Teknologi%20Informasi.pdf" target="_blank" rel="noopener">POJK 40 Tahun 2024</a>. Ketentuan tersebut berlaku untuk kegiatan yang diaturnya; klasifikasi usaha HUNIVEST harus ditentukan tersendiri.</p>
+          </article>
         </section>
 
         <section class="app-page" id="page-reports">

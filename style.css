@@ -590,3 +590,44 @@ body.dark-mode .theme-current{color:#C3BFB5!important}
 body.dark-mode .theme-choice{background:#202220!important;color:#EAE7E0!important;border-color:#55584F!important}
 body.dark-mode .theme-choice.active{background:#D6C7A5!important;color:#242622!important;border-color:#D6C7A5!important}
 @media(max-width:520px){.theme-choice-group{grid-template-columns:1fr}}
+
+/* HUNIVEST Sharia Hub additions — additive styles, preserving existing layout */
+.sharia-public{background:#fff}
+.sharia-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+.sharia-card{padding:25px;margin:18px 0}
+.sharia-card h3{font:700 22px "Playfair Display",serif;margin:12px 0}
+.sharia-card p,.sharia-card li{font-size:13px;line-height:1.75;color:var(--muted)}
+.sharia-card details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.sharia-card summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink)}
+.sharia-flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.sharia-flow>div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:150px;text-align:center;display:grid;gap:6px}
+.sharia-flow>div b{font-size:13px}.sharia-flow>div small{font-size:10px;color:var(--muted)}
+.sharia-flow>span{font-size:11px;font-weight:700;color:#8D806D}
+.verification-list{display:grid;gap:0;margin-top:16px}
+.verification-list>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.verification-list b{font-size:12px}.status-pending{white-space:nowrap;font-size:10px}
+.health-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.health-metrics>div,.sharia-results>div{background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:14px;display:grid;gap:8px}
+.health-metrics small,.sharia-results small{font-size:10px;color:var(--muted)}
+.health-metrics b{font-size:12px}
+.sharia-calculator{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.sharia-calculator label{font-size:11px;font-weight:700;display:grid;gap:7px}
+.sharia-calculator input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.sharia-calculator button{grid-column:1/-1;justify-self:start}
+.sharia-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.sharia-results b{font-size:18px;color:var(--ink)}
+.scenario-buttons{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.scenario-buttons .btn{color:var(--ink);border-color:var(--line)}
+.scenario-result{background:var(--cream);border:1px solid var(--line);padding:16px;border-radius:9px;font-size:13px;line-height:1.7}
+body.dark-mode .sharia-public{background:#202220!important}
+body.dark-mode .sharia-flow>div,body.dark-mode .health-metrics>div,
+body.dark-mode .sharia-results>div,body.dark-mode .scenario-result{background:#292C28!important;border-color:#4A4D46!important}
+body.dark-mode .sharia-calculator input{background:#292C28!important;color:#F1EEE8!important;border-color:#4A4D46!important}
+body.dark-mode .sharia-results b,body.dark-mode .verification-list b{color:#F1EEE8!important}
+@media(max-width:760px){
+ .sharia-feature-grid,.sharia-calculator,.sharia-results{grid-template-columns:1fr}
+ .sharia-calculator button{grid-column:auto}
+ .verification-list>div{align-items:flex-start;flex-direction:column}
+ .sharia-flow{flex-direction:column}
+ .sharia-flow>span{transform:rotate(90deg)}
+}
