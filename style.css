@@ -655,3 +655,42 @@ body.dark-mode .sharia-results b,body.dark-mode .verification-list b{color:#F1EE
 
 .investor-property-filter{display:grid;gap:6px;margin:14px 0;font-size:12px;font-weight:650}
 .investor-property-filter select{max-width:100%;border:1px solid var(--border,#e8e2d8);border-radius:9px;padding:9px 11px;background:var(--surface,#fff);color:var(--text,#292a28)}
+
+/* Compact, polished PDF links for the demo document lists */
+.pdf-open-link,
+.doc-view-link.pdf-open-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 6px 11px;
+  border: 1px solid #d8cfbf;
+  border-radius: 999px;
+  background: #f7f5f0;
+  color: #74654d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.pdf-open-link:hover,
+.doc-view-link.pdf-open-link:hover {
+  background: #eee9df;
+  border-color: #b6a995;
+  color: #514735;
+  transform: translateY(-1px);
+}
+.pdf-open-link:focus-visible {
+  outline: 2px solid #b6a995;
+  outline-offset: 2px;
+}
+.verification-row .doc-view-link.pdf-open-link {
+  margin-left: auto;
+  flex: 0 0 auto;
+}

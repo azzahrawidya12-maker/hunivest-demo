@@ -202,7 +202,7 @@ async function loadAdminData(){
 }
 function renderAdminTables(docs,health){
  const d=$("#adminDocumentsRows"),r=$("#adminHealthRows");
- if(d)d.innerHTML=docs.length?docs.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${adminEscape(x.doc_type)}<small>${adminEscape(x.title)}</small></td><td>${adminEscape(x.status)}</td><td>${fmtAdminDate(x.created_at)}</td><td>${x.file_url?`<button class="btn btn-outline btn-small" type="button" data-admin-url="${adminEscape(x.file_url)}">Lihat PDF</button>`:x.file_id?`<button class="btn btn-outline btn-small" type="button" data-admin-file="${adminEscape(x.file_id)}">Buka file</button>`:"Belum ada file"}</td></tr>`).join(""):'<tr><td colspan="5">Belum ada dokumen.</td></tr>';
+ if(d)d.innerHTML=docs.length?docs.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${adminEscape(x.doc_type)}<small>${adminEscape(x.title)}</small></td><td>${adminEscape(x.status)}</td><td>${fmtAdminDate(x.created_at)}</td><td>${x.file_url?`<a class="btn btn-outline btn-small pdf-open-link" href="./${adminEscape(x.file_url)}" target="_blank" rel="noopener">Lihat PDF</a>`:x.file_id?`<button class="btn btn-outline btn-small" type="button" data-admin-file="${adminEscape(x.file_id)}">Buka file</button>`:"Belum ada file"}</td></tr>`).join(""):'<tr><td colspan="5">Belum ada dokumen.</td></tr>';
  if(r)r.innerHTML=health.length?health.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${Number(x.occupied_rooms)}/${Number(x.total_rooms)} (${x.total_rooms?Math.round(x.occupied_rooms/x.total_rooms*100):0}%)</td><td>${rupiah(Number(x.rent_income))}</td><td>${rupiah(Number(x.operating_cost))}</td><td>${adminEscape(x.maintenance_status)}</td><td>${fmtAdminDate(x.created_at)}</td></tr>`).join(""):'<tr><td colspan="6">Belum ada laporan.</td></tr>';
 }
 async function loadInvestorPropertyData(){
@@ -217,7 +217,7 @@ async function loadInvestorPropertyData(){
  list.innerHTML=DOC_TYPES.map(type=>{
   const d=latestByType[type],status=d?.status||"Belum tersedia",ok=status==="Terverifikasi";
   const cls=ok?"status-success":status==="Ditolak"?"status-rejected":"status-pending";
-  return `<div class="verification-row"><b>${ok?"✓ ":""}${adminEscape(type)}</b><span class="status-pill ${cls}">${adminEscape(status)}</span>${d?.file_url?`<button class="doc-view-link" type="button" data-admin-url="${adminEscape(d.file_url)}">Lihat PDF ↗</button>`:d?.file_id?`<button class="doc-view-link" type="button" data-admin-file="${adminEscape(d.file_id)}">Lihat dokumen ↗</button>`:""}</div>`;
+  return `<div class="verification-row"><b>${ok?"✓ ":""}${adminEscape(type)}</b><span class="status-pill ${cls}">${adminEscape(status)}</span>${d?.file_url?`<a class="doc-view-link pdf-open-link" href="./${adminEscape(d.file_url)}" target="_blank" rel="noopener">Lihat PDF <span aria-hidden="true">↗</span></a>`:d?.file_id?`<button class="doc-view-link" type="button" data-admin-file="${adminEscape(d.file_id)}">Lihat dokumen ↗</button>`:""}</div>`;
  }).join("");
  const latest=health[0];
  if(latest){
@@ -246,9 +246,7 @@ $("#adminHealthForm")?.addEventListener("submit",e=>{
 });
 $("#adminRefresh")?.addEventListener("click",loadAdminData);
 document.addEventListener("click",async e=>{
- const pdfBtn=e.target.closest("[data-admin-url]");
- if(pdfBtn){window.open(encodeURI(pdfBtn.dataset.adminUrl),"_blank","noopener");return;}
- const btn=e.target.closest("[data-admin-file]");if(!btn)return;
+const btn=e.target.closest("[data-admin-file]");if(!btn)return;
  try{const file=await openLocalFile(btn.dataset.adminFile);if(!file){toast("File tidak ditemukan di penyimpanan browser ini.");return;}const url=URL.createObjectURL(file);const tab=window.open(url,"_blank");if(!tab){const a=document.createElement("a");a.href=url;a.download=file.name;a.click();}setTimeout(()=>URL.revokeObjectURL(url),60000);}catch{toast("Tidak dapat membuka file pada browser ini.");}
 });
 async function logout(){
