@@ -162,6 +162,25 @@ const DOC_TYPES = ["Identitas pemilik / mitra","Bukti hak atau kewenangan atas a
 const LOCAL_DOCS_KEY="hunivest_local_property_documents";
 const LOCAL_HEALTH_KEY="hunivest_local_property_health";
 const LOCAL_DB_NAME="hunivest_demo_files";
+// Data awal admin untuk demonstrasi. Seluruh angka bersifat ilustratif, bukan data operasional terverifikasi.
+(function seedHunivestAdminDemo(){
+ const demoDate=new Date().toISOString();
+ if(!readLocal(LOCAL_HEALTH_KEY).length){
+  const rows=[
+   [1,20,16,24000000,4200000,"Baik"],[2,30,24,36000000,7200000,"Baik"],
+   [3,16,13,15600000,3100000,"Baik"],[4,24,21,31500000,5600000,"Perlu perawatan"],
+   [5,12,9,10800000,2400000,"Baik"],[6,18,14,19600000,4800000,"Baik"],
+   [7,10,8,12000000,2600000,"Baik"],[8,22,17,25500000,5900000,"Perlu perawatan"]
+  ];
+  writeLocal(LOCAL_HEALTH_KEY,rows.map(([property_id,total_rooms,occupied_rooms,rent_income,operating_cost,maintenance_status])=>({property_id,total_rooms,occupied_rooms,rent_income,operating_cost,maintenance_status,notes:"DATA SIMULASI HUNIVEST. Angka kamar, pendapatan, biaya, dan kondisi belum diverifikasi dengan pemilik/pengelola. Ganti setelah menerima laporan dan bukti asli.",created_at:demoDate})));
+ }
+ if(!readLocal(LOCAL_DOCS_KEY).length){
+  const types=["Identitas pemilik / mitra","Bukti hak atau kewenangan atas aset","Perjanjian pengelolaan / sewa","Opini / tinjauan syariah","Laporan kondisi dan okupansi"];
+  const docs=[];
+  projects.forEach(p=>types.forEach(type=>docs.push({id:`placeholder-${p.id}-${types.indexOf(type)+1}`,property_id:p.id,doc_type:type,title:"Belum diunggah — menunggu dokumen asli",status:"Belum tersedia",notes:"Belum ada berkas pendukung yang diterima. Admin wajib meminta dan memeriksa dokumen asli sebelum mengubah status menjadi Terverifikasi.",created_at:demoDate})));
+  writeLocal(LOCAL_DOCS_KEY,docs);
+ }
+})();
 function isHunivestAdmin(){return !!currentUser && HUNIVEST_ADMIN_EMAILS.includes(String(currentUser.email||"").toLowerCase());}
 function adminEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function readLocal(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
@@ -191,7 +210,7 @@ async function loadAdminData(){
 }
 function renderAdminTables(docs,health){
  const d=$("#adminDocumentsRows"),r=$("#adminHealthRows");
- if(d)d.innerHTML=docs.length?docs.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${adminEscape(x.doc_type)}<small>${adminEscape(x.title)}</small></td><td>${adminEscape(x.status)}</td><td>${fmtAdminDate(x.created_at)}</td><td><button class="btn btn-outline btn-small" type="button" data-admin-file="${adminEscape(x.file_id)}">Buka file</button></td></tr>`).join(""):'<tr><td colspan="5">Belum ada dokumen.</td></tr>';
+ if(d)d.innerHTML=docs.length?docs.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${adminEscape(x.doc_type)}<small>${adminEscape(x.title)}</small></td><td>${adminEscape(x.status)}</td><td>${fmtAdminDate(x.created_at)}</td><td>${x.file_id?`<button class="btn btn-outline btn-small" type="button" data-admin-file="${adminEscape(x.file_id)}">Buka file</button>`:"Belum ada file"}</td></tr>`).join(""):'<tr><td colspan="5">Belum ada dokumen.</td></tr>';
  if(r)r.innerHTML=health.length?health.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${Number(x.occupied_rooms)}/${Number(x.total_rooms)} (${x.total_rooms?Math.round(x.occupied_rooms/x.total_rooms*100):0}%)</td><td>${rupiah(Number(x.rent_income))}</td><td>${rupiah(Number(x.operating_cost))}</td><td>${adminEscape(x.maintenance_status)}</td><td>${fmtAdminDate(x.created_at)}</td></tr>`).join(""):'<tr><td colspan="6">Belum ada laporan.</td></tr>';
 }
 async function loadInvestorPropertyData(){
