@@ -91,6 +91,7 @@
         <label for="loginPassword">Kata sandi</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi">
         <button class="btn btn-green full" type="submit">Masuk</button>
         <button class="btn btn-outline full" type="button" id="demoLoginButton">Masuk sebagai akun demo</button>
+        <button class="btn btn-outline full" type="button" id="adminDemoLoginButton">Masuk sebagai Admin Demo</button>
         <p class="auth-switch">Belum memiliki akun? <button type="button" class="inline-link" data-auth-view="register">Daftar sekarang</button></p>
       </form>
       <form id="registerForm" class="auth-form hidden">
@@ -105,7 +106,7 @@
     </div>
   </section>
 
-  <!-- INVESTOR APP: hanya tampil sesudah sesi Supabase valid -->
+  <!-- INVESTOR APP: area pengguna mode demo lokal -->
   <div id="investorApp" class="investor-app hidden">
     <aside class="sidebar" id="investorSidebar">
       <a class="brand sidebar-brand" href="#" data-page="dashboard"><svg class="brand-logo" viewBox="0 0 180 150" role="img" aria-label="Logo HUNIVEST" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#292A28" stroke-width="11" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 65 90 8l78 57v75h-57V94H69v46H12Z"/><path d="M90 8 127 36V8h26v57"/><path d="M42 72v48h27V94h42v26h27V72"/></g></svg><span><b>HUNIVEST</b><small>Investor Space</small></span></a>
@@ -120,6 +121,7 @@
         <button class="nav-item" data-page="assistant"><span>✧</span> AI Assistant</button>
         <button class="nav-item" data-page="impact"><span>♧</span> Dampak Sosial</button>
         <button class="nav-item" data-page="reports"><span>▤</span> Laporan</button>
+        <button class="nav-item admin-nav-item hidden" data-page="admin" id="adminNavItem"><span>⚙</span> Admin Properti</button>
       </nav>
       <div class="sidebar-bottom"><button class="nav-item" data-page="settings"><span>⚙</span> Pengaturan</button><button class="nav-item logout-item" id="logoutButton"><span>↪</span> Keluar</button><small>HUNIVEST © 2026</small></div>
     </aside>
@@ -212,10 +214,10 @@
           </article>
           <div class="two-col">
             <article class="panel sharia-card"><h3>Transparansi dokumen properti</h3><p>Gunakan daftar periksa berikut untuk menilai kelengkapan data sebelum proyek ditampilkan sebagai terverifikasi.</p>
-              <div class="verification-list"><div><b>Identitas pemilik / mitra</b><span class="status-pill status-pending">Belum diverifikasi</span></div><div><b>Bukti hak atau kewenangan atas aset</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Perjanjian pengelolaan / sewa</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Opini / tinjauan syariah</b><span class="status-pill status-pending">Belum dilakukan</span></div><div><b>Laporan kondisi dan okupansi</b><span class="status-pill status-pending">Data aktual belum tersedia</span></div></div>
+              <label class="investor-property-filter">Pilih properti<select id="investorPropertyFilter"><option value="1">Teh Via Kost</option></select></label><div class="verification-list" id="investorVerificationList"><div><b>Identitas pemilik / mitra</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Bukti hak atau kewenangan atas aset</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Perjanjian pengelolaan / sewa</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Opini / tinjauan syariah</b><span class="status-pill status-pending">Belum tersedia</span></div><div><b>Laporan kondisi dan okupansi</b><span class="status-pill status-pending">Data aktual belum tersedia</span></div></div>
             </article>
             <article class="panel sharia-card"><h3>Property Health Monitor</h3><p>Contoh indikator yang nantinya perlu diperbarui oleh pengelola berdasarkan bukti dan periode pelaporan.</p>
-              <div class="health-metrics"><div><small>Status kamar</small><b>Belum ada data aktual</b></div><div><small>Okupansi</small><b>Belum dilaporkan</b></div><div><small>Pendapatan sewa</small><b>Belum dilaporkan</b></div><div><small>Pemeliharaan</small><b>Belum dilaporkan</b></div></div>
+              <div class="health-metrics" id="investorHealthMetrics"><div><small>Status kamar</small><b>Belum ada data aktual</b></div><div><small>Okupansi</small><b>Belum dilaporkan</b></div><div><small>Pendapatan sewa</small><b>Belum dilaporkan</b></div><div><small>Pemeliharaan</small><b>Belum dilaporkan</b></div></div><div id="investorHealthHistory" class="investor-health-history"></div>
             </article>
           </div>
           <article class="panel sharia-card"><div class="panel-heading"><div><h3>Simulasi pembagian hasil</h3><p>Masukkan asumsi sendiri. Hasil hanya ilustrasi, bukan proyeksi atau janji imbal hasil.</p></div></div>
@@ -247,7 +249,7 @@
 
         <section class="app-page" id="page-settings">
           <div class="page-heading"><div><span class="kicker">PREFERENSI PENGGUNA</span><h1>Pengaturan Akun</h1><p>Informasi akun dan preferensi tampilan.</p></div></div>
-          <div class="two-col"><article class="panel form-panel"><h3>Profil pengguna</h3><div class="profile-editor"><div class="profile-preview profile-avatar" id="settingsAvatarPreview">I</div><div class="profile-editor-copy"><b>Foto profil</b><small>Unggah foto sendiri atau pilih avatar. JPG, PNG, WebP, dan GIF didukung.</small><label class="btn btn-green btn-small" for="profilePhotoInput">Unggah foto</label><input class="visually-hidden" id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div></div><div class="avatar-choices"><span class="avatar-choice-label">Atau pilih avatar</span><button type="button" class="avatar-choice" data-avatar="🌿" aria-label="Avatar daun">🌿</button><button type="button" class="avatar-choice" data-avatar="🏡" aria-label="Avatar rumah">🏡</button><button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Avatar bulan">🌙</button><button type="button" class="avatar-choice" data-avatar="✨" aria-label="Avatar bintang">✨</button><button type="button" class="avatar-choice" data-avatar="📚" aria-label="Avatar buku">📚</button><button type="button" class="avatar-choice" data-avatar="🌸" aria-label="Avatar bunga">🌸</button><button type="button" class="avatar-remove" id="removeProfilePhoto">Hapus foto</button></div><label>Nama lengkap</label><input id="settingsName" readonly><label>Email akun</label><input id="settingsEmail" readonly><label>Status akun</label><input value="Terhubung melalui Supabase Auth" readonly><small class="demo-note">Foto profil disimpan di browser/perangkat ini untuk akun demo.</small></article><article class="panel form-panel"><h3>Preferensi</h3><div class="setting-row"><div><b>Mode simulasi</b><small>Data contoh dan transaksi nonaktif</small></div><span class="soft-tag">Aktif</span></div>
+          <div class="two-col"><article class="panel form-panel"><h3>Profil pengguna</h3><div class="profile-editor"><div class="profile-preview profile-avatar" id="settingsAvatarPreview">I</div><div class="profile-editor-copy"><b>Foto profil</b><small>Unggah foto sendiri atau pilih avatar. JPG, PNG, WebP, dan GIF didukung.</small><label class="btn btn-green btn-small" for="profilePhotoInput">Unggah foto</label><input class="visually-hidden" id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div></div><div class="avatar-choices"><span class="avatar-choice-label">Atau pilih avatar</span><button type="button" class="avatar-choice" data-avatar="🌿" aria-label="Avatar daun">🌿</button><button type="button" class="avatar-choice" data-avatar="🏡" aria-label="Avatar rumah">🏡</button><button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Avatar bulan">🌙</button><button type="button" class="avatar-choice" data-avatar="✨" aria-label="Avatar bintang">✨</button><button type="button" class="avatar-choice" data-avatar="📚" aria-label="Avatar buku">📚</button><button type="button" class="avatar-choice" data-avatar="🌸" aria-label="Avatar bunga">🌸</button><button type="button" class="avatar-remove" id="removeProfilePhoto">Hapus foto</button></div><label>Nama lengkap</label><input id="settingsName" readonly><label>Email akun</label><input id="settingsEmail" readonly><label>Status akun</label><input value="Mode Demo Lokal — tanpa backend" readonly><small class="demo-note">Foto profil disimpan di browser/perangkat ini untuk akun demo.</small></article><article class="panel form-panel"><h3>Preferensi</h3><div class="setting-row"><div><b>Mode simulasi</b><small>Data contoh dan transaksi nonaktif</small></div><span class="soft-tag">Aktif</span></div>
             <div class="theme-preference-card">
               <div class="theme-preference-heading"><b>Tampilan website</b><small id="themeDescription">Pilih tampilan yang paling nyaman untukmu.</small></div>
               <div class="theme-choice-group" role="group" aria-label="Pilih mode tampilan">
@@ -256,6 +258,57 @@
               </div>
               <small class="theme-current" id="themeModeLabel">Tampilan aktif: Terang</small>
             </div><div class="setting-row"><div><b>Notifikasi email</b><small>Pengaturan email dikelola melalui layanan autentikasi.</small></div><span class="soft-tag">Default</span></div><button class="btn btn-outline full" id="settingsLogout">Keluar dari akun</button></article></div>
+        </section>
+
+        <section class="app-page" id="page-admin">
+          <div class="page-heading"><div><span class="kicker">PENGELOLAAN DATA</span><h1>Admin Properti</h1><p>Unggah dokumen, perbarui data operasional, dan publikasikan informasi yang dapat dilihat investor.</p></div></div>
+          <div class="notice-banner"><b>AKSES ADMIN</b><span>Hanya akun yang tercantum sebagai admin pada konfigurasi HUNIVEST yang dapat mengelola data. Status “terverifikasi” hanya boleh dipilih setelah pemeriksaan bukti dilakukan.</span></div>
+          <div class="two-col admin-grid">
+            <article class="panel sharia-card">
+              <h3>Unggah dokumen properti</h3>
+              <form id="adminDocumentForm" class="admin-form">
+                <label>Properti<select id="adminDocProperty" required></select></label>
+                <label>Jenis dokumen<select id="adminDocType" required>
+                  <option value="Identitas pemilik / mitra">Identitas pemilik / mitra</option>
+                  <option value="Bukti hak atau kewenangan atas aset">Bukti hak atau kewenangan atas aset</option>
+                  <option value="Perjanjian pengelolaan / sewa">Perjanjian pengelolaan / sewa</option>
+                  <option value="Opini / tinjauan syariah">Opini / tinjauan syariah</option>
+                  <option value="Laporan kondisi dan okupansi">Laporan kondisi dan okupansi</option>
+                </select></label>
+                <label>Nama / keterangan dokumen<input id="adminDocTitle" maxlength="120" placeholder="Contoh: Perjanjian pengelolaan 2026" required></label>
+                <label>File dokumen (PDF/JPG/PNG)<input id="adminDocFile" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+                <label>Status pemeriksaan<select id="adminDocStatus"><option value="Menunggu pemeriksaan">Menunggu pemeriksaan</option><option value="Terverifikasi">Terverifikasi</option><option value="Ditolak">Ditolak</option></select></label>
+                <label>Catatan pemeriksa<textarea id="adminDocNotes" rows="3" placeholder="Catatan pemeriksaan / alasan status"></textarea></label>
+                <button class="btn btn-green" type="submit">Simpan dokumen</button>
+              </form>
+            </article>
+            <article class="panel sharia-card">
+              <h3>Perbarui kondisi properti</h3>
+              <form id="adminHealthForm" class="admin-form">
+                <label>Properti<select id="adminHealthProperty" required></select></label>
+                <div class="form-two">
+                  <label>Total kamar<input id="adminTotalRooms" type="number" min="0" step="1" required></label>
+                  <label>Kamar terisi<input id="adminOccupiedRooms" type="number" min="0" step="1" required></label>
+                </div>
+                <div class="form-two">
+                  <label>Pendapatan sewa / bulan (Rp)<input id="adminRentIncome" type="number" min="0" required></label>
+                  <label>Biaya operasional / bulan (Rp)<input id="adminOperatingCost" type="number" min="0" required></label>
+                </div>
+                <label>Status pemeliharaan<select id="adminMaintenance"><option>Baik</option><option>Perlu perawatan</option><option>Dalam perbaikan</option></select></label>
+                <label>Catatan kondisi<textarea id="adminHealthNotes" rows="3" placeholder="Keterangan kondisi kamar, fasilitas, dan periode data"></textarea></label>
+                <button class="btn btn-green" type="submit">Simpan laporan kondisi</button>
+              </form>
+            </article>
+          </div>
+          <article class="panel sharia-card">
+            <div class="panel-heading"><div><h3>Dokumen yang telah diunggah</h3><p>Investor dapat membuka dokumen yang dipublikasikan di halaman Pusat Syariah.</p></div><button class="btn btn-outline" id="adminRefresh" type="button">Muat ulang</button></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Properti</th><th>Dokumen</th><th>Status</th><th>Tanggal</th><th>File</th></tr></thead><tbody id="adminDocumentsRows"><tr><td colspan="5">Belum ada dokumen.</td></tr></tbody></table></div>
+          </article>
+          <article class="panel sharia-card">
+            <h3>Riwayat laporan kondisi</h3>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Properti</th><th>Okupansi</th><th>Pendapatan</th><th>Biaya</th><th>Pemeliharaan</th><th>Tanggal</th></tr></thead><tbody id="adminHealthRows"><tr><td colspan="6">Belum ada laporan.</td></tr></tbody></table></div>
+          </article>
+          <p class="demo-note">Data di halaman ini merupakan data yang dimasukkan admin. Jangan unggah dokumen pribadi yang tidak diperlukan. Pastikan izin pemilik aset dan dasar publikasi dokumen sudah diperoleh.</p>
         </section>
       </main>
     </div>
@@ -296,7 +349,6 @@
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

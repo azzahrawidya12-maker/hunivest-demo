@@ -1,20 +1,27 @@
-# HUNIVEST — Warm White Luxury
+# HUNIVEST — Prototype Demo Lokal
 
-Versi demo statis untuk GitHub Pages. Seluruh pembelian bersifat virtual dan disimpan di browser (localStorage), bukan transaksi atau investasi nyata.
+Versi ini dibuat khusus untuk demonstrasi. Tidak memerlukan koneksi Supabase, database online, atau akun backend.
 
-## Identitas visual
-Palet Warm White Luxury:
-- Putih: `#FFFFFF`
-- Putih hangat: `#F7F5F0`
-- Ivory: `#EEEAE2`
-- Champagne: `#B6A995`
-- Taupe: `#716D66`
-- Charcoal: `#292A28`
+## Cara menjalankan
+- Ekstrak seluruh isi ZIP.
+- Buka `index.html` di browser, atau unggah seluruh file ke GitHub Pages.
+- Masuk menggunakan tombol **Masuk sebagai akun demo** untuk tampilan investor.
+- Masuk menggunakan tombol **Masuk sebagai Admin Demo** untuk mengelola data properti.
 
-Pembaruan mencakup homepage, navigasi, tombol, sidebar, dashboard, kartu, form, kalkulator, area login, transaksi, struk, laporan, dan tampilan mobile. Struktur dan logika JavaScript dipertahankan.
+## Fitur Admin Properti
+- Unggah dokumen PDF/JPG/PNG maksimal 5 MB.
+- Tentukan jenis dan status dokumen.
+- Masukkan laporan kamar, okupansi, pendapatan, biaya, dan pemeliharaan.
+- Investor dapat melihat status dokumen dan laporan melalui menu Pusat Syariah.
 
-## Cara memperbarui GitHub Pages
-Ekstrak ZIP, lalu unggah dan timpa file `index.html`, `script.js`, `style.css`, `hunivest-logo.svg`, seluruh gambar `.jpg`, dan README bila diperlukan ke root repositori GitHub Pages. Commit perubahan, lalu tunggu GitHub Pages selesai menerbitkan.
+## Batasan penyimpanan demo
+- Data teks disimpan di `localStorage`.
+- File dokumen disimpan di `IndexedDB` browser.
+- Data hanya tersedia pada browser dan perangkat yang sama. Data tidak tersinkron antar pengguna/perangkat.
+- Menghapus data situs/browser dapat menghapus data demo.
+- Gunakan dokumen contoh atau dokumen yang memang diizinkan untuk demonstrasi. Jangan masukkan data pribadi atau dokumen rahasia.
+- Status “Terverifikasi” dipilih manual untuk demonstrasi; aplikasi tidak memeriksa legalitas aset atau kepatuhan syariah secara otomatis.
+- Semua angka, pembelian, token, pendapatan, dan transaksi tetap simulasi, bukan investasi atau pembayaran nyata.
 
-## Batasan demo
-Riwayat dan struk tersimpan lokal pada browser/perangkat. Data tidak tersinkron antarperangkat dan dapat hilang jika data situs/browser dihapus. Tidak ada pembayaran, pemindahan dana, kepemilikan properti, atau pencairan keuntungan nyata.
+## Akun demo
+Tidak ada kata sandi server. Tombol login demo langsung membuka area investor atau admin.

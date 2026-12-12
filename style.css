@@ -631,3 +631,27 @@ body.dark-mode .sharia-results b,body.dark-mode .verification-list b{color:#F1EE
  .sharia-flow{flex-direction:column}
  .sharia-flow>span{transform:rotate(90deg)}
 }
+
+
+/* HUNIVEST Admin Property + dynamic transparency */
+.admin-form{display:grid;gap:13px;margin-top:18px}
+.admin-form label{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--text,#292a28)}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;border:1px solid var(--border,#e8e2d8);border-radius:10px;padding:11px 12px;background:var(--surface,#fff);color:var(--text,#292a28);font:inherit}
+.admin-form input[type=file]{font-size:12px}
+.admin-form textarea{resize:vertical}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-table-wrap{width:100%;overflow:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+.admin-table th,.admin-table td{text-align:left;padding:12px;border-bottom:1px solid var(--border,#e8e2d8);vertical-align:top}
+.admin-table th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#858078)}
+.admin-table td small{display:block;color:var(--muted,#858078);margin-top:4px}
+.admin-table a,.doc-view-link{color:var(--accent,#8e8067);font-weight:650;text-decoration:underline}
+.verification-row{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border,#e8e2d8)}
+.status-success{background:#e6f1e9;color:#28633c}
+.status-rejected{background:#f8e8e5;color:#9b3428}
+.investor-health-history{margin-top:10px}
+.admin-grid{align-items:start}
+@media(max-width:760px){.form-two{grid-template-columns:1fr}.verification-row{grid-template-columns:1fr auto}.verification-row .doc-view-link{grid-column:1/-1}.admin-grid{grid-template-columns:1fr}}
+
+.investor-property-filter{display:grid;gap:6px;margin:14px 0;font-size:12px;font-weight:650}
+.investor-property-filter select{max-width:100%;border:1px solid var(--border,#e8e2d8);border-radius:9px;padding:9px 11px;background:var(--surface,#fff);color:var(--text,#292a28)}

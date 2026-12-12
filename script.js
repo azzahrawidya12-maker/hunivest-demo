@@ -1,7 +1,4 @@
-// HUNIVEST — public site + investor dashboard + Supabase Auth
-const SUPABASE_URL = "https://ljihjkncgtsgsbpfgyty.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_In6-rXgacTZDLXNHmFdvtg_iFhVa-4T";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+// HUNIVEST — local-only demo (tanpa koneksi backend / Supabase)
 
 const projects = [
   {id:1,name:"Teh Via Kost",location:"Sindangsari, depan gerbang utama Kampus Baru UNTIRTA",category:"Kos-kosan",token:10000,min:10000,funding:72,yield:5,units:"Kamar kos",image:"teh-via-kost.jpg",akad:"Platform → Investor: Mudharabah; Platform → Mitra: Ijarah (skema ilustrasi demo)",assetBasis:"Bangunan rumah kos dan unit kamar sewa di depan gerbang utama Kampus Baru UNTIRTA.",description:"Nama dan petunjuk lokasi mengikuti daftar yang diberikan pengguna. Harga token, progres, okupansi, dan proyeksi hasil adalah data simulasi HUNIVEST."},
@@ -105,14 +102,17 @@ function renderDashboard(){
   $("#transactionRows").innerHTML=demoTransactions.map(t=>`<tr><td><b>${t.title}</b>${t.receiptId?`<br><button class="receipt-reopen" data-receipt-id="${t.receiptId}">Lihat struk</button>`:""}</td><td>${t.date}</td><td>${t.type}</td><td>${t.amount}</td><td><span class="status-pill">${t.status}</span></td></tr>`).join("");
 }
 function showPage(page){
-  const allowed=["dashboard","marketplace","property","syariah","wallet","zakat","assistant","impact","reports","settings"];
+  const allowed=["dashboard","marketplace","property","syariah","wallet","zakat","assistant","impact","reports","settings","admin"];
   if(!allowed.includes(page))page="dashboard";
+  if(page==="admin" && !isHunivestAdmin()){toast("Halaman ini khusus admin.");page="dashboard";}
   $$(".app-page").forEach(el=>el.classList.toggle("active",el.id===`page-${page}`));
   $$(".investor-nav [data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
-  const labels={dashboard:"Dashboard",marketplace:"Marketplace",property:"Detail Properti",syariah:"Pusat Syariah",wallet:"Dompet & Transaksi",zakat:"Auto-Zakat",assistant:"AI Assistant",impact:"Dampak Sosial",reports:"Laporan",settings:"Pengaturan Akun"};
+  const labels={dashboard:"Dashboard",marketplace:"Marketplace",property:"Detail Properti",syariah:"Pusat Syariah",wallet:"Dompet & Transaksi",zakat:"Auto-Zakat",assistant:"AI Assistant",impact:"Dampak Sosial",reports:"Laporan",settings:"Pengaturan Akun",admin:"Admin Properti"};
   $("#topbarPage").textContent=labels[page];
   $("#investorSidebar").classList.remove("open");
   window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="admin")loadAdminData();
+  if(page==="syariah")loadInvestorPropertyData();
 }
 function openProject(id){
   const p=projects.find(x=>x.id===Number(id)); if(!p)return;
@@ -148,18 +148,99 @@ function showPublic(){
 }
 function showInvestor(user){
   currentUser=user;
+  const adminNav=$("#adminNavItem");
+  if(adminNav)adminNav.classList.toggle("hidden",!isHunivestAdmin());
   $("#publicSite").classList.add("hidden");
   $("#authScreen").classList.add("hidden");
   $("#investorApp").classList.remove("hidden");
   renderDashboard(); renderInvestorProjects(); showPage("dashboard");
 }
+
+// ADMIN PROPERTI — seluruh data disimpan lokal di browser demo ini.
+const HUNIVEST_ADMIN_EMAILS = ["admin@hunivest.demo"];
+const DOC_TYPES = ["Identitas pemilik / mitra","Bukti hak atau kewenangan atas aset","Perjanjian pengelolaan / sewa","Opini / tinjauan syariah","Laporan kondisi dan okupansi"];
+const LOCAL_DOCS_KEY="hunivest_local_property_documents";
+const LOCAL_HEALTH_KEY="hunivest_local_property_health";
+const LOCAL_DB_NAME="hunivest_demo_files";
+function isHunivestAdmin(){return !!currentUser && HUNIVEST_ADMIN_EMAILS.includes(String(currentUser.email||"").toLowerCase());}
+function adminEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function readLocal(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
+function writeLocal(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function openLocalFileDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(LOCAL_DB_NAME,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("files"))req.result.createObjectStore("files");};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function saveLocalFile(id,file){
+ const db=await openLocalFileDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(file,id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});
+}
+async function openLocalFile(id){
+ const db=await openLocalFileDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction("files","readonly");const req=tx.objectStore("files").get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+}
+function fillAdminPropertySelects(){
+ ["#adminDocProperty","#adminHealthProperty"].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=projects.map(p=>`<option value="${p.id}">${adminEscape(p.name)}</option>`).join("");});
+}
+function fmtAdminDate(v){return v?new Date(v).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}):"—";}
+async function loadAdminData(){
+ if(!isHunivestAdmin())return;fillAdminPropertySelects();
+ renderAdminTables(readLocal(LOCAL_DOCS_KEY),readLocal(LOCAL_HEALTH_KEY));
+}
+function renderAdminTables(docs,health){
+ const d=$("#adminDocumentsRows"),r=$("#adminHealthRows");
+ if(d)d.innerHTML=docs.length?docs.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${adminEscape(x.doc_type)}<small>${adminEscape(x.title)}</small></td><td>${adminEscape(x.status)}</td><td>${fmtAdminDate(x.created_at)}</td><td><button class="btn btn-outline btn-small" type="button" data-admin-file="${adminEscape(x.file_id)}">Buka file</button></td></tr>`).join(""):'<tr><td colspan="5">Belum ada dokumen.</td></tr>';
+ if(r)r.innerHTML=health.length?health.slice().reverse().map(x=>`<tr><td>${adminEscape(projects.find(p=>p.id===Number(x.property_id))?.name||x.property_id)}</td><td>${Number(x.occupied_rooms)}/${Number(x.total_rooms)} (${x.total_rooms?Math.round(x.occupied_rooms/x.total_rooms*100):0}%)</td><td>${rupiah(Number(x.rent_income))}</td><td>${rupiah(Number(x.operating_cost))}</td><td>${adminEscape(x.maintenance_status)}</td><td>${fmtAdminDate(x.created_at)}</td></tr>`).join(""):'<tr><td colspan="6">Belum ada laporan.</td></tr>';
+}
+async function loadInvestorPropertyData(){
+ const list=$("#investorVerificationList"),metrics=$("#investorHealthMetrics"),history=$("#investorHealthHistory");
+ if(!list||!metrics)return;
+ const filter=$("#investorPropertyFilter");
+ if(filter&&!filter.dataset.ready){filter.innerHTML=projects.map(p=>`<option value="${p.id}">${adminEscape(p.name)}</option>`).join("");filter.dataset.ready="1";filter.addEventListener("change",loadInvestorPropertyData);}
+ const selected=Number(filter?.value||projects[0].id);
+ const docs=readLocal(LOCAL_DOCS_KEY).filter(d=>Number(d.property_id)===selected);
+ const health=readLocal(LOCAL_HEALTH_KEY).filter(d=>Number(d.property_id)===selected).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ const latestByType={};docs.forEach(d=>{if(!latestByType[d.doc_type])latestByType[d.doc_type]=d;});
+ list.innerHTML=DOC_TYPES.map(type=>{
+  const d=latestByType[type],status=d?.status||"Belum tersedia",ok=status==="Terverifikasi";
+  const cls=ok?"status-success":status==="Ditolak"?"status-rejected":"status-pending";
+  return `<div class="verification-row"><b>${ok?"✓ ":""}${adminEscape(type)}</b><span class="status-pill ${cls}">${adminEscape(status)}</span>${d?.file_id?`<button class="doc-view-link" type="button" data-admin-file="${adminEscape(d.file_id)}">Lihat dokumen ↗</button>`:""}</div>`;
+ }).join("");
+ const latest=health[0];
+ if(latest){
+  const occupancy=latest.total_rooms?Math.round(latest.occupied_rooms/latest.total_rooms*100):0;
+  metrics.innerHTML=`<div><small>Status kamar</small><b>${latest.occupied_rooms} terisi dari ${latest.total_rooms} kamar</b></div><div><small>Okupansi</small><b>${occupancy}%</b></div><div><small>Pendapatan sewa</small><b>${rupiah(Number(latest.rent_income))}</b></div><div><small>Pemeliharaan</small><b>${adminEscape(latest.maintenance_status)}</b></div>`;
+  if(history)history.innerHTML=`<p class="demo-note">Laporan terakhir: ${fmtAdminDate(latest.created_at)} · ${adminEscape(latest.notes||"Tidak ada catatan tambahan")}. Biaya operasional: ${rupiah(Number(latest.operating_cost))}.</p>`;
+ }else{metrics.innerHTML='<div><small>Status kamar</small><b>Belum ada data demo</b></div><div><small>Okupansi</small><b>Belum dilaporkan</b></div><div><small>Pendapatan sewa</small><b>Belum dilaporkan</b></div><div><small>Pemeliharaan</small><b>Belum dilaporkan</b></div>';if(history)history.innerHTML="";}
+}
+$("#adminDocumentForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!isHunivestAdmin()){toast("Masuk sebagai Admin Demo untuk mengelola data.");return;}
+ const file=$("#adminDocFile").files[0];if(!file)return;
+ if(file.size>5*1024*1024){toast("Ukuran file maksimal 5 MB untuk penyimpanan demo lokal.");return;}
+ const id="doc-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+ try{await saveLocalFile(id,file);}catch(err){toast("Penyimpanan browser tidak tersedia atau penuh.");return;}
+ const docs=readLocal(LOCAL_DOCS_KEY);
+ docs.push({id, file_id:id,property_id:Number($("#adminDocProperty").value),doc_type:$("#adminDocType").value,title:$("#adminDocTitle").value.trim(),status:$("#adminDocStatus").value,notes:$("#adminDocNotes").value.trim(),created_at:new Date().toISOString()});
+ writeLocal(LOCAL_DOCS_KEY,docs);e.target.reset();fillAdminPropertySelects();toast("Dokumen tersimpan di browser demo ini.");loadAdminData();loadInvestorPropertyData();
+});
+$("#adminHealthForm")?.addEventListener("submit",e=>{
+ e.preventDefault();if(!isHunivestAdmin())return;
+ const total=Number($("#adminTotalRooms").value),occupied=Number($("#adminOccupiedRooms").value);
+ if(occupied>total){toast("Kamar terisi tidak boleh melebihi total kamar.");return;}
+ const reports=readLocal(LOCAL_HEALTH_KEY);
+ reports.push({property_id:Number($("#adminHealthProperty").value),total_rooms:total,occupied_rooms:occupied,rent_income:Number($("#adminRentIncome").value),operating_cost:Number($("#adminOperatingCost").value),maintenance_status:$("#adminMaintenance").value,notes:$("#adminHealthNotes").value.trim(),created_at:new Date().toISOString()});
+ writeLocal(LOCAL_HEALTH_KEY,reports);e.target.reset();fillAdminPropertySelects();toast("Laporan tersimpan di browser demo ini.");loadAdminData();loadInvestorPropertyData();
+});
+$("#adminRefresh")?.addEventListener("click",loadAdminData);
+document.addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-admin-file]");if(!btn)return;
+ try{const file=await openLocalFile(btn.dataset.adminFile);if(!file){toast("File tidak ditemukan di penyimpanan browser ini.");return;}const url=URL.createObjectURL(file);const tab=window.open(url,"_blank");if(!tab){const a=document.createElement("a");a.href=url;a.download=file.name;a.click();}setTimeout(()=>URL.revokeObjectURL(url),60000);}catch{toast("Tidak dapat membuka file pada browser ini.");}
+});
 async function logout(){
-  if(!demoMode){
-    const {error}=await supabaseClient.auth.signOut();
-    if(error){toast("Gagal keluar: "+error.message);return;}
-  }
   demoMode=false;localStorage.removeItem("hunivest_demo_user");
-  currentUser=null;showPublic();toast("Kamu sudah keluar dari akun.");
+  currentUser=null;showPublic();toast("Kamu sudah keluar dari mode demo.");
 }
 
 // Public page events
@@ -202,59 +283,39 @@ $("#sidebarToggle").addEventListener("click",()=>$("#investorSidebar").classList
 $("#marketSearch").addEventListener("input",renderInvestorProjects);
 $("#marketCategory").addEventListener("change",renderInvestorProjects);
 
-// Demo login: works without email confirmation or a live Supabase account.
+// Demo login investor lokal.
 $("#demoLoginButton").addEventListener("click",()=>{
   demoMode=true;
-  currentUser={email:"demo@hunivest.local",user_metadata:{full_name:"Investor Demo"}};
+  currentUser={email:"investor@hunivest.demo",user_metadata:{full_name:"Investor Demo"}};
   localStorage.setItem("hunivest_demo_user",JSON.stringify(currentUser));
   showInvestor(currentUser);toast("Berhasil masuk ke mode demo. Semua transaksi bersifat virtual.");
 });
-
-// Supabase registration
-$("#registerForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
-  const fullName=$("#registerName").value.trim(),email=$("#registerEmail").value.trim(),password=$("#registerPassword").value;
-  button.disabled=true;button.textContent="Memproses...";
-  try{
-    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:window.location.href.split("#")[0]}});
-    if(error)throw error;
-    form.reset();
-    if(data.session){showInvestor(data.user);toast("Akun berhasil dibuat. Selamat datang di HUNIVEST!");}
-    else{setAuthView("login");toast("Pendaftaran berhasil. Silakan konfirmasi email, lalu masuk.");}
-  }catch(err){toast("Pendaftaran gagal: "+(err.message||"Silakan coba lagi."));}
-  finally{button.disabled=false;button.textContent="Buat akun";}
+$("#adminDemoLoginButton").addEventListener("click",()=>{
+  demoMode=true;
+  currentUser={email:"admin@hunivest.demo",user_metadata:{full_name:"Admin HUNIVEST Demo"}};
+  localStorage.setItem("hunivest_demo_user",JSON.stringify(currentUser));
+  showInvestor(currentUser);showPage("admin");toast("Masuk sebagai Admin Demo. Data hanya tersimpan di browser ini.");
 });
 
-// Supabase login
-$("#loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
-  const email=$("#loginEmail").value.trim(),password=$("#loginPassword").value;
-  button.disabled=true;button.textContent="Memproses...";
-  try{
-    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-    if(error)throw error;
-    form.reset();showInvestor(data.user);toast("Berhasil masuk. Dashboard investor siap digunakan.");
-  }catch(err){toast("Login gagal: "+(err.message||"Periksa email dan kata sandi."));}
-  finally{button.disabled=false;button.textContent="Masuk";}
+// Login dan pendaftaran lokal untuk prototype demo — tidak memakai server/auth eksternal.
+$("#registerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const fullName=$("#registerName").value.trim(),email=$("#registerEmail").value.trim();
+ if(!fullName||!email){toast("Lengkapi nama dan email untuk akun demo.");return;}
+ const user={email,user_metadata:{full_name:fullName}};
+ localStorage.setItem("hunivest_demo_user",JSON.stringify(user));demoMode=true;showInvestor(user);toast("Akun demo berhasil dibuat. Data hanya tersimpan di browser ini.");
 });
-
-// Keep public/investor experience in sync with Supabase session on refresh.
+$("#loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("#loginEmail").value.trim();
+ if(!email){toast("Masukkan email untuk masuk mode demo.");return;}
+ const user={email,user_metadata:{full_name:email=== "admin@hunivest.demo"?"Admin HUNIVEST":"Investor Demo"}};
+ localStorage.setItem("hunivest_demo_user",JSON.stringify(user));demoMode=true;showInvestor(user);
+ toast(email==="admin@hunivest.demo"?"Berhasil masuk sebagai Admin Demo.":"Berhasil masuk ke mode demo.");
+});
 const savedDemoUser=localStorage.getItem("hunivest_demo_user");
-if(savedDemoUser){
-  try{demoMode=true;currentUser=JSON.parse(savedDemoUser);showInvestor(currentUser);}
-  catch{localStorage.removeItem("hunivest_demo_user");showPublic();}
-}else{
-  supabaseClient.auth.getSession().then(({data,error})=>{
-    if(error){console.error(error);showPublic();return;}
-    if(data.session)showInvestor(data.session.user);else showPublic();
-  });
-}
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  if(session?.user){showInvestor(session.user);}
-  else if(!session){currentUser=null;showPublic();}
-});
+if(savedDemoUser){try{demoMode=true;currentUser=JSON.parse(savedDemoUser);showInvestor(currentUser);}catch{localStorage.removeItem("hunivest_demo_user");showPublic();}}
+else{showPublic();}
 
 // Wallet/report CSV export
 function downloadCSV(filename,rows){
