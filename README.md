@@ -25,3 +25,13 @@ Versi ini dibuat khusus untuk demonstrasi. Tidak memerlukan koneksi Supabase, da
 
 ## Akun demo
 Tidak ada kata sandi server. Tombol login demo langsung membuka area investor atau admin.
+
+
+## Pembaruan model bisnis HUNIVEST
+- Token adalah satuan pencatatan kontribusi modal pada proyek tertentu, bukan bukti kepemilikan sertifikat tanah/bangunan.
+- Rancangan akad: Investor → HUNIVEST menggunakan Mudharabah; HUNIVEST → pemilik properti menggunakan Ijarah.
+- HUNIVEST pada model demo bertindak sebagai pengelola langsung dan penyewa properti; hak menyewakan kembali wajib diatur/diizinkan pemilik pada pelaksanaan nyata.
+- Modal, pendapatan, biaya, dan laporan dicatat terpisah untuk setiap proyek.
+- Periode pelaporan dan pembagian hasil dirancang setiap 3 bulan. Tidak ada hasil tetap atau jaminan keuntungan.
+- Admin Demo dapat memasukkan laporan triwulanan per proyek: pendapatan sewa, sewa kepada pemilik, biaya operasional, total modal investor, dan nisbah. Wallet investor menghitung porsi simulasi berdasarkan kontribusi modal investor pada proyek tersebut.
+- Seluruh fitur laporan triwulanan tetap simulasi lokal pada browser/perangkat yang sama; belum ada sinkronisasi antar pengguna atau verifikasi laporan.
