@@ -194,6 +194,22 @@ function isHunivestAdmin(){return !!currentUser && HUNIVEST_ADMIN_EMAILS.include
 function adminEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function readLocal(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function writeLocal(key,value){localStorage.setItem(key,JSON.stringify(value));}
+// Laporan triwulanan bawaan untuk demo: data ilustratif, bukan data usaha aktual.
+(function seedQuarterlyDemoReports(){
+ const existing=readLocal(LOCAL_QUARTERLY_KEY);
+ if(existing.length && existing.every(r=>r.source==="Data simulasi bawaan prototipe")) return;
+ const rows=[
+  [1,36000000,21000000,100000000,60],[2,45000000,27000000,120000000,60],
+  [3,27000000,16500000,80000000,60],[4,42000000,25500000,110000000,60],
+  [5,24000000,15000000,70000000,60],[6,33000000,21000000,90000000,60],
+  [7,30000000,19500000,85000000,60],[8,39000000,24000000,105000000,60]
+ ];
+ writeLocal(LOCAL_QUARTERLY_KEY,rows.map(([project_id,revenue,total_cost,total_investor_capital,investor_ratio])=>({
+  project_id,period:"Triwulan III 2026 (Juli–September)",revenue,rent_cost:0,operating_cost:total_cost,
+  total_investor_capital,investor_ratio,notes:"Data simulasi bawaan prototipe; bukan data usaha aktual.",simulation:true,source:"Data simulasi bawaan prototipe",created_at:"2026-10-05T09:00:00.000Z"
+ })));
+})();
+
 function openLocalFileDB(){
  return new Promise((resolve,reject)=>{
   const req=indexedDB.open(LOCAL_DB_NAME,1);
@@ -210,7 +226,7 @@ async function openLocalFile(id){
  return new Promise((resolve,reject)=>{const tx=db.transaction("files","readonly");const req=tx.objectStore("files").get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
 }
 function fillAdminPropertySelects(){
- ["#adminDocProperty","#adminHealthProperty","#adminQuarterProject"].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=projects.map(p=>`<option value="${p.id}">${adminEscape(p.name)}</option>`).join("");});
+ ["#adminDocProperty","#adminHealthProperty"].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=projects.map(p=>`<option value="${p.id}">${adminEscape(p.name)}</option>`).join("");});
 }
 function fmtAdminDate(v){return v?new Date(v).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}):"—";}
 async function loadAdminData(){
@@ -270,21 +286,7 @@ $("#adminHealthForm")?.addEventListener("submit",e=>{
  reports.push({property_id:Number($("#adminHealthProperty").value),total_rooms:total,occupied_rooms:occupied,rent_income:Number($("#adminRentIncome").value),operating_cost:Number($("#adminOperatingCost").value),maintenance_status:$("#adminMaintenance").value,notes:$("#adminHealthNotes").value.trim(),created_at:new Date().toISOString()});
  writeLocal(LOCAL_HEALTH_KEY,reports);e.target.reset();fillAdminPropertySelects();toast("Laporan tersimpan di browser demo ini.");loadAdminData();loadInvestorPropertyData();
 });
-$("#adminQuarterlyForm")?.addEventListener("submit",e=>{
- e.preventDefault();if(!isHunivestAdmin()){toast("Masuk sebagai Admin Demo untuk mengelola laporan.");return;}
- const projectId=Number($("#adminQuarterProject").value);
- const revenue=Number($("#adminQuarterRevenue").value);
- const rentCost=Number($("#adminQuarterRent").value);
- const operatingCost=Number($("#adminQuarterCosts").value);
- const investorCapital=Number($("#adminQuarterCapital").value);
- const investorRatio=Number($("#adminQuarterRatio").value);
- if(!projectId||revenue<0||rentCost<0||operatingCost<0||investorCapital<=0||investorRatio<0||investorRatio>100){toast("Periksa kembali angka laporan triwulanan.");return;}
- const reports=readLocal(LOCAL_QUARTERLY_KEY);
- reports.push({project_id:projectId,period:$("#adminQuarterPeriod").value,revenue,rent_cost:rentCost,operating_cost:operatingCost,total_investor_capital:investorCapital,investor_ratio:investorRatio,notes:$("#adminQuarterNotes").value.trim(),created_at:new Date().toISOString(),simulation:true});
- writeLocal(LOCAL_QUARTERLY_KEY,reports);
- toast("Laporan triwulanan simulasi tersimpan untuk proyek ini.");
- renderAdminQuarterlyRows(reports);renderProjectPortfolio();
-});
+
 $("#adminRefresh")?.addEventListener("click",loadAdminData);
 document.addEventListener("click",async e=>{
 const btn=e.target.closest("[data-admin-file]");if(!btn)return;
@@ -432,25 +434,27 @@ function renderProjectPortfolio(){
   if(rows){
     const entries=projects.filter(p=>byProject.has(p.id));
     rows.innerHTML=entries.length?entries.map(p=>{
-      const holding=byProject.get(p.id);
-      const report=reports.filter(r=>Number(r.project_id)===p.id).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)))[0];
+      const holding=byProject.get(p.id),report=reports.find(r=>Number(r.project_id)===p.id);
       if(!report)return `<tr><td><b>${p.name}</b><br><small>${p.location}</small></td><td>${holding.tokens.toLocaleString("id-ID")}</td><td>${rupiah(holding.capital)}</td><td>Menunggu laporan</td><td>Belum tersedia</td><td>Belum dihitung</td></tr>`;
-      const profit=Number(report.revenue)-Number(report.rent_cost)-Number(report.operating_cost);
-      const pool=Number(report.total_investor_capital)||0;
+      const profit=Number(report.revenue)-Number(report.rent_cost)-Number(report.operating_cost),pool=Number(report.total_investor_capital)||0;
       const investorShare=profit>0&&pool>0?profit*(Number(report.investor_ratio)||0)/100*(holding.capital/pool):0;
-      const shareText=profit>0&&pool>0?rupiah(investorShare):profit<=0?"Tidak ada laba dibagikan":"Data modal investor belum lengkap";
-      return `<tr><td><b>${p.name}</b><br><small>${p.location}</small></td><td>${holding.tokens.toLocaleString("id-ID")}</td><td>${rupiah(holding.capital)}</td><td>${report.period}</td><td>${rupiah(profit)}</td><td>${shareText}</td></tr>`;
-    }).join(""):'<tr><td colspan="6">Belum ada kontribusi modal pada proyek. Pilih proyek di Marketplace untuk memulai simulasi.</td></tr>';
+      return `<tr><td><b>${p.name}</b><br><small>${p.location}</small></td><td>${holding.tokens.toLocaleString("id-ID")}</td><td>${rupiah(holding.capital)}</td><td>${report.period}</td><td>${rupiah(profit)}</td><td>${profit>0&&pool>0?rupiah(investorShare):"Tidak ada laba dibagikan"}</td></tr>`;
+    }).join(""):'<tr><td colspan="6">Belum ada kontribusi modal. Lihat laporan usaha setiap proyek di bagian bawah.</td></tr>';
   }
-  const totalCapital=purchases.reduce((sum,r)=>sum+(Number(r.total)||0),0);
-  const totalTokens=purchases.reduce((sum,r)=>sum+(Number(r.count)||0),0);
+  const reportRows=$("#quarterlyReportRows");
+  if(reportRows){
+    reportRows.innerHTML=projects.map(p=>{
+      const report=reports.find(r=>Number(r.project_id)===p.id);if(!report)return `<tr><td>${p.name}</td><td colspan="5">Laporan belum tersedia</td></tr>`;
+      const costs=Number(report.rent_cost)+Number(report.operating_cost),profit=Number(report.revenue)-costs,holding=byProject.get(p.id),pool=Number(report.total_investor_capital)||0;
+      const personal=holding&&profit>0&&pool>0?rupiah(profit*(Number(report.investor_ratio)||0)/100*(holding.capital/pool)):holding?"Tidak ada pembagian":"Belum berpartisipasi";
+      return `<tr><td><b>${p.name}</b></td><td>${rupiah(report.revenue)}</td><td>${rupiah(costs)}</td><td>${rupiah(profit)}</td><td>${Number(report.investor_ratio)}% : ${100-Number(report.investor_ratio)}%</td><td>${personal}</td></tr>`;
+    }).join("");
+  }
+  const totalCapital=purchases.reduce((sum,r)=>sum+(Number(r.total)||0),0),totalTokens=purchases.reduce((sum,r)=>sum+(Number(r.count)||0),0);
   const capitalEl=$("#walletContributionTotal");if(capitalEl)capitalEl.textContent=rupiah(totalCapital);
   const tokenEl=$("#walletTokenTotal");if(tokenEl)tokenEl.textContent=totalTokens.toLocaleString("id-ID")+" token";
-  const label=$("#quarterlyPeriodLabel");if(label)label.textContent=getQuarterLabel()+" · periode laporan setiap 3 bulan";
-  const status=$("#quarterlyProjectStatus");if(status){
-    const published=reports.filter(r=>byProject.has(Number(r.project_id)));
-    status.textContent=published.length?"Laporan triwulanan simulasi tersedia pada tabel portofolio per proyek. Nominal bagian investor merupakan simulasi proporsional terhadap kontribusi modal dan nisbah yang dimasukkan admin.":purchases.length?"Kontribusi modal sudah tercatat per proyek. Laporan pendapatan, biaya, laba bersih, dan pembagian hasil belum tersedia. Tidak ada hasil yang dijanjikan sebelum laporan proyek dibuat.":"Belum ada kontribusi modal atau laporan triwulanan pada akun demo ini.";
-  }
+  const label=$("#quarterlyPeriodLabel");if(label)label.textContent="Triwulan III 2026 · Juli–September · data simulasi bawaan";
+  const status=$("#quarterlyProjectStatus");if(status)status.textContent="Laporan contoh sudah tersedia otomatis untuk seluruh proyek. Angka pendapatan, biaya, modal, dan pembagian merupakan data simulasi, bukan hasil usaha aktual atau data terverifikasi.";
 }
 
 function renderInvestorReport(){
